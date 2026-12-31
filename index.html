@@ -142,7 +142,7 @@
     --hair: rgba(55, 53, 47, 0.16); --grid: rgba(55, 53, 47, 0.09); --axis: rgba(55, 53, 47, 0.32);
     --hover: rgba(55, 53, 47, 0.06); --code-bg: #f7f6f3;
     --accent: #1f74c9; --meter: #1f74c9; --s-essay: #d9730d;
-    --ok: #448361; --ok-bg: #edf3ec; --bad: #d44c47; --bad-bg: #fdebec; --hl: #fbf3db; --hl-strong: #fbe4a0;
+    --ok: #448361; --ok-bg: #edf3ec; --bad: #d44c47; --bad-bg: #fdebec;
     font: 15px/1.6 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
@@ -153,7 +153,7 @@
       --hair: rgba(255, 255, 255, 0.15); --grid: rgba(255, 255, 255, 0.09); --axis: rgba(255, 255, 255, 0.3);
       --hover: rgba(255, 255, 255, 0.06); --code-bg: #252525;
       --accent: #2f7fd1; --meter: #2f7fd1; --s-essay: #d9822b;
-      --ok: #529e72; --ok-bg: #22302a; --bad: #df5452; --bad-bg: #3a2524; --hl: #39321f; --hl-strong: #5c4a1c;
+      --ok: #529e72; --ok-bg: #22302a; --bad: #df5452; --bad-bg: #3a2524;
     }
   }
   .viz-root button, .viz-root input { font-family: inherit; }
@@ -209,12 +209,18 @@
   .r-foot { margin-top: 16px; }
   details.more > summary { font-size: 14px; }
 
+  .m-ch { font-size: 14px; font-weight: 600; color: var(--ink2); margin: 24px 0 4px; padding: 0 8px; }
+  .m-ch:first-child { margin-top: 16px; }
+
   /* content */
-  .body mark { background: var(--hl-strong); color: var(--ink); }
+  .body mark { background: none; color: inherit; padding: 0; font-weight: 600; }
   .body code { background: var(--code-bg); }
   .body pre { border-radius: 6px; padding: 14px 16px; }
   .body u { text-decoration-thickness: 1px; }
-  .star { background: var(--hl); }
+  .star { background: none; border-left: 2px solid var(--accent); border-radius: 0; margin: 0 0 0 -16px; padding: 0 0 0 14px; }
+  .star + .star { margin-top: 8px; }
+  .bl { background: none; border-bottom: 1.5px solid var(--accent); border-radius: 0; padding: 0 1px; }
+  .bl.typing { border-bottom: 0; }
   .memo { background: none; border-radius: 0; padding: 0; margin-top: 4px; }
   .memo p.hook { font-size: 18px; color: var(--ink); }
   .memo p { font-size: 14px; }
@@ -253,6 +259,7 @@
     .r-key { order: 2; }
     .r-body { padding: 2px 0 20px 24px; }
     .r-body pre { margin-left: -24px; }
+    .m-ch { padding: 0 4px; }
   }
   @media (min-width: 1000px) {
     .wrap { max-width: none; margin: 0; padding: 72px 48px 96px 288px; }
@@ -267,7 +274,8 @@
     .ptitle { display: block; font-size: 34px; font-weight: 700; line-height: 1.2; margin: 0; }
     .pdesc { display: block; color: var(--ink2); margin: 8px 0 28px; }
     details.row { scroll-margin-top: 24px; }
-    #essay-list, #points-list { margin: 0 -8px; }
+    #view button[data-value="more"] { margin-top: 14px; }
+    #essay-list, #points-list, #more-list { margin: 0 -8px; }
     .qq { font-size: 20px; }
   }
 </style>
@@ -281,6 +289,7 @@
       <ryugi-segment value="essay">大题</ryugi-segment>
       <ryugi-segment value="quiz">刷题</ryugi-segment>
       <ryugi-segment value="points">考点</ryugi-segment>
+      <ryugi-segment value="more">其他考纲</ryugi-segment>
     </ryugi-segmented>
   </div>
 
@@ -337,12 +346,23 @@
     </div>
     <div class="bar">
       <ryugi-input id="q" class="grow" placeholder="搜索，如 mAP、锚框" allowClear aria-label="搜索考点"></ryugi-input>
-      <span class="tog"><ryugi-switch id="extra" size="small"></ryugi-switch>显示补充内容</span>
     </div>
     <p class="hint" id="points-count"></p>
     <div id="points-list"></div>
     <div class="empty" id="points-empty" hidden>没有符合的考点，换个关键词或章节试试。</div>
-    <p class="note">每条下面的灰字是讲义里带横线的原话。补充内容是讲义里没有标记的部分，默认不显示。</p>
+    <p class="note">每条下面的灰字是讲义里带横线的原话。讲义里没有标记的部分在“其他考纲”页。</p>
+  </section>
+
+  <section id="v-more" hidden>
+    <h2 class="ptitle">其他考纲</h2>
+    <p class="pdesc">讲义里没有画重点的内容，按章节顺序排，重点背完再看</p>
+    <div class="bar">
+      <ryugi-input id="mq" class="grow" placeholder="搜索，如 损失函数、DETR" allowClear aria-label="搜索其他考纲"></ryugi-input>
+    </div>
+    <p class="hint" id="more-count"></p>
+    <div id="more-list"></div>
+    <div class="empty" id="more-empty" hidden>没有符合的内容，换个关键词试试。</div>
+    <p class="note">这里都是讲义里既没有横线、也没有黄底的部分，不计入上面的重点进度。</p>
   </section>
 </div>
 
@@ -435,13 +455,14 @@ window.ITEMS.push(
 { k: 'synergy', c: 'c0', t: 'extra', p: '2–3', title: '三要素的协同关系、挑战与趋势', html: R`
 <ul><li>正向循环：算法创新推动对更大数据和更强算力的需求；算力提升让海量数据和复杂算法可行；数据积累反过来催生新算法。</li>
 <li>应用落地：要在可用数据、部署环境的算力约束、算法精度/效率之间找平衡点。</li>
-<li>数据：挑战是标注成本高、长尾分布、隐私数据难获取、领域差距；趋势是自监督学习、合成数据、少样本/零样本。</li>
-<li>算法：挑战是可解释性差、对抗样本脆弱、能耗高；趋势是视觉基础模型、多模态融合、高效架构（MobileNet）。</li>
-<li>算力：挑战是成本高、“算力墙”、边缘设备算力有限；趋势是芯片专用化、云边协同、绿色 AI。</li></ul>` },
+<li>数据：挑战是标注成本高、长尾分布、隐私数据难获取、领域差距；趋势是自监督学习、合成数据（游戏引擎生成）、少样本/零样本。</li>
+<li>算法：挑战是可解释性差、对抗样本脆弱、能耗高；趋势是视觉基础模型、多模态融合（视觉-语言-音频）、神经符号结合、高效架构（MobileNet 用于边缘设备）。</li>
+<li>算力：挑战是成本高、“算力墙”、边缘设备算力有限；趋势是芯片专用化、云边协同、绿色 AI（追求更高能效比）、量子计算探索。</li></ul>` },
 
 /* ---------- CNN ---------- */
 { k: 'cnn-idea', c: 'c1', t: 'extra', p: '3', title: 'CNN 的核心思想与输入层', html: R`
-<ul><li>核心思想：局部连接、权重共享、层次化特征提取，自动学习空间或时序特征。</li>
+<ul><li>CNN 是处理网格状数据（图像、视频、音频）的核心架构。</li>
+<li>核心思想：局部连接、权重共享、层次化特征提取，自动学习空间或时序特征。</li>
 <li>输入层：三维张量 <code>Height × Width × Channels</code>，如 224×224×3（RGB）、28×28×1（MNIST 灰度图）。</li>
 <li>预处理：归一化（像素缩放到 [0,1]）、标准化（均值 0，方差 1）。</li></ul>` },
 { k: 'conv', c: 'c1', t: 'extra', p: '4', title: '卷积层：关键参数与输出尺寸公式', html: R`
@@ -449,23 +470,27 @@ window.ITEMS.push(
 <li>卷积核大小（3×3、5×5）决定感受野；步长影响输出尺寸；输出通道数等于卷积核数量。</li>
 <li>填充：<code>valid</code> 不填充，输出尺寸缩小；<code>same</code> 填充后输出尺寸与输入相同。</li>
 <li>特点：局部连接（每个神经元只连局部区域）；权重共享（同一卷积核在不同位置参数相同，减少参数量）。</li></ul>
+<p>数学形式（I 为输入，K 为卷积核）：</p>
+<span class='tex blk'>S(i,j)=(I*K)(i,j)=\sum_m\sum_n I(i+m,j+n)K(m,n)</span>
+<p>输出尺寸：</p>
 <span class='tex blk'>\text{Output Size}=\left\lfloor\frac{W-K+2P}{S}\right\rfloor+1</span>
 <p>W 输入尺寸，K 核大小，P 填充，S 步长。</p>` },
 { k: 'act', c: 'c1', t: 'extra', p: '4–5', title: '激活函数对比', html: R`
 <p>作用：引入非线性，使网络能拟合复杂函数。</p>
-<div class='scroll'><table><tr><th>函数</th><th>特点</th><th>问题</th><th>适用</th></tr>
-<tr><td>ReLU <span class='tex'>f(x)=\max(0,x)</span></td><td>计算高效；正区间梯度为 1，缓解梯度消失；收敛快</td><td>神经元死亡（负区间梯度为 0）；输出非零中心化</td><td>卷积网络隐藏层标配</td></tr>
-<tr><td>LeakyReLU（α 通常 0.01）</td><td>负区间有小梯度，解决神经元死亡</td><td>效果依赖 α</td><td>替代 ReLU</td></tr>
-<tr><td>PReLU（α 可学习）</td><td>自适应学习负斜率</td><td>增加少量参数，可能过拟合</td><td>深层 CNN（ResNet）</td></tr>
-<tr><td>Sigmoid</td><td>输出平滑，范围 (0,1)</td><td>两端饱和，梯度消失严重；非零中心</td><td>二分类输出层、门控（LSTM）</td></tr>
-<tr><td>Tanh</td><td>输出零中心化，范围 (-1,1)</td><td>仍有梯度消失</td><td>RNN 隐藏层、浅层网络</td></tr>
-<tr><td>Softmax</td><td>输出概率分布，和为 1</td><td>数值不稳定；类别间竞争</td><td>多分类输出层、注意力机制</td></tr>
-<tr><td>GELU</td><td>平滑非线性</td><td>计算相对复杂</td><td>Transformer、BERT/GPT</td></tr>
-<tr><td>Swish / SiLU（β=1 的 Swish）</td><td>平滑非单调，实证优于 ReLU</td><td>计算稍慢</td><td>SiLU 用于 YOLOv5/v7、轻量级网络</td></tr>
-<tr><td>Mish</td><td>平滑连续，避免梯度截断</td><td>计算成本最高</td><td>目标检测（YOLOv4）</td></tr></table></div>` },
+<div class='scroll'><table><tr><th>函数与公式</th><th>特点</th><th>问题</th><th>适用</th></tr>
+<tr><td>ReLU<br><span class='tex'>f(x)=\max(0,x)</span></td><td>计算高效；正区间梯度为 1，缓解梯度消失；收敛比 Sigmoid/Tanh 快</td><td>神经元死亡（负区间梯度为 0）；输出非零中心化</td><td>卷积网络隐藏层标配</td></tr>
+<tr><td>LeakyReLU（α 通常 0.01）<br><span class='tex'>f(x)=\begin{cases}x,&amp;x&gt;0\\\alpha x,&amp;x\le 0\end{cases}</span></td><td>负区间有小梯度，解决神经元死亡；保持 ReLU 的高效</td><td>效果依赖 α；仍非零中心化</td><td>替代 ReLU</td></tr>
+<tr><td>PReLU（α 可学习）<br><span class='tex'>f(x)=\begin{cases}x,&amp;x&gt;0\\\alpha x,&amp;x\le 0\end{cases}</span></td><td>自适应学习负斜率，提升表达能力</td><td>增加少量参数，可能过拟合</td><td>深层 CNN（ResNet）</td></tr>
+<tr><td>Sigmoid<br><span class='tex'>f(x)=\frac{1}{1+e^{-x}}</span></td><td>输出平滑，范围 (0,1)；易于求导：<span class='tex'>f'(x)=f(x)(1-f(x))</span></td><td>两端饱和，梯度消失严重；非零中心；指数计算较慢</td><td>二分类输出层、门控（LSTM）</td></tr>
+<tr><td>Tanh<br><span class='tex'>f(x)=\frac{e^x-e^{-x}}{e^x+e^{-x}}</span></td><td>输出零中心化，范围 (-1,1)；梯度比 Sigmoid 强</td><td>仍有梯度消失；指数计算慢</td><td>RNN 隐藏层、浅层网络</td></tr>
+<tr><td>Softmax<br><span class='tex'>f(x_i)=\frac{e^{x_i}}{\sum_{j=1}^{n}e^{x_j}}</span></td><td>输出概率分布，和为 1；适合多分类</td><td>数值不稳定（需减最大值技巧）；类别间竞争</td><td>多分类输出层、注意力机制</td></tr>
+<tr><td>GELU<br><span class='tex'>f(x)=x\cdot\Phi(x)</span><br>近似：<br><span class='tex'>\begin{aligned}&amp;0.5x\bigl(1+\tanh\bigl[\\&amp;\sqrt{2/\pi}\,(x+0.044715x^3)\bigr]\bigr)\end{aligned}</span></td><td>平滑非线性，更符合神经激活特性；在 Transformer 中表现优异</td><td>计算相对复杂；理论解释较复杂</td><td>Transformer、BERT/GPT</td></tr>
+<tr><td>Swish（β 常为 1 或可学习）<br><span class='tex'>f(x)=x\cdot\text{sigmoid}(\beta x)</span></td><td>平滑非单调，实证优于 ReLU；Google 搜索提出</td><td>计算稍慢（含 Sigmoid）；理论支持较少</td><td>替代 ReLU 的实验选择</td></tr>
+<tr><td>Mish<br><span class='tex'>f(x)=x\cdot\tanh(\text{softplus}(x))</span><br><span class='tex'>\text{softplus}(x)=\ln(1+e^x)</span></td><td>平滑连续，避免梯度截断；某些任务优于 Swish</td><td>计算成本最高，内存占用较大</td><td>目标检测（YOLOv4）、追求精度的场景</td></tr>
+<tr><td>SiLU（β=1 的 Swish）<br><span class='tex'>f(x)=x\cdot\text{sigmoid}(x)</span></td><td>性能稳定，计算相对简单</td><td>与 Swish 类似</td><td>YOLOv5/v7、轻量级网络</td></tr></table></div>` },
 { k: 'pool-fc', c: 'c1', t: 'extra', p: '5–6', title: '池化层与全连接层', html: R`
-<ul><li>池化层：用于降维和特征不变性提取。最大池化取局部最大值、保留显著特征；平均池化取平均值、平滑特征。常用 2×2 窗口，步长与窗口相同。</li>
-<li>全连接层：把高层特征映射到最终输出（如分类概率），矩阵乘法加偏置；参数量大，通常在 CNN 末尾用 1~2 层。</li>
+<ul><li>池化层：用于降维和特征不变性提取。最大池化取局部最大值、保留显著特征；平均池化取平均值、平滑特征。常用 2×2 窗口，步长与窗口相同（无重叠）；输出尺寸用类似卷积层的公式，通常无填充。</li>
+<li>全连接层：把高层特征映射到最终输出（如分类概率），矩阵乘法加偏置（<code>y = Wx + b</code>）；参数量大，通常在 CNN 末尾用 1~2 层。</li>
 <li>改进：现代 CNN 常用全局平均池化（Global Average Pooling）替代全连接层，减少参数量。</li></ul>` },
 { k: 'bn', c: 'c1', t: 'choice', p: '6', title: '批量归一化层（BN）的作用', html: R`
 <p><u>作用：标准化每一层的输入，加速训练、缓解梯度消失/爆炸。</u></p>
@@ -490,11 +515,11 @@ window.ITEMS.push(
 v = β2*v + (1-β2)*(∇J)^2      # 偏差校正后更新参数</code></pre>` },
 { k: 'optim', c: 'c1', t: 'extra', p: '7–9', title: '其他优化器对比与选择建议', html: R`
 <div class='scroll'><table><tr><th>优化器</th><th>核心思想</th><th>要点</th></tr>
-<tr><td>SGD</td><td>沿当前批次负梯度方向更新：<code>θ = θ - η*∇J(θ)</code></td><td>简单；学习率难选，所有参数同一学习率，振荡、收敛慢；常用于经典 CNN 的精细调优</td></tr>
-<tr><td>SGD + Momentum</td><td>累积历史梯度的指数加权平均（惯性）：<code>v = β*v + (1-β)*∇J(θ)</code>，<code>θ = θ - η*v</code></td><td>加速收敛、减少振荡、有助穿越鞍点；多一个超参数 β</td></tr>
-<tr><td>Adagrad</td><td>为每个参数自适应分配学习率</td><td>适合稀疏数据；分母持续累积，学习率单调递减，可能过早停止学习；视觉中较少用</td></tr>
-<tr><td>RMSProp</td><td>用指数移动平均累积历史梯度平方，改进 Adagrad 的学习率衰减</td><td>训练 RNN 的经典选择；通常被 Adam 超越</td></tr>
-<tr><td>AdamW</td><td>把权重衰减与梯度更新解耦，直接加到参数上</td><td>泛化通常优于 Adam；训练 ViT、Swin、MAE、CLIP、SAM 的标准选择</td></tr></table></div>
+<tr><td>SGD</td><td>沿当前批次负梯度方向更新：<code>θ = θ - η*∇J(θ)</code></td><td>简单、理论清晰，大批量数据稳定；易陷入局部最优或鞍点，学习率难选，所有参数同一学习率，振荡、收敛慢；常用于经典 CNN 的精细调优</td></tr>
+<tr><td>SGD + Momentum</td><td>累积历史梯度的指数加权平均（惯性）：<code>v = β*v + (1-β)*∇J(θ)</code>，<code>θ = θ - η*v</code></td><td>加速收敛、减少振荡、有助穿越鞍点；多一个超参数 β，可能在最小值附近越过（overshoot）</td></tr>
+<tr><td>Adagrad</td><td>为每个参数自适应分配学习率（梯度大的用小学习率，梯度小的用大学习率）：<code>G = G + (∇J(θ))^2</code>，<code>θ = θ - η/(√G + ε)*∇J(θ)</code></td><td>适合稀疏数据；分母持续累积，学习率单调递减，可能过早停止学习；视觉中较少用</td></tr>
+<tr><td>RMSProp</td><td>用指数移动平均累积历史梯度平方，改进 Adagrad 的学习率衰减：<code>E[g^2] = ρ*E[g^2] + (1-ρ)*(∇J(θ))^2</code>，<code>θ = θ - η/(√E[g^2] + ε)*∇J(θ)</code></td><td>适合非平稳目标；多一个超参数 ρ；训练 RNN 的经典选择；通常被 Adam 超越</td></tr>
+<tr><td>AdamW</td><td>把权重衰减与梯度更新解耦，直接加到参数上：<code>θ = θ - η*(m_hat/(√v_hat + ε) + λ*θ)</code></td><td>泛化通常优于 Adam，λ 更好调；小模型或传统 CNN 上优势可能不明显；训练 ViT、Swin、MAE、CLIP、SAM 的标准选择</td></tr></table></div>
 <h4>选择建议</h4>
 <ul><li>泛化性能至上：经典 CNN 彻底调优，选 SGD+Momentum。</li><li>效率与通用性：快速启动项目或训练常规 CNN/GAN，首选 Adam。</li><li>现代架构：视觉 Transformer 或大模型，使用 AdamW。</li></ul>` },
 { k: 'loss', c: 'c1', t: 'extra', p: '9', title: '常用损失函数', html: R`
@@ -562,9 +587,10 @@ window.ITEMS.push(
 <li>局限：对类别不平衡不敏感，99% 是负样本时全部预测负类也有 99% 准确率。</li>
 <li>Top-k 准确率：预测概率最高的前 k 个类别中包含真实标签的比例。Top-1 即传统准确率；Top-5 指前 5 个类别包含真实标签即算正确。</li></ul>
 <span class='tex blk'>\text{Top-k Acc}=\frac{\sum_{i=1}^{N}\mathbb{I}\left(y_i\in\{\text{top-k predictions for }x_i\}\right)}{N}</span>
-<ul><li>应用：大规模分类（ImageNet 1000 类，Top-5 更能反映实用性）；细粒度分类（鸟类、车型）；推荐系统场景。</li></ul>` },
+<ul><li>特点：对模型“确定性”要求更低，允许不确定时给出多个可能答案；预测在相关范围内也算部分正确。</li>
+<li>应用：大规模分类（ImageNet 1000 类，Top-5 更能反映实用性）；细粒度分类（鸟类、车型）；推荐系统场景。</li></ul>` },
 { k: 'cm', c: 'c2', t: 'extra', p: '14–15', title: '混淆矩阵、精确率、召回率、F1', html: R`
-<ul><li>混淆矩阵：N×N 矩阵，行表示真实类别，列表示预测类别。</li>
+<ul><li>混淆矩阵：N×N 矩阵，行表示真实类别，列表示预测类别；直观展示错误类型，辅助计算精确率、召回率。</li>
 <li>TP 正类预测为正类；FP 负类预测为正类（误报）；FN 正类预测为负类（漏报）；TN 负类预测为负类。</li></ul>
 <span class='tex blk'>\text{Precision}=\frac{TP}{TP+FP}\qquad\text{Recall}=\frac{TP}{TP+FN}\qquad F1=2\times\frac{\text{Precision}\times\text{Recall}}{\text{Precision}+\text{Recall}}</span>
 <ul><li>精确率：预测为正类的样本中真实为正类的比例，重视减少误报（垃圾邮件检测）。</li>
@@ -636,14 +662,14 @@ window.ITEMS.push(
 { k: 'tl-how', c: 'c2', t: 'extra', p: '19–20', title: '迁移学习的核心方法与关键问题', html: R`
 <div class='scroll'><table><tr><th>方法</th><th>操作</th><th>适用场景</th></tr>
 <tr><td>特征提取</td><td>冻结预训练模型的卷积层，只训练新增的分类层</td><td>目标数据少（几百张）；新任务与预训练任务相似（ImageNet→花卉分类）</td></tr>
-<tr><td>微调</td><td>解冻部分或全部层，用新数据调整参数。技巧：分层学习率（底层小、顶层大）、部分解冻（逐步解冻后几层）</td><td>目标数据较多（1 万+ 张）；新任务与预训练任务差异较大（自然图像→卫星图像）</td></tr>
-<tr><td>领域自适应（了解即可）</td><td>对抗训练对齐特征分布（DANN）；CORAL、MMD 减少域间差异</td><td>源域与目标域分布不同（真实照片→素描）</td></tr></table></div>
+<tr><td>微调</td><td>解冻部分或全部层，用新数据调整参数。技巧：分层学习率（底层小、顶层大）、部分解冻（逐步解冻后几层，如 ResNet 的 layer4）</td><td>目标数据较多（1 万+ 张）；新任务与预训练任务差异较大（自然图像→卫星图像）</td></tr>
+<tr><td>领域自适应（了解即可）</td><td>对抗训练对齐特征分布（DANN）；CORAL、MMD 减少域间差异</td><td>源域与目标域分布不同（真实照片→素描）。应用：自动驾驶（虚拟数据→真实路况）、医学影像（不同设备采集的数据）</td></tr></table></div>
 <pre><code>model = torchvision.models.resnet18(pretrained=True)
 for param in model.parameters():  # 冻结所有层
     param.requires_grad = False
 model.fc = nn.Linear(512, 10)    # 替换最后一层</code></pre>
 <h4>关键问题</h4>
-<ul><li>负迁移：源任务与目标任务无关（人脸识别模型初始化植物分类器）。对策：选领域相近的预训练模型；用领域自适应。</li>
+<ul><li>负迁移：源任务与目标任务无关（人脸识别模型初始化植物分类器）。对策：选领域相近的预训练模型（如场景分类模型→遥感图像）；用领域自适应。</li>
 <li>过拟合：目标数据过少，微调时模型记忆噪声。对策：冻结更多底层（只微调最后 1–2 层）；强数据增强（MixUp、CutMix）。</li>
 <li>计算资源限制：用轻量级模型（MobileNet）；混合精度训练（FP16）。</li></ul>` },
 
@@ -701,7 +727,7 @@ window.ITEMS.push(
 <li>平均召回率（AR）：不同检测框数量限制下的召回率，如 AR@100（每图最多 100 个框）。</li>
 <li>学术研究：主要看 mAP@[0.5:0.95] 及 APₛ/APₘ/APₗ。</li>
 <li>工业应用：安防/医疗重视召回率（减少漏检）；工业质检重视精确率（减少误检）；实时系统看 mAP@0.5 + FPS。</li>
-<li>注意：不同数据集的 mAP 不可直接比较，要确认评估标准和 IoU 阈值一致。</li></ul>` },
+<li>注意：不同数据集的 mAP 不可直接比较，要确认评估标准和 IoU 阈值一致；部署时还要综合评估精度、速度和资源消耗。</li></ul>` },
 
 /* ---------- R-CNN 系列 ---------- */
 { k: 'rcnn', c: 'c3', t: 'extra', p: '23–24', title: 'R-CNN 系列：R-CNN → Fast R-CNN → Faster R-CNN', html: R`
@@ -710,7 +736,8 @@ window.ITEMS.push(
 <tr><td>Fast R-CNN</td><td>多任务损失（分类损失 + 边界框回归损失合并），实现端到端训练；RoI Pooling 把不同大小的候选区域统一为固定大小的特征图</td><td>保持精度的同时显著提高速度和训练效率</td><td>仍依赖 Selective Search 等外部算法生成候选区域</td></tr>
 <tr><td>Faster R-CNN</td><td>引入 RPN（Region Proposal Network）生成候选区域，摆脱外部算法；RPN 是全卷积结构，同时预测候选区域位置和类别概率；与 Fast R-CNN 共享卷积层</td><td>高精度且速度显著提高，是目标检测的标杆算法</td><td>小目标、遮挡目标等复杂场景仍有挑战</td></tr></table></div>
 <ul><li>NMS（非极大值抑制）：按置信度排序，保留最高分框，剔除与其 IoU 超过阈值的冗余框，避免同一目标被重复检测。</li>
-<li>RPN 结构：先用一个卷积核做 sliding window，再引出两条支路，一条预测 proposal 的标签，一条预测 proposal 的坐标偏置。</li>
+<li>Faster R-CNN 流程（插图）：图像 → 卷积层 → 特征图 → RPN 给出候选区域 → RoI Pooling → 分类与边界框回归。</li>
+<li>RPN 结构：先用一个卷积核做 sliding window，给特征图的每个点加入周围的空间信息，再引出两条支路，一条预测 proposal 的标签，一条预测 proposal 的坐标偏置。</li>
 <li>Faster R-CNN 的损失：分类用 cross entropy，回归用 smooth L1。</li>
 <li>ROI Pooling：把 ROI 在原图中的框映射到 feature map 上，按指定的 pool_w、pool_h 等分，每个网格做 pooling，得到统一大小。</li></ul>` },
 
@@ -747,9 +774,10 @@ window.ITEMS.push(
 <li>支持多任务：检测、实例分割、姿态估计。</li>
 <li>Ultralytics 团队推出，延续 YOLOv5 风格；比 YOLOv5 提升约 10% mAP；支持 ONNX、TensorRT 部署。</li></ul>` },
 { k: 'yolov45', c: 'c3', t: 'extra', p: '27', title: 'YOLOv4 与 YOLOv5（2020）', html: R`
-<ul><li>YOLOv4：主干 CSPDarknet53（CSPNet，减少计算量并增强梯度流）；PANet 替换 FPN；Mosaic（4 张图拼接，提升小目标检测）与 CutMix 数据增强；Mish 激活；CIoU Loss（考虑重叠区域、中心点距离和长宽比）；SAM 空间注意力模块。</li>
+<ul><li>YOLOv4：主干 CSPDarknet53（CSPNet，减少计算量并增强梯度流）；PANet（路径聚合网络）替换 FPN，加强特征融合；Mosaic（4 张图拼接，提升小目标检测）与 CutMix 数据增强；Mish 激活；CIoU Loss（考虑重叠区域、中心点距离和长宽比）；SAM 空间注意力模块。</li>
 <li>YOLOv4 提出 Bag of Freebies（不增加推理成本的训练技巧）和 Bag of Specials（轻微增加计算量的模块）。</li>
-<li>YOLOv5：Ultralytics 开源，无正式论文，工程优化为主；主干是 CSPDarknet53 变体，Neck 为 PANet + 改进的 SPP；自适应锚框（训练时自动计算最佳锚框尺寸）；PyTorch 实现；s/m/l/x 多个版本。</li></ul>` },
+<li>YOLOv5：Ultralytics 开源，无正式论文，工程优化为主；主干是 CSPDarknet53 变体，Neck 为 PANet + 改进的 SPP；自适应锚框（训练时自动计算最佳锚框尺寸）；数据增强用 Mosaic、HSV 调整、随机仿射变换；PyTorch 实现，API 简洁；版本有 s（小）、m（中）、l（大）、x（超大）。</li>
+<li>YOLOv5 的争议：无正式论文、创新性不足，被部分学者认为是“非官方版本”，但工业界广泛采用。</li></ul>` },
 { k: 'yolo-sum', c: 'c3', t: 'extra', p: '28–29', title: 'YOLO 系列演进总结', html: R`
 <div class='scroll'><table><tr><th>版本</th><th>核心贡献</th><th>主干网络</th><th>关键创新点</th></tr>
 <tr><td>v1</td><td>单阶段检测，端到端回归</td><td>自定义 CNN</td><td>网格预测，全局推理</td></tr>
@@ -759,7 +787,7 @@ window.ITEMS.push(
 <tr><td>v5</td><td>工程优化，易用性</td><td>CSP 变体</td><td>自适应锚框，PyTorch 生态</td></tr>
 <tr><td>v8</td><td>无锚框设计，多任务支持</td><td>CSPDarknet 变体</td><td>解耦头，动态标签分配</td></tr></table></div>
 <ul><li>YOLOv6（2022，美团）：重参数化设计，面向工业场景；YOLOv7（2022）：模型缩放和级联训练策略。</li>
-<li>YOLO 系列的核心思想始终是平衡速度和精度，同时适应工业部署需求。</li></ul>` },
+<li>YOLO 系列的核心思想始终是平衡速度和精度，同时适应工业部署需求；后续版本更多是工程优化与前沿技术的结合，而非颠覆性创新。</li></ul>` },
 { k: 'yolo-label', c: 'c3', t: 'essay', p: '29–30', title: '读懂 YOLO 标注格式（计算题）', html: R`
 <p><mark>读懂 YOLO 标注格式</mark>。这一题在讲义中同时有黄底和横线。</p>
 <pre><code>&lt;class_id&gt; &lt;x_center_norm&gt; &lt;y_center_norm&gt; &lt;width_norm&gt; &lt;height_norm&gt;</code></pre>
@@ -774,7 +802,8 @@ window.ITEMS.push(
 <ul><li>Facebook AI Research 提出，ECCV 2020 最佳论文奖；首个完全端到端的基于 Transformer 的目标检测框架。</li>
 <li>编码器-解码器架构：把目标检测视为集合预测问题，直接输出固定数量的预测框。</li>
 <li>二分图匹配损失：用匈牙利算法做一对一标签分配，避免 NMS 后处理。</li>
-<li>位置编码与对象查询（Object Queries）；并行解码，一次性预测所有结果。</li>
+<li>流程（插图）：CNN 主干提取特征，加上位置编码 → 编码器 → 解码器（输入对象查询）→ FFN 预测头，每个查询输出“类别 + 框”或“无目标”。</li>
+<li>可学习的位置编码与对象查询（Object Queries）；并行解码，一次性预测所有结果。</li>
 <li>优势：去除锚框生成、NMS 等手工设计模块；大目标表现优异；易扩展到全景分割、姿态估计。</li>
 <li>局限：训练收敛慢（约 500 epoch）；小目标性能较弱；计算开销大。</li>
 <li>后续：Deformable DETR（可变形注意力，加速收敛并提升小目标）；DAB-DETR（动态锚框作为查询）；DN-DETR（去噪训练，解决二分图匹配不稳定）。</li></ul>` }
@@ -850,7 +879,9 @@ window.ITEMS.push(
 <li>何恺明团队 2017 年提出；变体有 PANet、Mask Scoring R-CNN、Cascade Mask R-CNN、HTC。</li></ul>` },
 { k: 'yolov8seg', c: 'c4', t: 'extra', p: '37', title: 'YOLOv8-seg', html: R`
 <ul><li>Ultralytics 团队在 YOLOv8 检测框架上扩展的单阶段实例分割模型。</li>
-<li>延续 YOLO 系列“端到端、高速度”的思路，无需候选区域即可同时输出类别、边界框与像素级掩码。</li></ul>` }
+<li>延续 YOLO 系列“端到端、高速度”的思路，无需候选区域即可同时输出类别、边界框与像素级掩码。</li>
+<li>结构（插图，输入 640×640）：主干由 CBS、C2f、SPPF 组成 → 颈部反复上采样、拼接（Concat）融合多尺度特征 → 80×80、40×40、20×20 三个尺度的检测头。</li>
+<li>每个尺度有三个分支：边界框、类别（通道数为类别数 nc）、32 个掩码系数；另有一个 Proto 分支输出 32 张 160×160 的原型掩码，两者组合得到每个目标的掩码（组合这一步图里没写，是补充说明）。</li></ul>` }
 );
 })();
 </script>
@@ -860,7 +891,7 @@ const R = String.raw;
 /* The two code-fill questions. Shaded blocks are the parts the handout marks with ****. */
 window.ITEMS.push(
 { k: 'cls-code', c: 'c2', t: 'essay', p: '17–18', title: '图像分类示例代码（迁移学习，ResNet18）', html: R`
-<p><mark>图像分类的示例</mark>。黄色底的四段是讲义用 <code>****</code> 标出的重点，5 个空大概率出在这里；橙色块是我猜的挖空位置。</p>
+<p><mark>图像分类的示例</mark>。左侧有蓝线的四段是讲义用 <code>****</code> 标出的重点，5 个空大概率出在这里；带下划线的是我猜的挖空位置。</p>
 <pre><code>from torchvision import transforms, datasets, models
 from torch.utils.data import DataLoader
 import torch, torch.nn as nn, torch.optim as optim
@@ -909,7 +940,7 @@ scheduler = optim.lr_scheduler.CosineAnnealingLR(
 <li>先冻结、再替换 <code>model.fc</code>：新建的层默认可训练；输入维度取原 fc 的 <code>in_features</code>，输出维度等于类别数。</li>
 <li>没有标 <code>****</code> 的部分：损失用交叉熵，优化器只接收可训练的参数，学习率用余弦退火。</li></ul>` },
 { k: 'yolo-code', c: 'c3', t: 'essay', p: '29', title: 'YOLOv8 训练、推理示例', html: R`
-<p><mark>YOLOv8 训练、推理示例</mark>。讲义只在“训练模型”这一段标了 <code>****</code>（黄色底），所以 5 个空大概率是 <code>model.train(...)</code> 的参数；橙色块是我猜的挖空位置。</p>
+<p><mark>YOLOv8 训练、推理示例</mark>。讲义只在“训练模型”这一段标了 <code>****</code>（左侧有蓝线），所以 5 个空大概率是 <code>model.train(...)</code> 的参数；带下划线的是我猜的挖空位置。</p>
 <pre><code>from ultralytics import YOLO
 
 device = torch.device(
@@ -941,6 +972,52 @@ model.predict(source="video.mp4", save=True)</code></pre>
 <ul><li><code>patience=10</code>：验证指标连续 10 轮不提升就停止（早停）。</li>
 <li><code>metrics.box.map</code> 对应 mAP@[0.5:0.95]，<code>metrics.box.map50</code> 对应 mAP@0.5。</li>
 <li>讲义的代码用到了 <code>torch</code> 但没有写 <code>import torch</code>，实际运行要补上。</li></ul>` }
+);
+})();
+</script>
+<script>
+(function () {
+const R = String.raw;
+/* Details the handout gives around the marked points; they only show on the 其他考纲 page. */
+window.ITEMS.push(
+{ k: 'net-more', c: 'c2', t: 'extra', p: '10–12', title: '五个经典网络：作者与结构补充', html: R`
+<div class='scroll'><table><tr><th>网络</th><th>作者</th><th>补充</th></tr>
+<tr><td>AlexNet</td><td>Alex Krizhevsky 等（Geoffrey Hinton 团队）</td><td>首次利用 GPU（GTX 580）加速 CNN；重叠池化提升特征鲁棒性</td></tr>
+<tr><td>VGGNet</td><td>牛津大学 Visual Geometry Group</td><td>VGG-16 插图：五组 3×3 卷积，通道数 64 → 128 → 256 → 512 → 512，每组后接一次池化，特征图从 224×224 缩到 7×7</td></tr>
+<tr><td>GoogLeNet</td><td>Google 团队（Szegedy 等）</td><td>也叫 Inception v1</td></tr>
+<tr><td>ResNet</td><td>何恺明等（Microsoft Research）</td><td>由残差块（BasicBlock/Bottleneck）堆叠而成，开启千层网络时代</td></tr>
+<tr><td>ViT</td><td>Google Research 团队（Dosovitskiy 等）</td><td>Patch Embedding 把 H×W×C 的图像转换为 N×(P²·C) 的序列；预训练数据：ImageNet-21K（1400 万图像）、JFT-300M（3 亿图像）</td></tr></table></div>
+<p>注意：讲义正文写 VGG 是“2 层全连接”，插图画的却是 FC 4096、FC 4096、FC 1000 三层，两处对不上，拿不准就问老师。</p>` },
+{ k: 'yolo-paper', c: 'c3', t: 'extra', p: '25–28', title: 'YOLO 各版本：论文、目标与细节补充', html: R`
+<div class='scroll'><table><tr><th>版本</th><th>论文 / 发布</th><th>补充</th></tr>
+<tr><td>v1</td><td>You Only Look Once: Unified, Real-Time Object Detection（CVPR 2016）</td><td>每个网格只预测固定数量的框，所以小目标和密集物体效果差</td></tr>
+<tr><td>v2</td><td>YOLO9000: Better, Faster, Stronger（CVPR 2017）</td><td>目标：提升精度和速度，支持多尺度训练</td></tr>
+<tr><td>v3</td><td>YOLOv3: An Incremental Improvement（Tech Report 2018）</td><td>FPN 通过上采样和融合不同层特征，提升大小目标的检测能力；实时性略逊于 YOLOv4-Tiny 这类轻量级模型</td></tr>
+<tr><td>v4</td><td>YOLOv4: Optimal Speed and Accuracy of Object Detection（2020）</td><td>目标：在保持实时性的前提下优化精度</td></tr>
+<tr><td>v5</td><td>Ultralytics 2020 年开源，无正式论文</td><td>工程优化为主，易用、部署友好</td></tr>
+<tr><td>v8</td><td>Ultralytics 2023 年推出</td><td>定位：通用的检测、分割、姿态估计模型；插图分 Backbone、Neck、Head 三部分，Head 是解耦头</td></tr></table></div>` },
+{ k: 'seg-more', c: 'c4', t: 'extra', p: '31–35', title: '图像分割的定义，DeepLab 与 Unet 细节', html: R`
+<ul><li>图像分割：把图像划分为多个具有特定统计特征或语义信息的子区域或像素集合。</li>
+<li>DeepLab 由谷歌团队提出。V1 把最后三个全连接层换成 3×3 卷积后，输出特征图为 28×28；V2 用多尺度训练和更大的感受野提高精度；V3 的批量归一化和 ReLU 提高泛化能力。</li>
+<li>空洞卷积插图：3×3 的卷积核隔着取样，参数不变，覆盖的范围更大。</li></ul>
+<h4>Unet 插图</h4>
+<ul><li>左侧编码器：每级做 3×3 卷积 + ReLU，再用 2×2 最大池化缩小；通道数 64 → 128 → 256 → 512 → 1024。</li>
+<li>右侧解码器：每级用 2×2 上卷积放大，再拼上左侧同级的特征（copy and crop）。</li>
+<li>最后用 1×1 卷积输出分割图。插图里输入 572×572，输出 388×388。</li></ul>` },
+{ k: 'mask-more', c: 'c4', t: 'extra', p: '35–36', title: 'Mask R-CNN：流程、优势与变体', html: R`
+<ul><li>数据流：输入 → ResNet-FPN 主干 → 特征图 → RPN 给出候选区域 → RoIAlign → 分类、边界框、掩码三个分支。</li>
+<li>ROIPooling 的两次量化误差：一次在原图到特征图的坐标映射，一次在把浮点数边界量化为整数。</li>
+<li>掩码分支用全卷积网络（FCN）为每个类别预测一个小的二值掩码（如 28×28），再上采样到 ROI 大小。</li></ul>
+<h4>特点与优势</h4>
+<ul><li>高精度：在 COCO 上同时刷新实例分割、目标检测和人体关键点检测的记录。</li>
+<li>灵活：可扩展到人体姿态估计（加关键点分支）、全景分割。</li>
+<li>端到端训练：所有组件联合训练。</li></ul>
+<h4>后续变体</h4>
+<table><tr><th>变体</th><th>改了什么</th></tr>
+<tr><td>PANet</td><td>自底向上的路径增强 + 自适应特征池化，提升信息流和特征质量</td></tr>
+<tr><td>Mask Scoring R-CNN</td><td>增加掩码质量打分头，以掩码 IoU 为回归目标，让置信度与掩码质量更相关</td></tr>
+<tr><td>Cascade Mask R-CNN</td><td>引入级联结构，多个阶段逐步优化检测框和掩码</td></tr>
+<tr><td>HTC（Hybrid Task Cascade）</td><td>把语义分割和实例分割的特征交叉融合，多任务协同更好</td></tr></table>` }
 );
 })();
 </script>
@@ -1167,7 +1244,7 @@ const store = {
 };
 const done = new Set(store.get('done', []));
 const wrong = new Set(store.get('wrong', []));
-const st = { ch: 'all', q: '', extra: false };
+const st = { ch: 'all', q: '', mq: '' };
 const setCtl = (id, prop, v) => { try { $(id)[prop] = v; } catch (e) { /* not upgraded yet */ } };
 
 /* ---------- rows ---------- */
@@ -1233,15 +1310,26 @@ QLIST.forEach((x) => {
 });
 
 /* ---------- key points ---------- */
-const pts = ITEMS.filter((it) => it.t !== 'essay');
-pts.forEach((it) => {
-  const [d, b] = row(it, CH[it.c] + (it.t === 'extra' ? ' · 补充' : '') + ' · 讲义 p.' + it.p, '');
+const pts = ITEMS.filter((it) => it.t === 'choice');
+/* What the handout does not mark lives on its own page, chapter by chapter in page order. */
+const more = ITEMS.filter((it) => it.t === 'extra').sort((a, b) => a.c.localeCompare(b.c) || parseInt(a.p, 10) - parseInt(b.p, 10));
+function addPoint(it, list, top) {
+  const [d, b] = row(it, top, '');
   b.innerHTML = it.html; // the outline's own content, written in the data files
   const key = [...new Set([...b.querySelectorAll('u')].map((u) => u.textContent.trim()))].join('；');
   if (key.length >= 4) d.querySelector('summary').appendChild(el('div', 'r-key', key));
   it.text = (it.title + ' ' + b.textContent).toLowerCase();
   b.appendChild(doneBox(it.k));
-  $('points-list').appendChild(d);
+  $(list).appendChild(d);
+}
+pts.forEach((it) => addPoint(it, 'points-list', CH[it.c] + ' · 讲义 p.' + it.p));
+more.forEach((it, i) => {
+  if (!i || more[i - 1].c !== it.c) {
+    const h = el('h3', 'm-ch', CH[it.c]);
+    h.id = 'more-' + it.c;
+    $('more-list').appendChild(h);
+  }
+  addPoint(it, 'more-list', '讲义 p.' + it.p);
 });
 if (window.katex) {
   document.querySelectorAll('.tex').forEach((n) => {
@@ -1252,21 +1340,29 @@ if (window.katex) {
 }
 
 function renderPoints() {
-  let n = 0, ne = 0;
+  let n = 0;
   pts.forEach((it) => {
-    const ok = (st.ch === 'all' || it.c === st.ch) && (!st.q || it.text.includes(st.q)) && (it.t !== 'extra' || st.extra || !!st.q);
+    const ok = (st.ch === 'all' || it.c === st.ch) && (!st.q || it.text.includes(st.q));
     $('item-' + it.k).hidden = !ok;
-    if (ok) { if (it.t === 'extra') ne += 1; else n += 1; }
+    if (ok) n += 1;
   });
-  const nd = pts.filter((it) => done.has(it.k)).length;
-  $('points-count').textContent = n + ' 个客观题考点' + (ne ? ' · ' + ne + ' 个补充' : '') + ' · 已掌握 ' + nd + ' 个';
-  $('points-empty').hidden = n + ne > 0;
+  $('points-count').textContent = n + ' 个客观题考点 · 已掌握 ' + pts.filter((it) => done.has(it.k)).length + ' 个';
+  $('points-empty').hidden = n > 0;
+}
+function renderMore() {
+  const shown = more.filter((it) => !st.mq || it.text.includes(st.mq));
+  more.forEach((it) => {
+    $('item-' + it.k).hidden = !shown.includes(it);
+    $('more-' + it.c).hidden = !shown.some((x) => x.c === it.c);
+  });
+  $('more-count').textContent = shown.length + ' 条 · 已掌握 ' + more.filter((it) => done.has(it.k)).length + ' 条';
+  $('more-empty').hidden = shown.length > 0;
 }
 function renderEssay() {
   $('essay-progress').textContent = '已掌握 ' + QLIST.filter((x) => done.has(x.k)).length + ' / ' + QLIST.length;
 }
 function showView(v, keepScroll) {
-  ['essay', 'quiz', 'points'].forEach((name) => { $('v-' + name).hidden = name !== v; });
+  ['essay', 'quiz', 'points', 'more'].forEach((name) => { $('v-' + name).hidden = name !== v; });
   if (!keepScroll) window.scrollTo(0, 0);
 }
 function jump(k) {
@@ -1275,10 +1371,14 @@ function jump(k) {
   if (it.t === 'essay') {
     setCtl('view', 'value', 'essay');
     showView('essay', true);
+  } else if (it.t === 'extra') {
+    st.mq = '';
+    setCtl('mq', 'value', ''); setCtl('view', 'value', 'more');
+    showView('more', true);
+    renderMore();
   } else {
     st.ch = 'all'; st.q = '';
-    if (it.t === 'extra') st.extra = true;
-    setCtl('ch', 'value', 'all'); setCtl('q', 'value', ''); setCtl('extra', 'checked', st.extra);
+    setCtl('ch', 'value', 'all'); setCtl('q', 'value', '');
     setCtl('view', 'value', 'points');
     showView('points', true);
     renderPoints();
@@ -1413,7 +1513,7 @@ document.addEventListener('ryugi-change', (e) => {
     document.querySelectorAll('.shown').forEach((n) => n.classList.remove('shown'));
   } else if (id === 'ch') { st.ch = d.value || 'all'; renderPoints(); }
   else if (id === 'q') { st.q = String(d.value || '').trim().toLowerCase(); renderPoints(); }
-  else if (id === 'extra') { st.extra = on; renderPoints(); }
+  else if (id === 'mq') { st.mq = String(d.value || '').trim().toLowerCase(); renderMore(); }
   else if (id === 'quiz-type') { qz.type = d.value || 'all'; rebuild(); }
   else if (id === 'quiz-ch') { qz.ch = d.value || 'all'; rebuild(); }
   else if (id === 'quiz-wrong') { qz.wrongOnly = on; rebuild(); }
@@ -1423,11 +1523,12 @@ document.addEventListener('ryugi-change', (e) => {
     store.set('done', [...done]);
     const mark = $('mark-' + k);
     if (mark) mark.hidden = !on;
-    renderEssay(); renderPoints();
+    renderEssay(); renderPoints(); renderMore();
   }
 });
 renderEssay();
 renderPoints();
+renderMore();
 rebuild();
 })();
 </script>
@@ -1453,7 +1554,7 @@ style.textContent = `
   .ibar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
   .istat { color: var(--ink2); font-size: 13px; }
   .bl.typing, .testing .bl.typing:not(.shown) { background: none; padding: 0; color: inherit; }
-  .blin { font: 14px ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink); background: var(--surface); border: 1.5px solid var(--s-essay); border-radius: 4px; padding: 0 4px; height: 22px; max-width: 100%; }
+  .blin { font: 14px ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink); background: var(--surface); border: 1.5px solid var(--axis); border-radius: 4px; padding: 0 4px; height: 22px; max-width: 100%; }
   .bl.right .blin { border-color: #0aac23; }
   .bl.wrongv .blin { border-color: #dc3c3d; }
   @media (max-width: 760px) { .blin { font-size: 16px; height: 26px; } }
@@ -2233,7 +2334,7 @@ const cE = chip(), cP = chip(), cW = chip();
 function refresh() {
   const essays = document.querySelectorAll('#essay-list details.row').length;
   const e = document.querySelectorAll('#essay-list .r-done:not([hidden])').length;
-  const rows = [...document.querySelectorAll('#points-list details.row')].filter((d) => !d.querySelector('.r-top').textContent.includes('补充'));
+  const rows = [...document.querySelectorAll('#points-list details.row')];
   const p = rows.filter((d) => !d.querySelector('.r-done').hidden).length;
   const w = Number((($('quiz-score').textContent.match(/错题本 (\d+)/)) || [0, 0])[1]);
   cE('大题 ' + e + ' / ' + essays, essays ? e / essays : 0);
@@ -2267,10 +2368,10 @@ deco();
 
 /* ---------- remember the last tab ---------- */
 const last = store.get('view', 'essay');
-['essay', 'quiz', 'points'].forEach((v) => {
+['essay', 'quiz', 'points', 'more'].forEach((v) => {
   new MutationObserver(() => { if (!$('v-' + v).hidden) store.set('view', v); }).observe($('v-' + v), { attributes: true, attributeFilter: ['hidden'] });
 });
-if (last === 'quiz' || last === 'points') {
+if (['quiz', 'points', 'more'].includes(last)) {
   const c = $('view');
   try { c.value = last; } catch (e) { /* not upgraded yet */ }
   c.dispatchEvent(new CustomEvent('ryugi-change', { bubbles: true, detail: { value: last } }));
