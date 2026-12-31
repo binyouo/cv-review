@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>《计算机视觉》复习提纲</title><meta name="robots" content="noindex"></head><body style="margin:0"><style>html{background:#F5F2EB}@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){background:#111110}}:root[data-theme="dark"]{background:#111110}.viz-root{min-height:100vh}</style><link rel="stylesheet" href="katex/katex.min.css" />
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>《计算机视觉》复习提纲</title><meta name="robots" content="noindex"></head><body style="margin:0"><style>html{background:#f9f9f9}@media (prefers-color-scheme:dark){html{background:#0b0b0b}}.viz-root{min-height:100vh}</style><link rel="stylesheet" href="katex/katex.min.css" />
 <style>
   .viz-root {
     --plane: var(--background, #f9f9f9); --surface: var(--card, #ffffff);
@@ -138,595 +138,73 @@
     ryugi-input input, ryugi-input-number input { font-size: 16px; }
   }
 
-  /* =========================================================
-     Warm Editorial Academic Aesthetic — CV Final Review
-     ========================================================= */
-  .viz-root {
-    --font-serif: "Songti SC", "Noto Serif SC", "STSong", "Source Han Serif SC", Georgia, "Times New Roman", serif;
-    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-
-    --plane: #F5F2EB;
-    --surface: #FDFCF9;
-    --surface-2: #F0ECE3;
-    --ink: #1C1917;
-    --ink2: #6B655D;
-    --ink3: #9A9288;
-    --hair: rgba(28, 25, 23, 0.09);
-    --grid: rgba(28, 25, 23, 0.07);
-    --axis: rgba(28, 25, 23, 0.22);
-
-    --accent: #244B73;
-    --accent-soft: rgba(36, 75, 115, 0.09);
-    --meter: #244B73;
-    --s-essay: #C2522B;
-    --ok: #1D7A4C;
-    --ok-soft: rgba(29, 122, 76, 0.10);
-    --bad: #C43B3B;
-    --bad-soft: rgba(196, 59, 59, 0.10);
-    --mark-bg: rgba(235, 185, 52, 0.34);
-    --code-bg: #EFECE4;
-    --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
-    --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04), 0 6px 20px rgba(28, 25, 23, 0.035);
-
-    background: var(--plane);
-    color: var(--ink);
-    font: 15px/1.7 var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:where(:not([data-theme="light"])) .viz-root {
-      --plane: #111110;
-      --surface: #1A1918;
-      --surface-2: #22211F;
-      --ink: #ECEAE4;
-      --ink2: #9C968D;
-      --ink3: #6E6A63;
-      --hair: rgba(255, 250, 240, 0.09);
-      --grid: rgba(255, 250, 240, 0.07);
-      --axis: rgba(255, 250, 240, 0.22);
-
-      --accent: #6DA0D2;
-      --accent-soft: rgba(109, 160, 210, 0.14);
-      --meter: #6DA0D2;
-      --s-essay: #E07A55;
-      --ok: #38B376;
-      --ok-soft: rgba(56, 179, 118, 0.14);
-      --bad: #E35D5D;
-      --bad-soft: rgba(227, 93, 93, 0.14);
-      --mark-bg: rgba(235, 185, 52, 0.24);
-      --code-bg: #22211E;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
-      --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.24), 0 12px 28px rgba(0, 0, 0, 0.18);
-    }
-  }
-
-  :root[data-theme="dark"] .viz-root {
-    --plane: #111110;
-    --surface: #1A1918;
-    --surface-2: #22211F;
-    --ink: #ECEAE4;
-    --ink2: #9C968D;
-    --ink3: #6E6A63;
-    --hair: rgba(255, 250, 240, 0.09);
-    --grid: rgba(255, 250, 240, 0.07);
-    --axis: rgba(255, 250, 240, 0.22);
-
-    --accent: #6DA0D2;
-    --accent-soft: rgba(109, 160, 210, 0.14);
-    --meter: #6DA0D2;
-    --s-essay: #E07A55;
-    --ok: #38B376;
-    --ok-soft: rgba(56, 179, 118, 0.14);
-    --bad: #E35D5D;
-    --bad-soft: rgba(227, 93, 93, 0.14);
-    --mark-bg: rgba(235, 185, 52, 0.24);
-    --code-bg: #22211E;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
-    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.24), 0 12px 28px rgba(0, 0, 0, 0.18);
-  }
-
+  .viz-root { -webkit-font-smoothing: antialiased; --accent: var(--meter); --ok: #0aac23; --bad: #dc3c3d; }
   .viz-root button, .viz-root input { font-family: inherit; }
   .viz-root :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  /* ---------- Editorial Header & Eyebrow ---------- */
-  .eyebrow-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-  .eyebrow {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--s-essay);
-  }
-  .theme-btn {
-    appearance: none;
-    border: 1px solid var(--hair);
-    background: var(--surface);
-    color: var(--ink2);
-    font-size: 12px;
-    font-weight: 500;
-    height: 28px;
-    padding: 0 10px;
-    border-radius: 999px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    transition: color 0.15s, border-color 0.15s, background 0.15s;
-  }
-  .theme-btn:hover { color: var(--ink); border-color: var(--axis); }
-
-  h1 {
-    font-family: var(--font-serif);
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.28;
-    margin: 0;
-    color: var(--ink);
-  }
-  .sub {
-    color: var(--ink2);
-    font-size: 13px;
-    line-height: 1.55;
-    margin: 6px 0 0;
-  }
-
-  /* ---------- Progress Strip ---------- */
-  .ov {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 14px;
-    padding: 12px 14px;
-    background: var(--surface);
-    border: 1px solid var(--hair);
-    border-radius: 12px;
-    box-shadow: var(--shadow-sm);
-  }
-  .ovt {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ink2);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .ovm, .qbar2 {
-    height: 3px;
-    border-radius: 999px;
-    background: var(--grid);
-    overflow: hidden;
-    margin-top: 6px;
-  }
-  .ovm i, .qbar2 i {
-    display: block;
-    height: 100%;
-    background: var(--accent);
-    border-radius: 999px;
-    transition: width 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .ov > div:nth-child(3) .ovm { display: none; }
-
-  /* ---------- Navigation ---------- */
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: color-mix(in srgb, var(--plane) 86%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: 10px 0;
-    margin-top: 10px;
-  }
-
-  /* ---------- Buttons ---------- */
-  ryugi-button button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 34px;
-    min-height: 0;
-    padding: 0 14px;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1;
-    color: var(--ink);
-    background: var(--surface);
-    border: 1px solid var(--hair);
-    border-radius: 9px;
-    box-shadow: var(--shadow-sm);
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, transform 0.1s, color 0.15s;
-  }
-  ryugi-button button:hover {
-    background: var(--surface-2);
-    border-color: var(--axis);
-  }
+  /* buttons: one size, one weight */
+  ryugi-button button { display: inline-flex; align-items: center; height: 34px; min-height: 0; padding: 0 14px; font-size: 13px; font-weight: 500; line-height: 1; color: var(--ink); background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; transition: background 0.12s, border-color 0.12s; }
+  ryugi-button button:hover { background: color-mix(in srgb, var(--ink) 6%, var(--surface)); border-color: var(--axis); }
   ryugi-button button:active { transform: translateY(1px); }
+  #quiz-next button, #quiz-submit button, #quiz-again button { height: 38px; padding: 0 22px; font-weight: 600; color: #fff; background: var(--accent); border-color: transparent; }
+  #quiz-next button:hover, #quiz-submit button:hover, #quiz-again button:hover { background: var(--accent); filter: brightness(1.1); }
 
-  #quiz-next button, #quiz-submit button, #quiz-again button {
-    height: 38px;
-    padding: 0 22px;
-    font-weight: 600;
-    color: #FDFCF9;
-    background: var(--accent);
-    border-color: transparent;
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 28%, transparent);
-  }
-  #quiz-next button:hover, #quiz-submit button:hover, #quiz-again button:hover {
-    background: var(--accent);
-    filter: brightness(1.08);
-    border-color: transparent;
-  }
+  /* answer options */
+  .qopt button { display: block; width: 100%; height: auto; min-height: 46px; padding: 11px 14px; font-size: 15px; font-weight: 400; line-height: 1.5; text-align: left; white-space: normal; border-radius: 10px; }
+  .qopt.ok, .qopt.no { outline: none; }
+  .qopt.ok button { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--surface)); }
+  .qopt.no button { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--surface)); }
 
-  /* ---------- Segmented Controls ---------- */
-  ryugi-segmented {
-    display: inline-flex;
-    gap: 2px;
-    padding: 3px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    border: 1px solid var(--hair);
-  }
-  ryugi-segmented button {
-    height: 30px;
-    padding: 0 12px;
-    font-size: 13px;
-    font-weight: 500;
-    border-radius: 7px;
-    color: var(--ink2);
-    transition: color 0.15s, background 0.15s, box-shadow 0.15s;
-  }
+  /* segmented controls */
+  ryugi-segmented { gap: 2px; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+  ryugi-segmented button { height: 30px; padding: 0 12px; font-size: 13px; font-weight: 500; border-radius: 7px; color: var(--ink2); transition: color 0.12s, background 0.12s; }
   ryugi-segmented button:hover { color: var(--ink); }
-  ryugi-segmented button[aria-checked="true"] {
-    font-weight: 600;
-    color: var(--ink);
-    background: var(--surface);
-    box-shadow: var(--shadow-sm), 0 0 0 1px var(--hair);
-  }
+  ryugi-segmented button[aria-checked="true"] { font-weight: 500; color: var(--ink); background: var(--surface); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--hair); }
   #view button { height: 38px; font-size: 14px; }
 
-  /* ---------- Switches, Checkboxes & Inputs ---------- */
-  ryugi-switch button {
-    background: var(--axis);
-    transition: background 0.18s;
-  }
-  ryugi-switch button[aria-checked="true"] { background: var(--accent); }
-  ryugi-checkbox button {
-    border-color: var(--axis);
-    border-radius: 6px;
-    transition: background 0.15s, border-color 0.15s;
-  }
-  ryugi-checkbox button[aria-checked="true"] {
-    background: var(--ok);
-    border-color: var(--ok);
-  }
-  ryugi-input input, ryugi-input-number input {
-    height: 38px;
-    padding: 0 13px;
-    border-radius: 10px;
-    background: var(--surface);
-    border: 1px solid var(--hair);
-    box-shadow: var(--shadow-sm);
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
-  ryugi-input input:focus, ryugi-input-number input:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-  }
+  /* fields */
+  ryugi-input input, ryugi-input-number input { height: 36px; padding: 0 12px; border-radius: 8px; }
+  ryugi-input input:focus, ryugi-input-number input:focus { outline: none; border-color: var(--accent); }
 
-  /* ---------- Accordion Rows (Essay & Points) ---------- */
-  details.row {
-    background: var(--surface);
-    border: 1px solid var(--hair);
-    border-radius: 14px;
-    margin-bottom: 10px;
-    box-shadow: var(--shadow-sm);
-    transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
-    overflow: hidden;
-  }
-  details.row:not([open]):hover {
-    border-color: var(--axis);
-    box-shadow: var(--shadow-card);
-  }
-  details.row[open] {
-    border-color: color-mix(in srgb, var(--accent) 40%, var(--hair));
-    box-shadow: var(--shadow-card);
-  }
-  details.row > summary {
-    padding: 15px 18px;
-    transition: background 0.15s;
-  }
-  details.row:not([open]) > summary:hover {
-    background: color-mix(in srgb, var(--ink) 2.5%, transparent);
-  }
-
-  .r-top {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--ink2);
-    font-size: 12px;
-    margin-bottom: 4px;
-  }
-  .r-done {
-    color: var(--ok);
-    background: var(--ok-soft);
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 600;
-  }
-  .chev {
-    margin-left: auto;
-    color: var(--ink3);
-    font-size: 12px;
-    white-space: nowrap;
-  }
-  .chev::after { content: '展开 ▾'; }
-  details.row[open] > summary .chev::after { content: '收起 ▴'; }
-
-  .r-title {
-    font-family: var(--font-serif);
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.45;
-    color: var(--ink);
-  }
-  .r-key {
-    color: var(--ink2);
-    font-size: 13.5px;
-    line-height: 1.55;
-    margin-top: 4px;
-  }
-  .r-body {
-    padding: 10px 18px 18px;
-    border-top: 1px solid var(--grid);
-  }
-  .r-foot {
-    margin-top: 16px;
-    padding-top: 12px;
-    border-top: 1px dashed var(--grid);
-  }
-
-  /* ---------- Content Typography & Code ---------- */
-  .body u {
-    text-decoration-color: var(--s-essay);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 4px;
-    font-weight: 600;
-  }
-  .body mark {
-    background: var(--mark-bg);
-    color: var(--ink);
-    padding: 1px 4px;
-    border-radius: 4px;
-  }
-  .body h4 {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink2);
-    margin: 16px 0 6px;
-  }
-  .body code {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    background: var(--code-bg);
-    padding: 1.5px 5px;
-    border-radius: 5px;
-  }
-  .body pre {
-    background: var(--code-bg);
-    border: 1px solid var(--hair);
-    border-radius: 10px;
-    padding: 12px 14px;
-    line-height: 1.6;
-  }
-  .star {
-    background: var(--mark-bg);
-    border-left: 2.5px solid var(--s-essay);
-    border-radius: 4px;
-    margin: 0 -6px;
-    padding: 2px 6px 2px 8px;
-  }
-  .bl {
-    background: color-mix(in srgb, var(--s-essay) 22%, transparent);
-    border-bottom: 1.5px solid var(--s-essay);
-    border-radius: 3px;
-    padding: 0 3px;
-  }
-
-  /* ---------- Mnemonic & Order Drill ---------- */
-  .memo {
-    background: none;
-    border-left: 2.5px solid var(--accent);
-    border-radius: 0;
-    padding: 2px 0 2px 14px;
-    margin-top: 14px;
-  }
-  .memo .hook, .memo p.hook {
-    font-family: var(--font-serif);
-    font-size: 19px;
-    font-weight: 700;
-    color: var(--ink);
-    margin: 0 0 6px;
-    letter-spacing: 0.01em;
-  }
-  .memo p { color: var(--ink2); font-size: 13px; }
+  /* rows and content */
+  details.row { border-radius: 12px; transition: border-color 0.12s; }
+  details.row > summary { border-radius: 12px; padding: 14px 16px; }
+  details.row:not([open]) > summary:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+  .r-title { font-size: 16px; }
+  .r-body { padding: 6px 16px 16px; }
+  .memo { background: none; padding: 0; margin-top: 12px; }
+  .memo .hook { font-size: 19px; }
   .memo li { margin: 5px 0; }
-  .order {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--grid);
-  }
-
-  /* ---------- Quiz Card ---------- */
-  #quiz-box {
-    background: var(--surface);
-    border: 1px solid var(--hair);
-    border-radius: 16px;
-    padding: 20px;
-    box-shadow: var(--shadow-card);
-  }
-  .qbar2 {
-    margin: 0 0 14px;
-    height: 3px;
-  }
-  .qmeta {
-    color: var(--ink2);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    font-variant-numeric: tabular-nums;
-  }
-  .qq {
-    font-family: var(--font-serif);
-    font-size: 19px;
-    font-weight: 600;
-    line-height: 1.6;
-    margin: 8px 0 18px;
-    color: var(--ink);
-  }
-  .qq code {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    background: var(--code-bg);
-    padding: 2px 6px;
-    border-radius: 5px;
-  }
-  .qopts { display: grid; gap: 10px; }
-  .qopt { display: block; border-radius: 11px; }
-  .qopt button {
-    display: block;
-    width: 100%;
-    height: auto;
-    min-height: 48px;
-    padding: 12px 16px;
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 1.55;
-    text-align: left;
-    white-space: normal;
-    border-radius: 11px;
-    background: var(--surface);
-    border: 1px solid var(--hair);
-    box-shadow: var(--shadow-sm);
-    transition: border-color 0.15s, background 0.15s, transform 0.1s;
-  }
-  .qopt button:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .qopt.ok, .qopt.no { outline: none; }
-  .qopt.ok button {
-    border-color: var(--ok);
-    background: var(--ok-soft);
-    color: var(--ink);
-    font-weight: 500;
-  }
-  .qopt.no button {
-    border-color: var(--bad);
-    background: var(--bad-soft);
-    color: var(--ink);
-  }
-
-  .qfb {
-    margin-top: 16px;
-    background: var(--surface-2);
-    border-left: 3px solid var(--accent);
-    border-radius: 10px;
-    padding: 14px 16px;
-  }
-  .qfb p { margin: 4px 0 12px; line-height: 1.65; }
-
+  .order { margin-top: 14px; padding-top: 12px; }
+  .ov > div:nth-child(3) .ovm { display: none; }
+  #quiz-box { border-radius: 12px; padding: 18px; }
+  .qfb { border-radius: 10px; padding: 12px 14px; }
   .side { display: contents; }
-  .note { color: var(--ink3); font-size: 12px; line-height: 1.6; }
 
-  /* ---------- Responsive Mobile ---------- */
   @media (max-width: 999px) {
-    .wrap { padding: 16px 14px 72px; }
     ryugi-button button { height: 40px; }
     #quiz-next button, #quiz-submit button, #quiz-again button { height: 42px; }
     ryugi-segmented button { height: 34px; }
   }
-
-  /* ---------- Responsive Desktop Sidebar ---------- */
   @media (min-width: 1000px) {
-    .wrap {
-      display: grid;
-      grid-template-columns: 248px minmax(0, 740px);
-      justify-content: center;
-      gap: 0 56px;
-      align-items: start;
-      max-width: none;
-      padding: 48px 36px 96px;
-    }
-    .side {
-      display: block;
-      position: sticky;
-      top: 44px;
-      grid-column: 1;
-      grid-row: 1 / span 9;
-    }
+    .wrap { display: grid; grid-template-columns: 220px minmax(0, 720px); justify-content: center; gap: 0 56px; align-items: start; max-width: none; padding: 48px 32px 96px; }
+    .side { display: block; position: sticky; top: 48px; grid-column: 1; grid-row: 1 / span 9; }
     .wrap > section, .wrap > .note { grid-column: 2; }
-    .side h1 { font-size: 21px; white-space: nowrap; }
-    .side .sub { margin-top: 8px; font-size: 13px; line-height: 1.6; }
-    .side .nav {
-      position: static;
-      background: none;
-      backdrop-filter: none;
-      padding: 0;
-      margin-top: 22px;
-    }
-    #view {
-      flex-direction: column;
-      background: none;
-      border: 0;
-      padding: 0;
-      gap: 4px;
-    }
-    #view button {
-      flex: none;
-      height: 42px;
-      padding: 0 14px;
-      text-align: left;
-      font-size: 15px;
-      border-radius: 10px;
-      color: var(--ink2);
-    }
-    #view button:hover {
-      background: color-mix(in srgb, var(--ink) 5%, transparent);
-      color: var(--ink);
-    }
-    #view button[aria-checked="true"] {
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      box-shadow: var(--shadow-sm), 0 0 0 1px var(--hair);
-    }
-    .side .ov {
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-top: 22px;
-      padding: 16px;
-    }
+    .side h1 { font-size: 22px; }
+    .side .sub { margin-top: 6px; line-height: 1.6; }
+    .side .nav { position: static; background: none; padding: 0; margin-top: 24px; }
+    #view { flex-direction: column; background: none; padding: 0; gap: 2px; }
+    #view button { flex: none; height: 40px; padding: 0 12px; text-align: left; font-size: 15px; border-radius: 8px; }
+    #view button:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+    #view button[aria-checked="true"] { background: color-mix(in srgb, var(--ink) 9%, transparent); box-shadow: none; font-weight: 600; }
+    .side .ov { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
     .bar:first-child { margin-top: 0; }
     details.row { scroll-margin-top: 24px; }
-    .qq { font-size: 21px; margin: 10px 0 20px; }
-    #quiz-box { padding: 28px 30px; }
+    .qq { font-size: 20px; margin: 8px 0 16px; }
+    #quiz-box { padding: 24px; }
   }
+
+  .memo p.hook { color: var(--ink); }
 </style>
 <div class="viz-root">
 <div class="wrap">
@@ -2117,28 +1595,7 @@ function chip() {
 }
 const side = el('aside', 'side');
 document.querySelector('.wrap').prepend(side);
-const eyebrowRow = el('div', 'eyebrow-row');
-const eyebrow = el('span', 'eyebrow', 'CV · FINAL REVIEW');
-const themeBtn = el('button', 'theme-btn');
-themeBtn.type = 'button';
-function currentTheme() {
-  const saved = store.get('theme', null);
-  if (saved === 'light' || saved === 'dark') return saved;
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-function applyTheme(t) {
-  document.documentElement.dataset.theme = t;
-  document.documentElement.style.background = t === 'dark' ? '#111110' : '#F5F2EB';
-  themeBtn.textContent = t === 'dark' ? '☀ 日间' : '☾ 夜间';
-}
-applyTheme(currentTheme());
-themeBtn.addEventListener('click', () => {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  store.set('theme', next);
-  applyTheme(next);
-});
-eyebrowRow.append(eyebrow, themeBtn);
-side.append(eyebrowRow, document.querySelector('.wrap h1'), document.querySelector('.sub'), ov, document.querySelector('.nav'));
+side.append(document.querySelector('.wrap h1'), document.querySelector('.sub'), ov, document.querySelector('.nav'));
 const cE = chip(), cP = chip(), cW = chip();
 function refresh() {
   const essays = document.querySelectorAll('#essay-list details.row').length;
