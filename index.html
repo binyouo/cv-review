@@ -19,106 +19,77 @@
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  .viz-root { background: var(--plane); color: var(--ink); font: 14px/1.65 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 80px; }
-  h1 { font-size: 24px; line-height: 1.3; margin: 0 0 6px; }
-  .lede { color: var(--ink2); margin: 0 0 4px; max-width: 76ch; }
-  .filters { position: sticky; top: 0; z-index: 5; background: var(--plane); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 0; border-bottom: 1px solid var(--grid); margin: 12px 0 16px; }
-  .filters .grow { flex: 1 1 200px; min-width: 180px; }
-  .tog { display: inline-flex; align-items: center; gap: 8px; color: var(--ink2); white-space: nowrap; }
-  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
-  @media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
-  .tile-l { color: var(--ink2); font-size: 13px; display: flex; align-items: center; gap: 6px; }
-  .tile-v { font-size: 30px; font-weight: 600; line-height: 1.25; }
-  .tile-s { color: var(--ink2); font-size: 12px; }
-  .meter { height: 4px; border-radius: 2px; background: var(--meter-track); margin-top: 8px; overflow: hidden; }
-  .meter i { display: block; height: 100%; background: var(--meter); border-radius: 2px; width: 0; }
-  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
-  .sw.essay { background: var(--s-essay); } .sw.choice { background: var(--s-choice); } .sw.extra { background: var(--s-extra); }
-  .chart-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 10px; }
-  .chart-h h2 { font-size: 15px; margin: 0; }
-  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ink2); font-size: 12px; }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .row { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 12px; padding: 7px 6px; border-radius: 6px; cursor: pointer; outline: none; }
-  .row:hover, .row:focus-visible { background: var(--plane); }
-  .row:focus-visible { box-shadow: 0 0 0 2px var(--s-choice); }
-  .row.on .rl { font-weight: 600; color: var(--ink); }
-  .row.dim .seg { opacity: 0.3; }
-  .rl { color: var(--ink2); font-size: 13px; }
-  .track { display: flex; align-items: center; gap: 2px; border-left: 1px solid var(--axis); height: 22px; }
-  .seg { display: block; height: 16px; flex: none; }
-  .seg.essay { background: var(--s-essay); } .seg.choice { background: var(--s-choice); } .seg.extra { background: var(--s-extra); }
-  .seg.end { border-radius: 0 4px 4px 0; }
-  .rv { margin-left: 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
-  .tip { position: fixed; z-index: 20; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--hair); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.14); padding: 8px 10px; font-size: 12px; min-width: 150px; }
-  .tip b { display: block; margin-bottom: 4px; font-size: 13px; }
-  .tip div { display: flex; align-items: center; gap: 8px; }
-  .tip .key { width: 12px; height: 2px; border-radius: 1px; flex: none; }
-  .tip .v { font-weight: 600; margin-left: auto; padding-left: 14px; font-variant-numeric: tabular-nums; }
-  .tip .n { color: var(--ink2); }
-  details.tv { margin-top: 10px; color: var(--ink2); font-size: 12px; }
-  details.tv summary { cursor: pointer; }
-  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13px; }
-  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--grid); }
-  th { color: var(--ink2); font-weight: 600; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  .chap > h2 { font-size: 17px; margin: 28px 0 10px; }
-  .item { display: block; margin-bottom: 10px; }
-  .item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-  .item-head h3 { font-size: 15px; margin: 0; flex: 1 1 260px; line-height: 1.45; }
-  .kind { display: inline-flex; align-items: center; gap: 6px; color: var(--ink2); font-size: 12px; white-space: nowrap; }
-  .pg { color: var(--ink2); font-size: 12px; white-space: nowrap; }
-  details.ans { margin-top: 8px; }
-  details.ans > summary { cursor: pointer; color: var(--ink2); font-size: 12px; }
-  .body { margin-top: 6px; max-width: 86ch; }
-  .body p { margin: 6px 0; }
-  .body ul, .body ol { margin: 6px 0; padding-left: 22px; }
+  .viz-root { background: var(--plane); color: var(--ink); font: 15px/1.65 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 72px; }
+  h1 { font-size: 20px; line-height: 1.3; margin: 0; }
+  .sub { color: var(--ink2); font-size: 13px; margin: 2px 0 0; }
+  .nav { position: sticky; top: 0; z-index: 5; background: var(--plane); padding: 10px 0; margin-top: 6px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 4px 0 10px; }
+  .bar .grow { flex: 1 1 180px; min-width: 0; }
+  .bar .end { margin-left: auto; }
+  .tog { display: inline-flex; align-items: center; gap: 8px; color: var(--ink2); font-size: 13px; white-space: nowrap; }
+  .hint { color: var(--ink2); font-size: 13px; margin: 0 0 10px; }
+  .note { color: var(--ink2); font-size: 12px; margin: 14px 0 0; }
+  .empty { color: var(--ink2); padding: 28px 0; text-align: center; }
+
+  details.row { background: var(--surface); border: 1px solid var(--hair); border-radius: 10px; margin-bottom: 8px; scroll-margin-top: 64px; }
+  details.row > summary { list-style: none; cursor: pointer; padding: 11px 14px; }
+  details.row > summary::-webkit-details-marker { display: none; }
+  .r-top { display: flex; align-items: baseline; gap: 8px; color: var(--ink2); font-size: 12px; }
+  .r-done { color: var(--ink); font-weight: 600; }
+  .chev { margin-left: auto; white-space: nowrap; }
+  .chev::after { content: '展开'; }
+  details.row[open] > summary .chev::after { content: '收起'; }
+  .r-title { font-size: 15px; font-weight: 600; line-height: 1.45; }
+  .r-key { color: var(--ink2); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
+  details.row[open] > summary .r-key { display: none; }
+  .r-body { padding: 4px 14px 12px; border-top: 1px solid var(--grid); }
+  .r-foot { margin-top: 12px; }
+  details.more { margin-top: 10px; }
+  details.more > summary { cursor: pointer; color: var(--ink2); font-size: 13px; }
+
+  .body p { margin: 8px 0; }
+  .body ul, .body ol { margin: 6px 0; padding-left: 20px; }
   .body li { margin: 3px 0; }
   .body u { text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 600; }
   .body mark { background: #ffe94d; color: #191919; padding: 0 3px; border-radius: 2px; }
   .body h4 { font-size: 13px; margin: 12px 0 4px; color: var(--ink2); }
   .body code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
-  .body pre { background: var(--code-bg); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 8px 0; line-height: 1.5; }
+  .body pre { background: var(--code-bg); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: 8px 0; line-height: 1.55; }
   .body pre code { background: none; padding: 0; }
   .body .scroll { overflow-x: auto; }
+  .body table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13px; }
+  .body th, .body td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--grid); }
+  .body th { color: var(--ink2); font-weight: 600; }
+  .body th:first-child, .body td:first-child { min-width: 4.5em; }
   .tex.blk { display: block; margin: 8px 0; overflow-x: auto; }
+  .star { display: block; background: color-mix(in srgb, #ffe94d 26%, transparent); border-radius: 4px; margin: 0 -6px; padding: 2px 6px; }
+  .star + .star { margin-top: 4px; }
+  .bl { background: color-mix(in srgb, var(--s-essay) 30%, transparent); border-radius: 3px; padding: 0 2px; font-weight: inherit; }
+  .memo { background: var(--code-bg); border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+  .memo .hook { font-size: 16px; font-weight: 600; margin: 0 0 4px; overflow-wrap: anywhere; }
+  .memo p { margin: 0 0 6px; color: var(--ink2); font-size: 13px; }
+  .memo ul { margin: 0; padding-left: 18px; }
+  .memo li { overflow-wrap: anywhere; }
+  .testing .bl, .testing .mk { cursor: pointer; }
+  .testing .bl:not(.shown), .testing .mk:not(.shown) { color: transparent; background: var(--axis); border-radius: 3px; user-select: none; }
   .calc { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
   .calc label { display: grid; gap: 4px; color: var(--ink2); font-size: 12px; }
-  #yolo-out { display: block; background: var(--code-bg); border-radius: 8px; padding: 10px 14px; white-space: pre-line; font-variant-numeric: tabular-nums; }
-  .pad { padding: 12px 14px; }
-  th:first-child, td:first-child { min-width: 4.5em; }
-  .item { scroll-margin-top: 120px; }
-  .exam h2 { font-size: 15px; margin: 0 0 10px; }
-  .ebar { display: flex; gap: 2px; height: 28px; margin: 4px 0 10px; }
-  .ebar i { display: flex; align-items: center; padding-left: 8px; border-radius: 4px; color: #fff; font-style: normal; font-size: 12px; font-weight: 600; min-width: 0; white-space: nowrap; }
-  .ebar i.obj { background: var(--s-choice); } .ebar i.des { background: var(--s-essay); }
-  .elegend { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 16px; color: var(--ink2); font-size: 12px; margin-bottom: 6px; }
-  .elegend span { display: inline-flex; align-items: center; gap: 6px; }
-  .note { color: var(--ink2); font-size: 12px; margin: 6px 0 0; max-width: 90ch; }
-  .qno { color: var(--ink2); font-size: 12px; white-space: nowrap; border: 1px solid var(--hair); border-radius: 999px; padding: 0 8px; }
-  .bl { background: color-mix(in srgb, var(--s-essay) 24%, transparent); border-radius: 3px; padding: 0 2px; font-weight: inherit; }
-  .testing .bl { cursor: pointer; }
-  .testing .bl:not(.shown) { color: transparent; background: var(--axis); user-select: none; }
-  .qbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 10px; }
+  #yolo-out { display: block; background: var(--code-bg); border-radius: 8px; padding: 10px 12px; white-space: pre-line; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+  #quiz-box { background: var(--surface); border: 1px solid var(--hair); border-radius: 10px; padding: 14px; }
   .qmeta { color: var(--ink2); font-size: 12px; }
-  .qq { font-size: 16px; margin: 4px 0 10px; max-width: 70ch; }
+  .qq { font-size: 17px; line-height: 1.55; margin: 4px 0 12px; overflow-wrap: anywhere; }
   .qq code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
-  .qopts { display: grid; gap: 8px; max-width: 640px; }
+  .qopts { display: grid; gap: 8px; }
   .qopt { display: block; border-radius: 8px; }
   .qopt.ok { outline: 2px solid #0aac23; }
   .qopt.no { outline: 2px solid #dc3c3d; }
-  .qfill { display: flex; gap: 8px; max-width: 480px; align-items: center; }
-  .qfill ryugi-input { flex: 1; }
-  .qfb { margin-top: 12px; background: var(--code-bg); border-radius: 8px; padding: 10px 12px; max-width: 640px; }
-  .qfb p { margin: 4px 0 8px; }
+  .qfill { display: flex; gap: 8px; align-items: center; }
+  .qfill ryugi-input { flex: 1; min-width: 0; }
+  .qfb { margin-top: 12px; background: var(--code-bg); border-radius: 8px; padding: 10px 12px; overflow-wrap: anywhere; }
+  .qfb p { margin: 4px 0 10px; }
   .qact { display: flex; gap: 8px; flex-wrap: wrap; }
-  .memo { background: var(--code-bg); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
-  .memo h4 { margin-top: 0; }
-  .memo li, .memo p, .qq, .qfb { overflow-wrap: anywhere; }
-  .memo .hook { font-size: 16px; font-weight: 600; margin: 2px 0 6px; }
-  .testing .mk { cursor: pointer; }
-  .testing .mk:not(.shown) { color: transparent; background: var(--axis); border-radius: 3px; user-select: none; }
-  .empty { color: var(--ink2); padding: 32px 0; text-align: center; }
 
   ryugi-card { display: block; border: 1px solid var(--hair); border-radius: 10px; background: var(--surface); }
   ryugi-segmented { display: inline-flex; max-width: 100%; overflow-x: auto; gap: 2px; padding: 3px; border-radius: 9px; background: var(--code-bg); }
@@ -137,6 +108,9 @@
   ryugi-input input, ryugi-input-number input { width: 100%; min-width: 0; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 6px 10px; }
   ryugi-button button { font: inherit; font-size: 13px; color: var(--ink); background: none; border: 1px solid var(--hair); border-radius: 7px; padding: 3px 10px; cursor: pointer; text-align: left; }
   .qopt button { display: block; width: 100%; padding: 9px 12px; font-size: 14px; }
+  ryugi-segmented[block] { display: flex; }
+  ryugi-segmented[block] button { flex: 1; padding: 8px 6px; font-size: 14px; }
+  .qopt button { line-height: 1.5; }
   @media (max-width: 760px) {
     .wrap { padding: 12px 12px 60px; }
     .filters { position: static; }
@@ -149,18 +123,37 @@
 </style>
 <div class="viz-root">
 <div class="wrap">
-  <h1>《计算机视觉》复习提纲</h1>
-  <p class="lede">依据《计算机视觉》复习讲义 V1（37 页）和期末考试题型表整理。讲义黄色底色的 6 处归为大题（综合设计题，60 分），带横线的内容归并为客观题考点（单选、填空、判断，共 40 分），其余作为补充。点图表里的章节可以筛选；打开自测模式会收起要点、遮住代码里的挖空位置，回忆之后再点开核对。</p>
-  <ryugi-card variant="outlined" class="exam" style="display:block;margin-top:12px"><div class="pad" id="exam"></div></ryugi-card>
-  <ryugi-card variant="outlined" class="quiz" style="display:block;margin-top:12px"><div class="pad">
-    <div class="chart-h"><h2>刷题：客观题题库（单选 40 · 填空 26 · 判断 30）</h2><span class="legend" id="quiz-score"></span></div>
-    <div class="qbar">
+  <h1>计算机视觉 · 期末复习</h1>
+  <p class="sub">大题 60 分（6 小题）· 客观题 40 分（单选 20、填空 10、判断 10）</p>
+
+  <div class="nav">
+    <ryugi-segmented id="view" value="essay" block style="width:100%">
+      <ryugi-segment value="essay">大题</ryugi-segment>
+      <ryugi-segment value="quiz">刷题</ryugi-segment>
+      <ryugi-segment value="points">考点</ryugi-segment>
+    </ryugi-segmented>
+  </div>
+
+  <section id="v-essay">
+    <div class="bar">
+      <span class="hint" id="essay-progress" style="margin:0"></span>
+      <span class="tog end"><ryugi-switch id="test" size="small"></ryugi-switch>遮住答案</span>
+    </div>
+    <div id="essay-list"></div>
+    <p class="note">6 道题对应讲义里黄色底色的 6 处；题号是按题型表推测的，讲义没有标。口诀是为了好背编的，不是讲义原文。打开“遮住答案”后，口诀的展开内容和代码挖空会被遮住，点一下显示。</p>
+  </section>
+
+  <section id="v-quiz" hidden>
+    <div class="bar">
       <ryugi-segmented id="quiz-type" value="all">
         <ryugi-segment value="all">全部</ryugi-segment>
         <ryugi-segment value="s">单选</ryugi-segment>
         <ryugi-segment value="f">填空</ryugi-segment>
         <ryugi-segment value="j">判断</ryugi-segment>
       </ryugi-segmented>
+      <span class="tog end"><ryugi-switch id="quiz-wrong" size="small"></ryugi-switch>只刷错题</span>
+    </div>
+    <div class="bar">
       <ryugi-segmented id="quiz-ch" value="all">
         <ryugi-segment value="all">全部章节</ryugi-segment>
         <ryugi-segment value="c0">概述</ryugi-segment>
@@ -169,56 +162,33 @@
         <ryugi-segment value="c3">目标检测</ryugi-segment>
         <ryugi-segment value="c4">图像分割</ryugi-segment>
       </ryugi-segmented>
-      <span class="tog"><ryugi-switch id="quiz-wrong" size="small"></ryugi-switch>只刷错题</span>
     </div>
+    <p class="hint" id="quiz-score"></p>
     <div id="quiz-box"></div>
-    <p class="note">题目是我按讲义的横线内容出的模拟题，不是真题；题目顺序和选项顺序每轮随机。大题的背法在下面 6 个大题考点里的“记忆口诀”，打开自测模式后口诀的展开内容会被遮住，点一下显示。</p>
-  </div></ryugi-card>
+    <p class="note">共 96 题，按讲义的横线内容出的模拟题，不是真题。答错的题自动进错题本，答对后移出。</p>
+  </section>
 
-  <div class="filters">
-    <ryugi-segmented id="type" value="all">
-      <ryugi-segment value="all">全部题型</ryugi-segment>
-      <ryugi-segment value="essay">大题</ryugi-segment>
-      <ryugi-segment value="choice">客观题</ryugi-segment>
-      <ryugi-segment value="extra">补充</ryugi-segment>
-    </ryugi-segmented>
-    <ryugi-segmented id="ch" value="all">
-      <ryugi-segment value="all">全部章节</ryugi-segment>
-      <ryugi-segment value="c0">概述</ryugi-segment>
-      <ryugi-segment value="c1">CNN</ryugi-segment>
-      <ryugi-segment value="c2">图像分类</ryugi-segment>
-      <ryugi-segment value="c3">目标检测</ryugi-segment>
-      <ryugi-segment value="c4">图像分割</ryugi-segment>
-    </ryugi-segmented>
-    <ryugi-input id="q" class="grow" placeholder="搜索关键词，如 mAP、锚框、迁移学习" allowClear aria-label="搜索考点"></ryugi-input>
-    <span class="tog"><ryugi-switch id="todo" size="small"></ryugi-switch>只看未掌握</span>
-    <span class="tog"><ryugi-switch id="test" size="small"></ryugi-switch>自测模式</span>
-  </div>
-
-  <div class="tiles">
-    <ryugi-card variant="outlined"><div class="pad"><div class="tile-l"><i class="sw essay"></i>大题</div><div class="tile-v" id="n-essay">0</div><div class="tile-s">讲义黄底 · 综合设计题</div></div></ryugi-card>
-    <ryugi-card variant="outlined"><div class="pad"><div class="tile-l"><i class="sw choice"></i>客观题考点</div><div class="tile-v" id="n-choice">0</div><div class="tile-s">讲义横线 · 单选/填空/判断</div></div></ryugi-card>
-    <ryugi-card variant="outlined"><div class="pad"><div class="tile-l"><i class="sw extra"></i>补充考点</div><div class="tile-v" id="n-extra">0</div><div class="tile-s">讲义未标记</div></div></ryugi-card>
-    <ryugi-card variant="outlined"><div class="pad"><div class="tile-l">已掌握</div><div class="tile-v" id="n-done">0 / 0</div><div class="meter"><i id="m-done"></i></div></div></ryugi-card>
-  </div>
-
-  <ryugi-card variant="outlined" style="display:block"><div class="pad">
-    <div class="chart-h">
-      <h2>各章考点分布（当前筛选）</h2>
-      <div class="legend">
-        <span><i class="sw essay"></i>大题（黄底）</span>
-        <span><i class="sw choice"></i>客观题（横线）</span>
-        <span><i class="sw extra"></i>补充（未标记）</span>
-      </div>
+  <section id="v-points" hidden>
+    <div class="bar">
+      <ryugi-segmented id="ch" value="all">
+        <ryugi-segment value="all">全部章节</ryugi-segment>
+        <ryugi-segment value="c0">概述</ryugi-segment>
+        <ryugi-segment value="c1">CNN</ryugi-segment>
+        <ryugi-segment value="c2">图像分类</ryugi-segment>
+        <ryugi-segment value="c3">目标检测</ryugi-segment>
+        <ryugi-segment value="c4">图像分割</ryugi-segment>
+      </ryugi-segmented>
     </div>
-    <div id="rows"></div>
-    <details class="tv" id="tv"><summary>表格视图</summary><div id="tbl"></div></details>
-  </div></ryugi-card>
-
-  <div id="list"></div>
-  <div class="empty" id="empty" hidden>没有符合当前筛选的考点，换个关键词或放宽筛选试试。</div>
+    <div class="bar">
+      <ryugi-input id="q" class="grow" placeholder="搜索，如 mAP、锚框" allowClear aria-label="搜索考点"></ryugi-input>
+      <span class="tog"><ryugi-switch id="extra" size="small"></ryugi-switch>显示补充内容</span>
+    </div>
+    <p class="hint" id="points-count"></p>
+    <div id="points-list"></div>
+    <div class="empty" id="points-empty" hidden>没有符合的考点，换个关键词或章节试试。</div>
+    <p class="note">每条下面的灰字是讲义里带横线的原话。补充内容是讲义里没有标记的部分，默认不显示。</p>
+  </section>
 </div>
-<div class="tip" id="tip" hidden></div>
 
 <script src="katex/katex.min.js"></script>
 <script>window.ITEMS = [];</script>
@@ -487,56 +457,6 @@ window.ITEMS.push(
 <li>性能监控：收集线上预测数据，评估准确率是否下降（数据漂移）。</li>
 <li>模型更新：性能衰退或需求变化时重新训练、优化、部署（持续学习/MLOps）。</li></ul></li>
 </ol>` },
-{ k: 'cls-code', c: 'c2', t: 'essay', p: '17–18', title: '图像分类示例代码（基于迁移学习，ResNet18）', html: R`
-<p><mark>图像分类的示例</mark>。讲义代码里用 <code>****</code> 标出的四处是重点：数据准备、加载训练集并打乱、冻结特征提取层、替换分类头。</p>
-<p>这类代码填空题是 5 空、每空 2 分。带底色的是我猜的挖空位置；打开自测模式后它们会被遮住，点一下显示答案。</p>
-<pre><code>from torchvision import transforms, datasets, models
-from torch.utils.data import DataLoader
-import torch, torch.nn as nn, torch.optim as optim
-
-train_dir = './data/train'        # 训练集路径
-batch_size = 16
-num_epochs = 10
-lr = 0.001
-save_path = 'best_model.pth'
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-# ---- 1. 数据准备 ----
-train_transform = transforms.Compose([
-    transforms.<b class='bl'>Resize(224)</b>,                  # 缩放到224
-    transforms.<b class='bl'>ToTensor()</b>,                   # PIL图像转为Tensor
-    transforms.RandomHorizontalFlip(p=0.3),  # 随机水平翻转
-    transforms.RandomVerticalFlip(p=0.3),    # 随机垂直翻转
-    transforms.RandomRotation(8),            # 随机旋转8度
-    transforms.Normalize(mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5])  # 归一化
-])
-train_dataset = datasets.<b class='bl'>ImageFolder</b>(root=train_dir, transform=train_transform)
-# 加载训练集并打乱数据
-train_loader = DataLoader(train_dataset, batch_size=batch_size, <b class='bl'>shuffle=True</b>)
-num_classes = len(train_dataset.classes)
-
-# ---- 2. 模型准备（ResNet18） ----
-model = models.<b class='bl'>resnet18</b>(weights=models.ResNet18_Weights.DEFAULT).to(device)
-# 冻结特征提取层（全部冻结）
-for name, param in model.named_parameters():
-    param.<b class='bl'>requires_grad = False</b>
-# 替换分类头（新fc默认可训练），输出维度为num_classes
-model.fc = nn.<b class='bl'>Linear(model.fc.in_features, num_classes)</b>.to(device)
-
-# ---- 3. 训练配置 ----
-criterion = nn.<b class='bl'>CrossEntropyLoss()</b>
-# 只优化分类头参数
-optimizer = optim.Adam(filter(lambda p: p.requires_grad, model.parameters()),
-                       lr=lr, weight_decay=0.01)
-scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=num_epochs, eta_min=1e-6)
-
-# ---- 4. 训练：每个 epoch 先训练阶段、再验证阶段，保存最佳模型 ----
-# ---- 5. 模型评估  6. 加载和测试模型  7. 推理 ----</code></pre>
-<h4>能说清楚的几件事</h4>
-<ul><li><code>ImageFolder</code> 按子文件夹名作为类别；<code>shuffle=True</code> 打乱训练数据。</li>
-<li><code>requires_grad = False</code> 冻结预训练的特征提取层；新建的 <code>fc</code> 默认可训练，输出维度等于类别数。</li>
-<li>损失用交叉熵；优化器只接收 <code>requires_grad</code> 为真的参数；学习率用余弦退火。</li>
-<li>讲义里第 4–7 步只有注释、没有代码。</li></ul>` },
 
 /* ---------- 迁移学习 ---------- */
 { k: 'tl-why', c: 'c2', t: 'essay', p: '18–19', title: '计算机视觉为何适合迁移学习？', html: R`
@@ -684,41 +604,6 @@ window.ITEMS.push(
 <tr><td>v8</td><td>无锚框设计，多任务支持</td><td>CSPDarknet 变体</td><td>解耦头，动态标签分配</td></tr></table></div>
 <ul><li>YOLOv6（2022，美团）：重参数化设计，面向工业场景；YOLOv7（2022）：模型缩放和级联训练策略。</li>
 <li>YOLO 系列的核心思想始终是平衡速度和精度，同时适应工业部署需求。</li></ul>` },
-{ k: 'yolo-code', c: 'c3', t: 'essay', p: '29', title: 'YOLOv8 训练、推理示例', html: R`
-<p><mark>YOLOv8 训练、推理示例</mark>。三步：<code>train</code> 训练、<code>val</code> 评估、<code>predict</code> 推理；重点是能说出每个参数的含义。</p>
-<p>这类代码填空题是 5 空、每空 2 分。带底色的是我猜的挖空位置；打开自测模式后它们会被遮住，点一下显示答案。</p>
-<pre><code>from ultralytics import YOLO
-
-device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-
-# 加载YOLOv8模型（这里用YOLOv8n，也可以选YOLOv8s、YOLOv8m等）
-model = <b class='bl'>YOLO('yolov8n.pt')</b>  # 预训练模型路径
-
-# 训练模型
-results = model.<b class='bl'>train</b>(
-    data='dataset.yaml',   # 数据集配置文件路径
-    <b class='bl'>epochs=100</b>,            # 训练轮数
-    imgsz=640,             # 输入图像大小
-    batch=16,              # 批次大小
-    <b class='bl'>optimizer='Adam'</b>,      # 优化器选择
-    <b class='bl'>lr0=0.001</b>,             # 初始学习率
-    <b class='bl'>patience=10</b>,           # 早停耐心值：验证指标连续10轮不提升则停止
-)
-# 在测试集上评估
-metrics = model.<b class='bl'>val</b>(
-    data='dataset.yaml',
-    <b class='bl'>split='test'</b>,          # 指定在 test 集上评估
-    imgsz=640,
-    batch=16,
-    device=0 if torch.cuda.is_available() else 'cpu'
-)
-print("test mAP50-95:", metrics.box.map)
-print("test mAP50:", metrics.box.map50)
-
-# 视频流推理
-model.<b class='bl'>predict</b>(source="video.mp4", save=True)  # 保存结果视频</code></pre>
-<ul><li><code>metrics.box.map</code> 对应 mAP@[0.5:0.95]，<code>metrics.box.map50</code> 对应 mAP@0.5。</li>
-<li>讲义的代码用到了 <code>torch</code> 但没有写 <code>import torch</code>，实际运行要补上。</li></ul>` },
 { k: 'yolo-label', c: 'c3', t: 'essay', p: '29–30', title: '读懂 YOLO 标注格式（计算题）', html: R`
 <p><mark>读懂 YOLO 标注格式</mark>。这一题在讲义中同时有黄底和横线。</p>
 <pre><code>&lt;class_id&gt; &lt;x_center_norm&gt; &lt;y_center_norm&gt; &lt;width_norm&gt; &lt;height_norm&gt;</code></pre>
@@ -822,346 +707,92 @@ window.ITEMS.push(
 </script>
 <script>
 (function () {
-const CH = [
-  { id: 'c0', name: '概述', full: '概述 · 计算机视觉三要素' },
-  { id: 'c1', name: 'CNN', full: '一、卷积神经网络' },
-  { id: 'c2', name: '图像分类', full: '二、图像分类' },
-  { id: 'c3', name: '目标检测', full: '三、目标检测' },
-  { id: 'c4', name: '图像分割', full: '四、图像分割' },
-];
-const TYPES = { essay: '大题', choice: '客观题', extra: '补充' };
-const EXAM = [
-  { name: '一、单项选择题', amount: '10 题 × 2 分', pts: 20, cls: 'obj' },
-  { name: '二、填空题', amount: '10 空 × 1 分', pts: 10, cls: 'obj' },
-  { name: '三、判断题', amount: '10 题 × 1 分', pts: 10, cls: 'obj' },
-  { name: '四、综合设计题', amount: '2 大题共 6 小题 × 10 分', pts: 60, cls: 'des' },
-];
-const QLIST = [
-  { no: '四-1(1)', kind: '简答/流程设计题', k: 'cls-flow' },
-  { no: '四-1(2)', kind: '代码填空题（5 空，每空 2 分）', k: 'cls-code' },
-  { no: '四-1(3)', kind: '简答 + 代码改错题', k: 'tl-why' },
-  { no: '四-2(1)', kind: '计算题', k: 'yolo-label' },
-  { no: '四-2(2)', kind: '对比分析/简答题', k: 'det-class' },
-  { no: '四-2(3)', kind: '代码填空题（5 空，每空 2 分）', k: 'yolo-code' },
-];
-const QNO = {};
-QLIST.forEach((x) => { QNO[x.k] = x; });
-const ORDER = ['essay', 'choice', 'extra'];
-const ITEMS = window.ITEMS;
-const state = { type: 'all', ch: 'all', q: '', todo: false, test: false };
-const done = new Set();
-const $ = (id) => document.getElementById(id);
-const el = (tag, cls, text) => {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text != null) n.textContent = text;
-  return n;
-};
+const R = String.raw;
+/* The two code-fill questions. Shaded blocks are the parts the handout marks with ****. */
+window.ITEMS.push(
+{ k: 'cls-code', c: 'c2', t: 'essay', p: '17–18', title: '图像分类示例代码（迁移学习，ResNet18）', html: R`
+<p><mark>图像分类的示例</mark>。黄色底的四段是讲义用 <code>****</code> 标出的重点，5 个空大概率出在这里；橙色块是我猜的挖空位置。</p>
+<pre><code>from torchvision import transforms, datasets, models
+from torch.utils.data import DataLoader
+import torch, torch.nn as nn, torch.optim as optim
 
-/* ---------- build the list once ---------- */
-const list = $('list');
-const sections = {};
-CH.forEach((c) => {
-  const s = el('section', 'chap');
-  s.id = 'sec-' + c.id;
-  const h = el('h2');
-  h.id = 'h-' + c.id;
-  s.appendChild(h);
-  list.appendChild(s);
-  sections[c.id] = s;
-});
-ITEMS.forEach((it) => {
-  const card = document.createElement('ryugi-card');
-  card.setAttribute('variant', 'outlined');
-  card.className = 'item';
-  card.id = 'item-' + it.k;
-  const head = el('div', 'item-head');
-  const kind = el('span', 'kind');
-  kind.appendChild(el('i', 'sw ' + it.t));
-  kind.appendChild(document.createTextNode(TYPES[it.t]));
-  const cb = document.createElement('ryugi-checkbox');
-  cb.id = 'done-' + it.k;
-  cb.textContent = '已掌握';
-  head.append(kind);
-  if (QNO[it.k]) head.append(el('span', 'qno', '推测 ' + QNO[it.k].no));
-  head.append(el('h3', null, it.title), el('span', 'pg', '讲义 p.' + it.p), cb);
-  const det = el('details', 'ans');
-  det.id = 'ans-' + it.k;
-  det.open = true;
-  const body = el('div', 'body');
-  body.innerHTML = it.html; // the outline's own content, written in the data files
-  it.text = (it.title + ' ' + body.textContent).toLowerCase();
-  det.append(el('summary', null, '要点'), body);
-  const pad = el('div', 'pad');
-  pad.append(head, det);
-  card.appendChild(pad);
-  sections[it.c].appendChild(card);
-});
-if (window.katex) {
-  document.querySelectorAll('.tex').forEach((n) => {
-    try {
-      window.katex.render(n.textContent, n, { displayMode: n.classList.contains('blk'), throwOnError: false });
-    } catch (e) { /* leave the TeX source visible */ }
-  });
-}
+train_dir = './data/train'
+batch_size = 16
+num_epochs = 10
+lr = 0.001
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-/* ---------- exam structure ---------- */
-(function buildExam() {
-  const box = $('exam');
-  if (!box) return;
-  box.appendChild(el('h2', null, '期末考试题型与分值（共 100 分）'));
-  const bar = el('div', 'ebar');
-  bar.setAttribute('role', 'img');
-  bar.setAttribute('aria-label', EXAM.map((p) => p.name + ' ' + p.pts + ' 分').join('，'));
-  const legend = el('div', 'elegend');
-  EXAM.forEach((p) => {
-    const tone = p.cls === 'des' ? 'essay' : 'choice';
-    const b = el('i', p.cls, p.pts + ' 分');
-    b.style.flex = p.pts + ' 1 0';
-    const lines = [['var(--s-' + tone + ')', p.amount, p.pts + ' 分']];
-    b.addEventListener('pointermove', (e) => tipAt(p.name, lines, e.clientX + 14, e.clientY + 14));
-    b.addEventListener('pointerleave', hideTip);
-    bar.appendChild(b);
-    const s = el('span');
-    s.append(el('i', 'sw ' + tone), document.createTextNode(p.name + '：' + p.amount));
-    legend.appendChild(s);
-  });
-  box.append(bar, legend);
-  const tbl = el('table');
-  const hr = el('tr');
-  ['题号', '题型', '分值', '推测对应的讲义黄底内容'].forEach((t) => hr.appendChild(el('th', null, t)));
-  tbl.appendChild(hr);
-  QLIST.forEach((x) => {
-    const it = ITEMS.find((i) => i.k === x.k);
-    const tr = el('tr');
-    tr.append(el('td', null, x.no), el('td', null, x.kind), el('td', null, '10 分'));
-    const td = el('td');
-    const btn = document.createElement('ryugi-button');
-    btn.id = 'jump-' + x.k;
-    btn.setAttribute('variant', 'outlined');
-    btn.setAttribute('size', 'small');
-    btn.textContent = it ? it.title : x.k;
-    btn.addEventListener('click', () => jumpTo(x.k));
-    td.appendChild(btn);
-    tr.appendChild(td);
-    tbl.appendChild(tr);
-  });
-  const wrap = el('div', 'scroll');
-  wrap.style.overflowX = 'auto';
-  wrap.appendChild(tbl);
-  box.appendChild(wrap);
-  box.appendChild(el('p', 'note', '题号和题型来自考试题型表。右边一列的对应关系是按题型和章节推测的，讲义本身没有标题号：黄底正好 6 处，3 处在图像分类一章、3 处在目标检测一章，与 2 道大题各 3 小题吻合。横线内容对应前三类客观题，具体出成单选、填空还是判断，讲义没有区分。'));
-})();
+<span class='star'># **** 1. 数据准备 ****
+train_transform = transforms.<b class='bl'>Compose</b>([
+    transforms.<b class='bl'>Resize(224)</b>,               # 缩放到224
+    transforms.<b class='bl'>ToTensor()</b>,                # PIL图像转为Tensor
+    transforms.RandomHorizontalFlip(p=0.3), # 随机水平翻转
+    transforms.RandomVerticalFlip(p=0.3),   # 随机垂直翻转
+    transforms.RandomRotation(8),           # 随机旋转8度
+    transforms.<b class='bl'>Normalize</b>(                # 归一化
+        mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5])
+])
+train_dataset = datasets.<b class='bl'>ImageFolder</b>(
+    root=train_dir, transform=train_transform)</span><span class='star'># **** 加载训练集并打乱数据 ****
+train_loader = <b class='bl'>DataLoader</b>(train_dataset,
+    batch_size=batch_size, <b class='bl'>shuffle=True</b>)</span>num_classes = len(train_dataset.classes)
 
-/* ---------- chart rows, built once ---------- */
-const rowsBox = $('rows');
-const totalOf = (cid) => ITEMS.filter((it) => it.c === cid).length;
-const MAX = Math.max.apply(null, CH.map((c) => totalOf(c.id)));
-const rows = {};
-CH.forEach((c) => {
-  const row = el('div', 'row');
-  row.tabIndex = 0;
-  row.setAttribute('role', 'button');
-  const track = el('div', 'track');
-  const segs = {};
-  ORDER.forEach((t) => { segs[t] = el('i', 'seg ' + t); track.appendChild(segs[t]); });
-  const rv = el('span', 'rv');
-  track.appendChild(rv);
-  row.append(el('span', 'rl', c.name), track);
-  rowsBox.appendChild(row);
-  rows[c.id] = { row, segs, rv, counts: {} };
-  const pick = () => setChapter(state.ch === c.id ? 'all' : c.id);
-  row.addEventListener('click', pick);
-  row.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
-  });
-  row.addEventListener('pointermove', (e) => showTip(c, e.clientX + 14, e.clientY + 14));
-  row.addEventListener('pointerleave', hideTip);
-  row.addEventListener('focus', () => {
-    const r = row.getBoundingClientRect();
-    showTip(c, r.left + 96, r.bottom + 4);
-  });
-  row.addEventListener('blur', hideTip);
-});
+# ---- 2. 模型准备（ResNet18） ----
+model = models.resnet18(
+    weights=models.ResNet18_Weights.DEFAULT).to(device)
+<span class='star'># **** 冻结特征提取层（全部冻结） ****
+for name, param in model.named_parameters():
+    param.<b class='bl'>requires_grad = False</b></span><span class='star'># **** 替换分类头（新fc默认可训练），输出维度为num_classes ****
+model.fc = nn.<b class='bl'>Linear</b>(model.fc.<b class='bl'>in_features</b>,
+                     <b class='bl'>num_classes</b>).to(device)</span>
+# ---- 3. 训练配置 ----
+criterion = nn.CrossEntropyLoss()
+# 只优化分类头参数
+optimizer = optim.Adam(
+    filter(lambda p: p.requires_grad, model.parameters()),
+    lr=lr, weight_decay=0.01)
+scheduler = optim.lr_scheduler.CosineAnnealingLR(
+    optimizer, T_max=num_epochs, eta_min=1e-6)
+# ---- 4. 训练  5. 评估  6. 加载测试  7. 推理（讲义只有注释） ----</code></pre>
+<h4>每个空要能说出为什么</h4>
+<ul><li><code>ImageFolder</code> 按子文件夹名作为类别；<code>shuffle=True</code> 打乱训练数据。</li>
+<li><code>requires_grad = False</code> 冻结预训练的特征提取层，写成 True 就没有冻结。</li>
+<li>先冻结、再替换 <code>model.fc</code>：新建的层默认可训练；输入维度取原 fc 的 <code>in_features</code>，输出维度等于类别数。</li>
+<li>没有标 <code>****</code> 的部分：损失用交叉熵，优化器只接收可训练的参数，学习率用余弦退火。</li></ul>` },
+{ k: 'yolo-code', c: 'c3', t: 'essay', p: '29', title: 'YOLOv8 训练、推理示例', html: R`
+<p><mark>YOLOv8 训练、推理示例</mark>。讲义只在“训练模型”这一段标了 <code>****</code>（黄色底），所以 5 个空大概率是 <code>model.train(...)</code> 的参数；橙色块是我猜的挖空位置。</p>
+<pre><code>from ultralytics import YOLO
 
-function showTip(c, x, y) {
-  const tip = $('tip');
-  const counts = rows[c.id].counts;
-  tip.replaceChildren(el('b', null, c.full));
-  ORDER.forEach((t) => {
-    const line = el('div');
-    const key = el('i', 'key');
-    key.style.background = 'var(--s-' + t + ')';
-    line.append(key, el('span', 'n', TYPES[t]), el('span', 'v', String(counts[t] || 0)));
-    tip.appendChild(line);
-  });
-  tip.hidden = false;
-  const w = tip.offsetWidth, h = tip.offsetHeight;
-  tip.style.left = Math.max(8, Math.min(x, window.innerWidth - w - 8)) + 'px';
-  tip.style.top = Math.max(8, Math.min(y, window.innerHeight - h - 8)) + 'px';
-}
-function tipAt(title, lines, x, y) {
-  const tip = $('tip');
-  tip.replaceChildren(el('b', null, title));
-  lines.forEach(([color, name, value]) => {
-    const line = el('div');
-    const key = el('i', 'key');
-    key.style.background = color;
-    line.append(key, el('span', 'n', name), el('span', 'v', value));
-    tip.appendChild(line);
-  });
-  tip.hidden = false;
-  const w = tip.offsetWidth, h = tip.offsetHeight;
-  tip.style.left = Math.max(8, Math.min(x, window.innerWidth - w - 8)) + 'px';
-  tip.style.top = Math.max(8, Math.min(y, window.innerHeight - h - 8)) + 'px';
-}
-function jumpTo(k) {
-  state.type = 'all'; state.ch = 'all'; state.q = ''; state.todo = false;
-  [['type', 'value', 'all'], ['ch', 'value', 'all'], ['q', 'value', ''], ['todo', 'checked', false]].forEach(([id, prop, v]) => {
-    try { $(id)[prop] = v; } catch (e) { /* not upgraded yet */ }
-  });
-  render();
-  const d = $('ans-' + k);
-  if (d) d.open = true;
-  $('item-' + k).scrollIntoView({ block: 'start' });
-}
-function hideTip() { $('tip').hidden = true; }
+device = torch.device(
+    "cuda:0" if torch.cuda.is_available() else "cpu")
+# 加载预训练模型（也可选 yolov8s、yolov8m）
+model = YOLO('yolov8n.pt')
 
-function setChapter(v) {
-  state.ch = v;
-  const seg = $('ch');
-  try { seg.value = v; } catch (e) { /* not upgraded yet */ }
-  render();
-}
+<span class='star'># **** 训练模型 ****
+results = model.<b class='bl'>train</b>(
+    <b class='bl'>data='dataset.yaml'</b>,  # 数据集配置文件路径
+    <b class='bl'>epochs=100</b>,           # 训练轮数
+    <b class='bl'>imgsz=640</b>,            # 输入图像大小
+    <b class='bl'>batch=16</b>,             # 批次大小
+    <b class='bl'>optimizer='Adam'</b>,     # 优化器选择
+    <b class='bl'>lr0=0.001</b>,            # 初始学习率
+    <b class='bl'>patience=10</b>,          # 早停耐心值
+)</span>
+# 在测试集上评估
+metrics = model.val(
+    data='dataset.yaml',
+    split='test',         # 指定在 test 集上评估
+    imgsz=640, batch=16,
+    device=0 if torch.cuda.is_available() else 'cpu')
+print("test mAP50-95:", metrics.box.map)
+print("test mAP50:", metrics.box.map50)
 
-/* ---------- render ---------- */
-function match(it, skipCh, skipTodo) {
-  return (state.type === 'all' || it.t === state.type)
-    && (skipCh || state.ch === 'all' || it.c === state.ch)
-    && (!state.q || it.text.includes(state.q))
-    && (skipTodo || !state.todo || !done.has(it.k));
-}
-
-function render() {
-  let shown = 0;
-  const perCh = {};
-  const n = { essay: 0, choice: 0, extra: 0 };
-  ITEMS.forEach((it) => {
-    const ok = match(it, false, false);
-    $('item-' + it.k).hidden = !ok;
-    if (ok) { shown += 1; n[it.t] += 1; perCh[it.c] = (perCh[it.c] || 0) + 1; }
-  });
-  CH.forEach((c) => {
-    sections[c.id].hidden = !perCh[c.id];
-    $('h-' + c.id).textContent = c.full + ' · ' + (perCh[c.id] || 0) + ' 个考点';
-  });
-  $('empty').hidden = shown > 0;
-  ORDER.forEach((t) => { $('n-' + t).textContent = String(n[t]); });
-
-  const scope = ITEMS.filter((it) => match(it, false, true));
-  const nd = scope.filter((it) => done.has(it.k)).length;
-  $('n-done').textContent = nd + ' / ' + scope.length;
-  $('m-done').style.width = (scope.length ? (nd / scope.length) * 100 : 0) + '%';
-
-  /* chart: every filter except the chapter one, so the chart can pick a chapter */
-  const tbl = el('table');
-  const hr = el('tr');
-  hr.appendChild(el('th', null, '章节'));
-  ORDER.forEach((t) => hr.appendChild(el('th', 'num', TYPES[t])));
-  hr.appendChild(el('th', 'num', '合计'));
-  tbl.appendChild(hr);
-  CH.forEach((c) => {
-    const r = rows[c.id];
-    const counts = { essay: 0, choice: 0, extra: 0 };
-    ITEMS.forEach((it) => { if (it.c === c.id && match(it, true, false)) counts[it.t] += 1; });
-    r.counts = counts;
-    const total = counts.essay + counts.choice + counts.extra;
-    let last = null;
-    ORDER.forEach((t) => {
-      const s = r.segs[t];
-      s.hidden = !counts[t];
-      s.classList.remove('end');
-      s.style.width = 'calc((100% - 44px) * ' + (counts[t] / MAX).toFixed(4) + ')';
-      if (counts[t]) last = s;
-    });
-    if (last) last.classList.add('end');
-    r.rv.textContent = String(total);
-    r.row.classList.toggle('on', state.ch === c.id);
-    r.row.classList.toggle('dim', state.ch !== 'all' && state.ch !== c.id);
-    r.row.setAttribute('aria-pressed', String(state.ch === c.id));
-    r.row.setAttribute('aria-label', c.full + '：大题 ' + counts.essay + '，客观题 ' + counts.choice + '，补充 ' + counts.extra + '。点击只看这一章');
-    const tr = el('tr');
-    tr.appendChild(el('td', null, c.full));
-    ORDER.forEach((t) => tr.appendChild(el('td', 'num', String(counts[t]))));
-    tr.appendChild(el('td', 'num', String(total)));
-    tbl.appendChild(tr);
-  });
-  $('tbl').replaceChildren(tbl);
-}
-
-function applyTest() {
-  document.body.classList.toggle('testing', state.test);
-  document.querySelectorAll('.bl.shown').forEach((b) => b.classList.remove('shown'));
-  document.querySelectorAll('details.ans').forEach((d) => {
-    d.open = !state.test;
-    const s = d.querySelector('summary');
-    if (s) s.textContent = state.test ? '先回忆，再点开核对要点' : '要点';
-  });
-}
-
-/* ---------- YOLO label converter ---------- */
-function yolo() {
-  const out = $('yolo-out');
-  if (!out) return;
-  const val = (id) => {
-    const e = $(id);
-    return e.value == null ? e.getAttribute('value') : e.value;
-  };
-  const parts = String(val('yline')).trim().split(/\s+/);
-  const W = Number(val('yw')), H = Number(val('yh'));
-  if (parts.length !== 5 || parts.some((p) => p === '' || Number.isNaN(Number(p))) || !(W > 0) || !(H > 0)) {
-    out.textContent = '标注行需要 5 个数：class_id x_center y_center width height；图像宽高要大于 0。';
-    return;
-  }
-  const [cls, x, y, w, h] = parts.map(Number);
-  if ([x, y, w, h].some((v) => v < 0 || v > 1)) {
-    out.textContent = '后四个值应是 0–1 之间的归一化值。';
-    return;
-  }
-  const f = (v) => String(Number(v.toFixed(2)));
-  const cx = x * W, cy = y * H, bw = w * W, bh = h * H;
-  out.textContent = [
-    '类别 ID：' + cls,
-    '中心点：x = ' + x + ' × ' + W + ' = ' + f(cx) + '，y = ' + y + ' × ' + H + ' = ' + f(cy) + '（像素）',
-    '宽高：w = ' + w + ' × ' + W + ' = ' + f(bw) + '，h = ' + h + ' × ' + H + ' = ' + f(bh) + '（像素）',
-    '由此推出左上角 (' + f(cx - bw / 2) + ', ' + f(cy - bh / 2) + ')，右下角 (' + f(cx + bw / 2) + ', ' + f(cy + bh / 2) + ')',
-  ].join('\n');
-}
-
-window.cvJump = jumpTo;
-/* ---------- events ---------- */
-document.addEventListener('click', (e) => {
-  const b = e.target.closest ? e.target.closest('.bl') : null;
-  if (b && state.test) b.classList.toggle('shown');
-});
-document.addEventListener('ryugi-change', (e) => {
-  const id = e.target && e.target.id;
-  if (!id) return;
-  const d = e.detail || {};
-  const on = d.checked != null ? !!d.checked : !!d.value;
-  if (id === 'type') state.type = d.value || 'all';
-  else if (id === 'ch') state.ch = d.value || 'all';
-  else if (id === 'q') state.q = String(d.value || '').trim().toLowerCase();
-  else if (id === 'todo') state.todo = on;
-  else if (id === 'test') { state.test = on; applyTest(); }
-  else if (id.indexOf('done-') === 0) { if (on) done.add(id.slice(5)); else done.delete(id.slice(5)); }
-  else if (id === 'yline' || id === 'yw' || id === 'yh') { yolo(); return; }
-  else return;
-  render();
-});
-document.addEventListener('ryugi-ui:ready', () => { yolo(); render(); }, { once: true });
-yolo();
-render();
+# 视频流推理，保存结果视频
+model.predict(source="video.mp4", save=True)</code></pre>
+<ul><li><code>patience=10</code>：验证指标连续 10 轮不提升就停止（早停）。</li>
+<li><code>metrics.box.map</code> 对应 mAP@[0.5:0.95]，<code>metrics.box.map50</code> 对应 mAP@0.5。</li>
+<li>讲义的代码用到了 <code>torch</code> 但没有写 <code>import torch</code>，实际运行要补上。</li></ul>` }
+);
 })();
 </script>
 <script>
@@ -1360,9 +991,19 @@ window.MEMO = {
 </script>
 <script>
 (function () {
-const QUIZ = window.QUIZ || [];
-const MEMO = window.MEMO || {};
+const CH = { c0: '概述', c1: 'CNN', c2: '图像分类', c3: '目标检测', c4: '图像分割' };
+const QLIST = [
+  { no: '四-1(1)', kind: '简答 / 流程设计', k: 'cls-flow' },
+  { no: '四-1(2)', kind: '代码填空 · 5 空', k: 'cls-code', full: true },
+  { no: '四-1(3)', kind: '简答 + 代码改错', k: 'tl-why' },
+  { no: '四-2(1)', kind: '计算题', k: 'yolo-label', full: true },
+  { no: '四-2(2)', kind: '对比分析 / 简答', k: 'det-class' },
+  { no: '四-2(3)', kind: '代码填空 · 5 空', k: 'yolo-code', full: true },
+];
 const TNAME = { s: '单选', f: '填空', j: '判断' };
+const ITEMS = window.ITEMS || [], QUIZ = window.QUIZ || [], MEMO = window.MEMO || {};
+const byKey = {};
+ITEMS.forEach((it) => { byKey[it.k] = it; });
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -1370,8 +1011,136 @@ const el = (tag, cls, text) => {
   if (text != null) n.textContent = text;
   return n;
 };
-const st = { type: 'all', ch: 'all', wrongOnly: false, deck: [], pos: 0, answered: false, ok: false, pick: null, right: 0, total: 0, opts: [] };
-const wrong = new Set();
+/* Saved on the device where storage is allowed; in a sandboxed frame it just stays in memory. */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('cv:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('cv:' + k, JSON.stringify(v)); } catch (e) { /* not available */ } },
+};
+const done = new Set(store.get('done', []));
+const wrong = new Set(store.get('wrong', []));
+const st = { ch: 'all', q: '', extra: false };
+const setCtl = (id, prop, v) => { try { $(id)[prop] = v; } catch (e) { /* not upgraded yet */ } };
+
+/* ---------- rows ---------- */
+function row(it, top, key) {
+  const d = el('details', 'row');
+  d.id = 'item-' + it.k;
+  const s = el('summary');
+  const t = el('div', 'r-top');
+  const mark = el('span', 'r-done', '✓ 已掌握');
+  mark.id = 'mark-' + it.k;
+  mark.hidden = !done.has(it.k);
+  t.append(el('span', null, top), mark, el('span', 'chev'));
+  s.append(t, el('div', 'r-title', it.title));
+  if (key) s.appendChild(el('div', 'r-key', key));
+  const b = el('div', 'r-body body');
+  d.append(s, b);
+  d.addEventListener('toggle', () => {
+    if (!d.open) return;
+    d.parentNode.querySelectorAll('details.row[open]').forEach((o) => { if (o !== d) o.open = false; });
+    const top = d.getBoundingClientRect().top;
+    if (top < 60 || top > window.innerHeight * 0.6) d.scrollIntoView({ block: 'start' });
+  });
+  return [d, b];
+}
+function doneBox(k) {
+  const cb = document.createElement('ryugi-checkbox');
+  cb.id = 'done-' + k;
+  if (done.has(k)) cb.setAttribute('checked', '');
+  cb.textContent = '已掌握';
+  const w = el('div', 'r-foot');
+  w.appendChild(cb);
+  return w;
+}
+
+/* ---------- essay questions ---------- */
+QLIST.forEach((x) => {
+  const it = byKey[x.k];
+  if (!it) return;
+  const m = MEMO[x.k];
+  const [d, b] = row(it, x.no + ' · ' + x.kind + ' · 10 分', m ? '口诀：' + m.hook : '');
+  if (m) {
+    const box = el('div', 'memo');
+    box.append(el('p', 'hook', m.hook), el('p', null, m.how));
+    const ul = el('ul');
+    m.parts.forEach(([name, text]) => {
+      const li = el('li');
+      li.append(el('strong', null, name + '：'), el('span', 'mk', text));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    b.appendChild(box);
+  }
+  const content = el('div');
+  content.innerHTML = it.html; // the outline's own content, written in the data files
+  if (x.full) b.appendChild(content);
+  else {
+    const more = el('details', 'more');
+    more.append(el('summary', null, '讲义完整要点'), content);
+    b.appendChild(more);
+  }
+  b.appendChild(doneBox(x.k));
+  $('essay-list').appendChild(d);
+});
+
+/* ---------- key points ---------- */
+const pts = ITEMS.filter((it) => it.t !== 'essay');
+pts.forEach((it) => {
+  const [d, b] = row(it, CH[it.c] + (it.t === 'extra' ? ' · 补充' : '') + ' · 讲义 p.' + it.p, '');
+  b.innerHTML = it.html; // the outline's own content, written in the data files
+  const key = [...new Set([...b.querySelectorAll('u')].map((u) => u.textContent.trim()))].join('；');
+  if (key.length >= 4) d.querySelector('summary').appendChild(el('div', 'r-key', key));
+  it.text = (it.title + ' ' + b.textContent).toLowerCase();
+  b.appendChild(doneBox(it.k));
+  $('points-list').appendChild(d);
+});
+if (window.katex) {
+  document.querySelectorAll('.tex').forEach((n) => {
+    try {
+      window.katex.render(n.textContent, n, { displayMode: n.classList.contains('blk'), throwOnError: false });
+    } catch (e) { /* leave the TeX source visible */ }
+  });
+}
+
+function renderPoints() {
+  let n = 0, ne = 0;
+  pts.forEach((it) => {
+    const ok = (st.ch === 'all' || it.c === st.ch) && (!st.q || it.text.includes(st.q)) && (it.t !== 'extra' || st.extra || !!st.q);
+    $('item-' + it.k).hidden = !ok;
+    if (ok) { if (it.t === 'extra') ne += 1; else n += 1; }
+  });
+  const nd = pts.filter((it) => done.has(it.k)).length;
+  $('points-count').textContent = n + ' 个客观题考点' + (ne ? ' · ' + ne + ' 个补充' : '') + ' · 已掌握 ' + nd + ' 个';
+  $('points-empty').hidden = n + ne > 0;
+}
+function renderEssay() {
+  $('essay-progress').textContent = '已掌握 ' + QLIST.filter((x) => done.has(x.k)).length + ' / ' + QLIST.length;
+}
+function showView(v, keepScroll) {
+  ['essay', 'quiz', 'points'].forEach((name) => { $('v-' + name).hidden = name !== v; });
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+function jump(k) {
+  const it = byKey[k];
+  if (!it) return;
+  if (it.t === 'essay') {
+    setCtl('view', 'value', 'essay');
+    showView('essay', true);
+  } else {
+    st.ch = 'all'; st.q = '';
+    if (it.t === 'extra') st.extra = true;
+    setCtl('ch', 'value', 'all'); setCtl('q', 'value', ''); setCtl('extra', 'checked', st.extra);
+    setCtl('view', 'value', 'points');
+    showView('points', true);
+    renderPoints();
+  }
+  const d = $('item-' + k);
+  d.open = true;
+  d.scrollIntoView({ block: 'start' });
+}
+
+/* ---------- quiz ---------- */
+const qz = { type: 'all', ch: 'all', wrongOnly: false, deck: [], pos: 0, answered: false, ok: false, pick: null, right: 0, total: 0, opts: [] };
 const shuffle = (a) => {
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -1380,51 +1149,26 @@ const shuffle = (a) => {
   return a;
 };
 const norm = (s) => String(s).toLowerCase().replace(/\s+/g, '').replace(/[x*]/g, '×').replace(/[。.，,；;]+$/, '');
-
-/* ---------- memory aids on the six essay questions ---------- */
-Object.keys(MEMO).forEach((k) => {
-  const body = document.querySelector('#ans-' + k + ' .body');
-  if (!body) return;
-  const m = MEMO[k];
-  const box = el('div', 'memo');
-  box.appendChild(el('h4', null, '记忆口诀（为了好背编的，不是讲义原文）'));
-  box.appendChild(el('p', 'hook', m.hook));
-  box.appendChild(el('p', null, m.how));
-  const ul = el('ul');
-  m.parts.forEach(([name, text]) => {
-    const li = el('li');
-    li.append(el('strong', null, name + '：'), el('span', 'mk', text));
-    ul.appendChild(li);
-  });
-  box.appendChild(ul);
-  body.prepend(box);
-});
-document.addEventListener('click', (e) => {
-  const m = e.target.closest ? e.target.closest('.mk') : null;
-  if (m && document.body.classList.contains('testing')) m.classList.toggle('shown');
-});
-
-/* ---------- quiz ---------- */
 function rebuild() {
-  const pool = QUIZ.map((q, i) => i).filter((i) => {
+  qz.deck = shuffle(QUIZ.map((q, i) => i).filter((i) => {
     const q = QUIZ[i];
-    return (st.type === 'all' || q.t === st.type) && (st.ch === 'all' || q.c === st.ch) && (!st.wrongOnly || wrong.has(i));
-  });
-  st.deck = shuffle(pool);
-  st.pos = 0; st.right = 0; st.total = 0;
-  show();
+    return (qz.type === 'all' || q.t === qz.type) && (qz.ch === 'all' || q.c === qz.ch) && (!qz.wrongOnly || wrong.has(q.q));
+  }));
+  qz.pos = 0; qz.right = 0; qz.total = 0;
+  next();
 }
-function show() {
-  st.answered = false; st.ok = false; st.pick = null;
-  const q = QUIZ[st.deck[st.pos]];
-  st.opts = q && q.t === 's' ? shuffle(q.o.map((_, i) => i)) : [];
+function next() {
+  qz.answered = false; qz.ok = false; qz.pick = null;
+  const q = QUIZ[qz.deck[qz.pos]];
+  qz.opts = q && q.t === 's' ? shuffle(q.o.map((_, i) => i)) : [];
   draw();
 }
 function answer(ok, pick) {
-  if (st.answered) return;
-  const qi = st.deck[st.pos];
-  st.answered = true; st.ok = ok; st.pick = pick; st.total += 1;
-  if (ok) { st.right += 1; wrong.delete(qi); } else wrong.add(qi);
+  if (qz.answered) return;
+  const q = QUIZ[qz.deck[qz.pos]];
+  qz.answered = true; qz.ok = ok; qz.pick = pick; qz.total += 1;
+  if (ok) { qz.right += 1; wrong.delete(q.q); } else wrong.add(q.q);
+  store.set('wrong', [...wrong]);
   draw();
 }
 function btn(id, label, onClick, cls) {
@@ -1438,88 +1182,133 @@ function btn(id, label, onClick, cls) {
 }
 function optBtn(n, label, isRight, isPicked, onPick) {
   let mark = '', cls = 'qopt';
-  if (st.answered) {
+  if (qz.answered) {
     if (isRight) { mark = '✓ '; cls += ' ok'; } else if (isPicked) { mark = '✗ '; cls += ' no'; }
   }
   const b = btn('quiz-opt-' + n, mark + label, onPick, cls);
   b.setAttribute('block', '');
   return b;
 }
-function qText(node, text) {
-  text.split('`').forEach((part, i) => node.appendChild(i % 2 ? el('code', null, part) : document.createTextNode(part)));
-}
 function draw() {
   const box = $('quiz-box');
-  if (!box) return;
   box.replaceChildren();
   box.dataset.qi = '';
-  $('quiz-score').textContent = '本轮答对 ' + st.right + ' / ' + st.total + ' · 错题本 ' + wrong.size + ' 题';
-  if (!st.deck.length) {
-    box.appendChild(el('p', 'note', st.wrongOnly ? '错题本是空的。答错的题会自动收进来，答对后移出。' : '这个筛选下没有题，换个题型或章节。'));
+  $('quiz-score').textContent = '本轮答对 ' + qz.right + ' / ' + qz.total + ' · 错题本 ' + wrong.size + ' 题';
+  if (!qz.deck.length) {
+    box.appendChild(el('p', 'hint', qz.wrongOnly ? '错题本是空的。答错的题会自动收进来，答对后移出。' : '这个筛选下没有题，换个题型或章节。'));
     return;
   }
-  if (st.pos >= st.deck.length) {
-    box.appendChild(el('p', 'qq', '这一轮做完了：答对 ' + st.right + ' / ' + st.total + '。'));
+  if (qz.pos >= qz.deck.length) {
+    box.appendChild(el('p', 'qq', '这一轮做完了：答对 ' + qz.right + ' / ' + qz.total + '。'));
     const act = el('div', 'qact');
     act.appendChild(btn('quiz-again', '再来一轮', rebuild));
     box.appendChild(act);
     return;
   }
-  const qi = st.deck[st.pos], q = QUIZ[qi];
+  const qi = qz.deck[qz.pos], q = QUIZ[qi];
   box.dataset.qi = String(qi);
-  box.appendChild(el('div', 'qmeta', TNAME[q.t] + ' · 第 ' + (st.pos + 1) + ' / ' + st.deck.length + ' 题'));
+  box.appendChild(el('div', 'qmeta', TNAME[q.t] + ' · ' + CH[q.c] + ' · 第 ' + (qz.pos + 1) + ' / ' + qz.deck.length + ' 题'));
   const p = el('p', 'qq');
-  qText(p, q.q);
+  q.q.split('`').forEach((part, i) => p.appendChild(i % 2 ? el('code', null, part) : document.createTextNode(part)));
   box.appendChild(p);
   if (q.t === 's') {
     const opts = el('div', 'qopts');
-    st.opts.forEach((oi, n) => opts.appendChild(optBtn(n, 'ABCD'[n] + '. ' + q.o[oi], oi === q.a, st.pick === oi, () => answer(oi === q.a, oi))));
+    qz.opts.forEach((oi, n) => opts.appendChild(optBtn(n, 'ABCD'[n] + '. ' + q.o[oi], oi === q.a, qz.pick === oi, () => answer(oi === q.a, oi))));
     box.appendChild(opts);
   } else if (q.t === 'j') {
     const opts = el('div', 'qopts');
-    [[true, '正确'], [false, '错误']].forEach(([v, label], n) => opts.appendChild(optBtn(n, label, v === q.a, st.pick === v, () => answer(v === q.a, v))));
+    [[true, '正确'], [false, '错误']].forEach(([v, label], n) => opts.appendChild(optBtn(n, label, v === q.a, qz.pick === v, () => answer(v === q.a, v))));
     box.appendChild(opts);
   } else {
-    const row = el('div', 'qfill');
+    const line = el('div', 'qfill');
     const inp = document.createElement('ryugi-input');
     inp.id = 'quiz-fill';
     inp.setAttribute('placeholder', '填入横线处的内容');
     inp.setAttribute('aria-label', '填空答案');
-    if (st.answered) inp.setAttribute('value', String(st.pick));
+    if (qz.answered) inp.setAttribute('value', String(qz.pick));
     const submit = () => {
       const v = inp.value == null ? '' : String(inp.value);
       if (!v.trim()) return;
       answer(q.a.some((a) => norm(a) === norm(v)), v);
     };
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) submit(); });
-    row.append(inp, btn('quiz-submit', '提交', submit));
-    box.appendChild(row);
+    line.append(inp, btn('quiz-submit', '提交', submit));
+    box.appendChild(line);
   }
-  if (st.answered) {
+  if (qz.answered) {
     const fb = el('div', 'qfb');
-    fb.appendChild(el('strong', null, st.ok ? '✓ 答对了' : '✗ 答错了'));
+    fb.appendChild(el('strong', null, qz.ok ? '✓ 答对了' : '✗ 答错了'));
     if (q.t === 'f') fb.appendChild(el('span', null, '　参考答案：' + q.a[0]));
     fb.appendChild(el('p', null, q.e));
     const act = el('div', 'qact');
-    act.appendChild(btn('quiz-next', st.pos + 1 >= st.deck.length ? '看本轮结果' : '下一题', () => { st.pos += 1; show(); }));
-    act.appendChild(btn('quiz-goto', '看对应考点', () => { if (window.cvJump) window.cvJump(q.k); }));
+    act.appendChild(btn('quiz-next', qz.pos + 1 >= qz.deck.length ? '看本轮结果' : '下一题', () => { qz.pos += 1; next(); }));
+    act.appendChild(btn('quiz-goto', '看对应考点', () => jump(q.k)));
     fb.appendChild(act);
     box.appendChild(fb);
   }
 }
 
-document.addEventListener('ryugi-change', (e) => {
-  const id = e.target && e.target.id;
-  const d = e.detail || {};
-  if (id === 'quiz-type') st.type = d.value || 'all';
-  else if (id === 'quiz-ch') st.ch = d.value || 'all';
-  else if (id === 'quiz-wrong') st.wrongOnly = d.checked != null ? !!d.checked : !!d.value;
-  else {
-    if (id === 'test') document.querySelectorAll('.mk.shown').forEach((m) => m.classList.remove('shown'));
+/* ---------- YOLO label converter ---------- */
+function yolo() {
+  const out = $('yolo-out');
+  if (!out) return;
+  const val = (id) => {
+    const e = $(id);
+    return e.value == null ? e.getAttribute('value') : e.value;
+  };
+  const parts = String(val('yline')).trim().split(/\s+/);
+  const W = Number(val('yw')), H = Number(val('yh'));
+  if (parts.length !== 5 || parts.some((p) => p === '' || Number.isNaN(Number(p))) || !(W > 0) || !(H > 0)) {
+    out.textContent = '标注行需要 5 个数：class_id x_center y_center width height；图像宽高要大于 0。';
     return;
   }
-  rebuild();
+  const [cls, x, y, w, h] = parts.map(Number);
+  if ([x, y, w, h].some((v) => v < 0 || v > 1)) {
+    out.textContent = '后四个值应是 0–1 之间的归一化值。';
+    return;
+  }
+  const f = (v) => String(Number(v.toFixed(2)));
+  out.textContent = [
+    '类别 ID：' + cls,
+    '中心点：x = ' + x + ' × ' + W + ' = ' + f(x * W) + '，y = ' + y + ' × ' + H + ' = ' + f(y * H) + '（像素）',
+    '宽高：w = ' + w + ' × ' + W + ' = ' + f(w * W) + '，h = ' + h + ' × ' + H + ' = ' + f(h * H) + '（像素）',
+  ].join('\n');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', (e) => {
+  const m = e.target.closest ? e.target.closest('.bl, .mk') : null;
+  if (m && document.body.classList.contains('testing')) m.classList.toggle('shown');
 });
+document.addEventListener('ryugi-change', (e) => {
+  const id = e.target && e.target.id;
+  if (!id) return;
+  const d = e.detail || {};
+  const on = d.checked != null ? !!d.checked : !!d.value;
+  if (id === 'view') showView(d.value || 'essay');
+  else if (id === 'test') {
+    document.body.classList.toggle('testing', on);
+    document.querySelectorAll('.shown').forEach((n) => n.classList.remove('shown'));
+  } else if (id === 'ch') { st.ch = d.value || 'all'; renderPoints(); }
+  else if (id === 'q') { st.q = String(d.value || '').trim().toLowerCase(); renderPoints(); }
+  else if (id === 'extra') { st.extra = on; renderPoints(); }
+  else if (id === 'quiz-type') { qz.type = d.value || 'all'; rebuild(); }
+  else if (id === 'quiz-ch') { qz.ch = d.value || 'all'; rebuild(); }
+  else if (id === 'quiz-wrong') { qz.wrongOnly = on; rebuild(); }
+  else if (id === 'yline' || id === 'yw' || id === 'yh') yolo();
+  else if (id.indexOf('done-') === 0) {
+    const k = id.slice(5);
+    if (on) done.add(k); else done.delete(k);
+    store.set('done', [...done]);
+    const mark = $('mark-' + k);
+    if (mark) mark.hidden = !on;
+    renderEssay(); renderPoints();
+  }
+});
+document.addEventListener('ryugi-ui:ready', yolo, { once: true });
+yolo();
+renderEssay();
+renderPoints();
 rebuild();
 })();
 </script>
