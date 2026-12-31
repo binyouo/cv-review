@@ -137,6 +137,74 @@
     .body ul, .body ol { padding-left: 18px; }
     ryugi-input input, ryugi-input-number input { font-size: 16px; }
   }
+
+  .viz-root { -webkit-font-smoothing: antialiased; --accent: var(--meter); --ok: #0aac23; --bad: #dc3c3d; }
+  .viz-root button, .viz-root input { font-family: inherit; }
+  .viz-root :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* buttons: one size, one weight */
+  ryugi-button button { display: inline-flex; align-items: center; height: 34px; min-height: 0; padding: 0 14px; font-size: 13px; font-weight: 500; line-height: 1; color: var(--ink); background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; transition: background 0.12s, border-color 0.12s; }
+  ryugi-button button:hover { background: color-mix(in srgb, var(--ink) 6%, var(--surface)); border-color: var(--axis); }
+  ryugi-button button:active { transform: translateY(1px); }
+  #quiz-next button, #quiz-submit button, #quiz-again button { height: 38px; padding: 0 22px; font-weight: 600; color: #fff; background: var(--accent); border-color: transparent; }
+  #quiz-next button:hover, #quiz-submit button:hover, #quiz-again button:hover { background: var(--accent); filter: brightness(1.1); }
+
+  /* answer options */
+  .qopt button { display: block; width: 100%; height: auto; min-height: 46px; padding: 11px 14px; font-size: 15px; font-weight: 400; line-height: 1.5; text-align: left; white-space: normal; border-radius: 10px; }
+  .qopt.ok, .qopt.no { outline: none; }
+  .qopt.ok button { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--surface)); }
+  .qopt.no button { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--surface)); }
+
+  /* segmented controls */
+  ryugi-segmented { gap: 2px; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+  ryugi-segmented button { height: 30px; padding: 0 12px; font-size: 13px; font-weight: 500; border-radius: 7px; color: var(--ink2); transition: color 0.12s, background 0.12s; }
+  ryugi-segmented button:hover { color: var(--ink); }
+  ryugi-segmented button[aria-checked="true"] { font-weight: 500; color: var(--ink); background: var(--surface); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--hair); }
+  #view button { height: 38px; font-size: 14px; }
+
+  /* fields */
+  ryugi-input input, ryugi-input-number input { height: 36px; padding: 0 12px; border-radius: 8px; }
+  ryugi-input input:focus, ryugi-input-number input:focus { outline: none; border-color: var(--accent); }
+
+  /* rows and content */
+  details.row { border-radius: 12px; transition: border-color 0.12s; }
+  details.row > summary { border-radius: 12px; padding: 14px 16px; }
+  details.row:not([open]) > summary:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+  .r-title { font-size: 16px; }
+  .r-body { padding: 6px 16px 16px; }
+  .memo { background: none; padding: 0; margin-top: 12px; }
+  .memo .hook { font-size: 19px; }
+  .memo li { margin: 5px 0; }
+  .order { margin-top: 14px; padding-top: 12px; }
+  .ov > div:nth-child(3) .ovm { display: none; }
+  #quiz-box { border-radius: 12px; padding: 18px; }
+  .qfb { border-radius: 10px; padding: 12px 14px; }
+  .side { display: contents; }
+
+  @media (max-width: 999px) {
+    ryugi-button button { height: 40px; }
+    #quiz-next button, #quiz-submit button, #quiz-again button { height: 42px; }
+    ryugi-segmented button { height: 34px; }
+  }
+  @media (min-width: 1000px) {
+    .wrap { display: grid; grid-template-columns: 220px minmax(0, 720px); justify-content: center; gap: 0 56px; align-items: start; max-width: none; padding: 48px 32px 96px; }
+    .side { display: block; position: sticky; top: 48px; grid-column: 1; grid-row: 1 / span 9; }
+    .wrap > section, .wrap > .note { grid-column: 2; }
+    .side h1 { font-size: 22px; }
+    .side .sub { margin-top: 6px; line-height: 1.6; }
+    .side .nav { position: static; background: none; padding: 0; margin-top: 24px; }
+    #view { flex-direction: column; background: none; padding: 0; gap: 2px; }
+    #view button { flex: none; height: 40px; padding: 0 12px; text-align: left; font-size: 15px; border-radius: 8px; }
+    #view button:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+    #view button[aria-checked="true"] { background: color-mix(in srgb, var(--ink) 9%, transparent); box-shadow: none; font-weight: 600; }
+    .side .ov { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
+    .bar:first-child { margin-top: 0; }
+    details.row { scroll-margin-top: 24px; }
+    .qq { font-size: 20px; margin: 8px 0 16px; }
+    #quiz-box { padding: 24px; }
+  }
+
+  .memo p.hook { color: var(--ink); }
 </style>
 <div class="viz-root">
 <div class="wrap">
@@ -1525,6 +1593,9 @@ function chip() {
   ov.appendChild(c);
   return (text, ratio) => { t.textContent = text; i.style.width = Math.round(ratio * 100) + '%'; };
 }
+const side = el('aside', 'side');
+document.querySelector('.wrap').prepend(side);
+side.append(document.querySelector('.wrap h1'), document.querySelector('.sub'), ov, document.querySelector('.nav'));
 const cE = chip(), cP = chip(), cW = chip();
 function refresh() {
   const essays = document.querySelectorAll('#essay-list details.row').length;
