@@ -73,9 +73,6 @@
   .memo li { overflow-wrap: anywhere; }
   .testing .bl, .testing .mk { cursor: pointer; }
   .testing .bl:not(.shown), .testing .mk:not(.shown) { color: transparent; background: var(--axis); border-radius: 3px; user-select: none; }
-  .calc { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
-  .calc label { display: grid; gap: 4px; color: var(--ink2); font-size: 12px; }
-  #yolo-out { display: block; background: var(--code-bg); border-radius: 8px; padding: 10px 12px; white-space: pre-line; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
   #quiz-box { background: var(--surface); border: 1px solid var(--hair); border-radius: 10px; padding: 14px; }
   .qmeta { color: var(--ink2); font-size: 12px; }
@@ -223,7 +220,6 @@
   .memo p { font-size: 14px; }
   .memo li { margin: 4px 0; }
   .order { margin-top: 16px; padding-top: 14px; }
-  #yolo-out { border-radius: 6px; }
 
   /* quiz */
   #quiz-box { background: none; border: 0; border-radius: 0; padding: 8px 0 0; }
@@ -773,14 +769,7 @@ window.ITEMS.push(
 <ol><li>类别 ID = 2</li>
 <li>中心点：x_center = 0.4 × 800 = 320 像素，y_center = 0.5 × 600 = 300 像素</li>
 <li>宽高：width = 0.3 × 800 = 240 像素，height = 0.4 × 600 = 240 像素</li></ol>
-<p>答案：类别 ID 2，中心点 (320, 300) 像素，宽高 240×240 像素。</p>
-<h4>换算器：改数字自己练</h4>
-<div class='calc'>
-<label>标注行<ryugi-input id='yline' value='2 0.4 0.5 0.3 0.4' aria-label='YOLO 标注行'></ryugi-input></label>
-<label>图像宽度（像素）<ryugi-input-number id='yw' value='800' min='1' step='1'></ryugi-input-number></label>
-<label>图像高度（像素）<ryugi-input-number id='yh' value='600' min='1' step='1'></ryugi-input-number></label>
-</div>
-<output id='yolo-out'></output>` },
+<p>答案：类别 ID 2，中心点 (320, 300) 像素，宽高 240×240 像素。</p>` },
 { k: 'detr', c: 'c3', t: 'extra', p: '30–31', title: 'DETR（2020）', html: R`
 <ul><li>Facebook AI Research 提出，ECCV 2020 最佳论文奖；首个完全端到端的基于 Transformer 的目标检测框架。</li>
 <li>编码器-解码器架构：把目标检测视为集合预测问题，直接输出固定数量的预测框。</li>
@@ -1408,33 +1397,6 @@ function draw() {
   }
 }
 
-/* ---------- YOLO label converter ---------- */
-function yolo() {
-  const out = $('yolo-out');
-  if (!out) return;
-  const val = (id) => {
-    const e = $(id);
-    return e.value == null ? e.getAttribute('value') : e.value;
-  };
-  const parts = String(val('yline')).trim().split(/\s+/);
-  const W = Number(val('yw')), H = Number(val('yh'));
-  if (parts.length !== 5 || parts.some((p) => p === '' || Number.isNaN(Number(p))) || !(W > 0) || !(H > 0)) {
-    out.textContent = '标注行需要 5 个数：class_id x_center y_center width height；图像宽高要大于 0。';
-    return;
-  }
-  const [cls, x, y, w, h] = parts.map(Number);
-  if ([x, y, w, h].some((v) => v < 0 || v > 1)) {
-    out.textContent = '后四个值应是 0–1 之间的归一化值。';
-    return;
-  }
-  const f = (v) => String(Number(v.toFixed(2)));
-  out.textContent = [
-    '类别 ID：' + cls,
-    '中心点：x = ' + x + ' × ' + W + ' = ' + f(x * W) + '，y = ' + y + ' × ' + H + ' = ' + f(y * H) + '（像素）',
-    '宽高：w = ' + w + ' × ' + W + ' = ' + f(w * W) + '，h = ' + h + ' × ' + H + ' = ' + f(h * H) + '（像素）',
-  ].join('\n');
-}
-
 /* ---------- events ---------- */
 document.addEventListener('click', (e) => {
   const m = e.target.closest ? e.target.closest('.bl, .mk') : null;
@@ -1455,7 +1417,6 @@ document.addEventListener('ryugi-change', (e) => {
   else if (id === 'quiz-type') { qz.type = d.value || 'all'; rebuild(); }
   else if (id === 'quiz-ch') { qz.ch = d.value || 'all'; rebuild(); }
   else if (id === 'quiz-wrong') { qz.wrongOnly = on; rebuild(); }
-  else if (id === 'yline' || id === 'yw' || id === 'yh') yolo();
   else if (id.indexOf('done-') === 0) {
     const k = id.slice(5);
     if (on) done.add(k); else done.delete(k);
@@ -1465,8 +1426,6 @@ document.addEventListener('ryugi-change', (e) => {
     renderEssay(); renderPoints();
   }
 });
-document.addEventListener('ryugi-ui:ready', yolo, { once: true });
-yolo();
 renderEssay();
 renderPoints();
 rebuild();
@@ -1641,6 +1600,362 @@ if (fine && $('v-quiz')) {
     setTimeout(() => { const i = document.querySelector('#quiz-fill input'); if (i) i.focus(); }, 60);
   }).observe(box, { childList: true });
 }
+})();
+</script>
+<script>
+(function () {
+/* YOLO label playground: drag a box and read its label, or read a label and draw its box. */
+const host = document.querySelector('#item-yolo-label .r-body');
+if (!host) return;
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+const style = document.createElement('style');
+style.textContent = `
+  .yb { --cx: #1f74c9; --cy: #b35c00; margin: 10px 0 28px; }
+  @media (prefers-color-scheme: dark) { .yb { --cx: #69a9e6; --cy: #e29d55; } }
+  .yb-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 6px; }
+  .yb-size { display: flex; align-items: center; gap: 4px; color: var(--ink2); font-size: 13px; }
+  .yb input { font: 500 16px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: inherit; background: none; border: 0; border-radius: 4px; padding: 2px 0; min-width: 0; text-align: center; }
+  .yb input:not([readonly]):hover { background: var(--hover); }
+  .yb input:focus { outline: none; background: var(--hover); }
+  .yb-size input { width: 5ch; }
+  .yb .cx { color: var(--cx); } .yb .cy { color: var(--cy); }
+  .yb-map { display: grid; grid-template-columns: 24px minmax(0, 1fr); grid-template-rows: 24px auto; }
+  .yb-rx { grid-column: 2; position: relative; } .yb-ry { grid-column: 1; grid-row: 2; position: relative; }
+  .yb-rx i, .yb-ry i { position: absolute; background: currentColor; }
+  .yb-rx i { bottom: 2px; height: 3px; } .yb-ry i { right: 2px; width: 3px; }
+  .yb-rx span, .yb-ry span { position: absolute; font-size: 12px; line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .yb-rx span { bottom: 6px; left: clamp(50px, var(--p), calc(100% - 50px)); transform: translateX(-50%); }
+  .yb-ry span { right: 14px; top: clamp(50px, var(--p), calc(100% - 50px)); transform: translate(50%, -50%) rotate(-90deg); }
+  .yb-stage { grid-column: 2; grid-row: 2; position: relative; overflow: hidden; container-type: inline-size; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--hair); background: linear-gradient(to right, transparent calc(100% - 1px), var(--grid) 0) 0 0 / 10% 10%, linear-gradient(to bottom, transparent calc(100% - 1px), var(--grid) 0) 0 0 / 10% 10%; user-select: none; -webkit-user-select: none; }
+  .yb-obj { position: absolute; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--axis); font-weight: 600; line-height: 1; cursor: pointer; transition: color 0.15s; -webkit-tap-highlight-color: transparent; }
+  .yb-obj.on { color: var(--ink); }
+  .yb-obj span { display: block; }
+  .yb-gx, .yb-gy { position: absolute; pointer-events: none; }
+  .yb-gx { top: 0; border-left: 1px dashed var(--cx); } .yb-gy { left: 0; border-top: 1px dashed var(--cy); }
+  .yb-box { position: absolute; border: 2px solid var(--ink); cursor: move; touch-action: none; }
+  .yb-box::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--plane); }
+  .yb-box b { position: absolute; width: 9px; height: 9px; background: var(--plane); border: 2px solid var(--ink); touch-action: none; }
+  .yb-box b::before { content: ''; position: absolute; inset: -10px; }
+  .yb-box b[data-h="nw"] { left: -6px; top: -6px; cursor: nwse-resize; } .yb-box b[data-h="se"] { right: -6px; bottom: -6px; cursor: nwse-resize; }
+  .yb-box b[data-h="ne"] { right: -6px; top: -6px; cursor: nesw-resize; } .yb-box b[data-h="sw"] { left: -6px; bottom: -6px; cursor: nesw-resize; }
+  .yb-true { position: absolute; border: 2px dashed var(--ok); background: color-mix(in srgb, var(--ok) 18%, transparent); pointer-events: none; }
+  .yb-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink2); font-size: 14px; pointer-events: none; }
+  .yb.draw .yb-stage { cursor: crosshair; touch-action: none; }
+  .yb.done .yb-stage { cursor: default; touch-action: auto; } .yb.done .yb-box { pointer-events: none; } .yb.done .yb-box b { display: none; }
+  .yb-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 14px 0 0 24px; text-align: center; font-variant-numeric: tabular-nums; }
+  .yb-cols input { width: 100%; font-size: 20px; }
+  .yb-cap, .yb-mul { color: var(--ink2); font-size: 12px; line-height: 1.5; }
+  .yb-px { margin: 4px 8px 0; padding-top: 4px; border-top: 1px solid var(--hair); font-size: 16px; font-weight: 600; }
+  .yb-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 14px 0 0 24px; }
+  .yb-say { flex: 1 1 240px; color: var(--ink2); font-size: 14px; line-height: 1.55; }
+  .yb-say strong { color: var(--ink); }
+  .yb-go button, .yb-go button:hover { color: #fff; background: var(--accent); border-color: transparent; }
+  @media (prefers-reduced-motion: no-preference) {
+    .yb.fly .yb-box, .yb.fly .yb-gx, .yb.fly .yb-gy, .yb.fly .yb-rx i, .yb.fly .yb-ry i, .yb.fly .yb-rx span, .yb.fly .yb-ry span { transition: left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  }
+  @media (max-width: 999px) { .yb { margin-left: -24px; } .yb-cols, .yb-foot { margin-left: 0; } .yb-cols input { font-size: 18px; } }
+`;
+document.head.appendChild(style);
+
+/* 车 sits exactly where the handout's example label puts class 2. */
+const OBJ = [
+  { n: '猫', x: 0.8, y: 0.3, w: 0.2, h: 0.27 },
+  { n: '狗', x: 0.15, y: 0.8, w: 0.15, h: 0.2 },
+  { n: '车', x: 0.4, y: 0.5, w: 0.3, h: 0.4 },
+];
+const EXAMPLE = { c: 2, x: 0.4, y: 0.5, w: 0.3, h: 0.4 };
+const SIZES = [[800, 600], [640, 480], [1000, 500], [1280, 720]];
+const MIN = 0.06;
+const free = { W: 800, H: 600, b: { ...EXAMPLE } };
+const quiz = { W: 800, H: 600, t: null, b: null, done: false };
+let mode = 'free';
+const cur = () => (mode === 'free' ? free : quiz);
+const f = (v, d = 2) => String(Number(v.toFixed(d)));
+const pc = (v) => v * 100 + '%';
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const snap = (v, s) => Number((Math.round(v / s) * s).toFixed(4));
+function overlap(a, b) {
+  const side = (p, s) => Math.max(0, Math.min(a[p] + a[s] / 2, b[p] + b[s] / 2) - Math.max(a[p] - a[s] / 2, b[p] - b[s] / 2));
+  const inter = side('x', 'w') * side('y', 'h');
+  const union = a.w * a.h + b.w * b.h - inter;
+  return { inter, union, iou: union ? inter / union : 0 };
+}
+function caught(b) {
+  let best = -1, top = 0.3;
+  OBJ.forEach((o, i) => { const v = overlap(o, b).iou; if (v > top) { top = v; best = i; } });
+  return best;
+}
+
+/* ---------- structure ---------- */
+const root = el('div', 'yb');
+const head = el('div', 'yb-head');
+const seg = document.createElement('ryugi-segmented');
+seg.id = 'yb-mode';
+seg.setAttribute('value', 'free');
+[['free', '拖框读数'], ['draw', '看数画框']].forEach(([v, t]) => {
+  const s = document.createElement('ryugi-segment');
+  s.setAttribute('value', v);
+  s.textContent = t;
+  seg.appendChild(s);
+});
+function field(cls, label) {
+  const i = el('input', cls);
+  i.type = 'text';
+  i.inputMode = 'decimal';
+  i.autocomplete = 'off';
+  i.setAttribute('aria-label', label);
+  return i;
+}
+const size = el('div', 'yb-size');
+const iW = field('cx', '图像宽度（像素）'), iH = field('cy', '图像高度（像素）');
+size.append('图像', iW, '×', iH, '像素');
+head.append(seg, size);
+
+const map = el('div', 'yb-map');
+const rx = el('div', 'yb-rx cx'), ry = el('div', 'yb-ry cy');
+const rxBar = el('i'), rxT = el('span'), ryBar = el('i'), ryT = el('span');
+rx.append(rxBar, rxT);
+ry.append(ryBar, ryT);
+const stage = el('div', 'yb-stage');
+const objs = OBJ.map((o, i) => {
+  const b = el('button', 'yb-obj');
+  b.type = 'button';
+  b.setAttribute('aria-label', '框住' + o.n);
+  b.style.cssText = `left:${pc(o.x - o.w / 2)};top:${pc(o.y - o.h / 2)};width:${pc(o.w)};height:${pc(o.h)};font-size:${o.w * 100}cqw`;
+  b.appendChild(el('span', null, o.n));
+  b.addEventListener('click', () => { free.b = { c: i, x: o.x, y: o.y, w: o.w, h: o.h }; fly(); });
+  stage.appendChild(b);
+  return b;
+});
+const truth = el('div', 'yb-true'), gx = el('div', 'yb-gx'), gy = el('div', 'yb-gy'), box = el('div', 'yb-box');
+const empty = el('div', 'yb-empty', '算出像素值，在这里拖出框');
+box.tabIndex = 0;
+box.setAttribute('role', 'group');
+box.setAttribute('aria-label', '标注框：方向键移动，按住 Shift 加方向键改大小');
+['nw', 'ne', 'sw', 'se'].forEach((h) => { const b = el('b'); b.dataset.h = h; box.appendChild(b); });
+stage.append(empty, truth, gx, gy, box);
+map.append(rx, ry, stage);
+
+const cols = el('div', 'yb-cols');
+const col = {};
+[['c', '类别', ''], ['x', 'x 中心', 'cx'], ['y', 'y 中心', 'cy'], ['w', '宽', 'cx'], ['h', '高', 'cy']].forEach(([k, name, cls]) => {
+  const d = el('div', cls), i = field('', name), mul = el('div', 'yb-mul'), px = el('div', 'yb-px');
+  d.append(el('div', 'yb-cap', name), i, mul, px);
+  cols.appendChild(d);
+  col[k] = { i, mul, px };
+});
+
+const foot = el('div', 'yb-foot');
+const say = el('div', 'yb-say');
+say.setAttribute('aria-live', 'polite');
+function button(id, label, fn, cls) {
+  const b = document.createElement('ryugi-button');
+  b.id = id;
+  b.setAttribute('variant', 'outlined');
+  if (cls) b.className = cls;
+  b.textContent = label;
+  b.addEventListener('click', fn);
+  return b;
+}
+const bReset = button('yb-reset', '回到讲义例题', () => { free.W = 800; free.H = 600; free.b = { ...EXAMPLE }; fly(); });
+const bCheck = button('yb-check', '检查', check, 'yb-go');
+const bNext = button('yb-next', '再来一题', deal, 'yb-go');
+foot.append(say, bReset, bCheck, bNext);
+root.append(head, map, cols, foot);
+host.prepend(root);
+
+/* ---------- drawing ---------- */
+function put(n, b) {
+  n.style.left = pc(b.x - b.w / 2);
+  n.style.top = pc(b.y - b.h / 2);
+  n.style.width = pc(b.w);
+  n.style.height = pc(b.h);
+}
+const setVal = (i, v) => { if (document.activeElement !== i) i.value = v; };
+function render() {
+  const s = cur(), b = s.b, isFree = mode === 'free';
+  root.classList.toggle('draw', !isFree);
+  root.classList.toggle('done', !isFree && quiz.done);
+  const ratio = clamp(s.W / s.H, 1, 2);
+  stage.style.aspectRatio = String(ratio);
+  setVal(iW, String(s.W));
+  setVal(iH, String(s.H));
+  [iW, iH, ...Object.values(col).map((c) => c.i)].forEach((i) => { i.readOnly = !isFree; });
+  const hit = isFree ? caught(b) : -1;
+  objs.forEach((n, i) => {
+    n.hidden = !isFree;
+    n.classList.toggle('on', i === hit);
+    n.firstChild.style.transform = `scaleY(${OBJ[i].h / (OBJ[i].w * ratio)})`;
+  });
+  [box, gx, gy, rxBar, rxT, ryBar, ryT].forEach((n) => { n.hidden = !b; });
+  empty.hidden = !!b || isFree;
+  if (b) {
+    put(box, b);
+    gx.style.left = pc(b.x); gx.style.height = pc(b.y);
+    gy.style.top = pc(b.y); gy.style.width = pc(b.x);
+    const x0 = clamp(b.x - b.w / 2, 0, 1), x1 = clamp(b.x + b.w / 2, 0, 1), y0 = clamp(b.y - b.h / 2, 0, 1), y1 = clamp(b.y + b.h / 2, 0, 1);
+    rxBar.style.left = pc(x0); rxBar.style.width = pc(x1 - x0);
+    ryBar.style.top = pc(y0); ryBar.style.height = pc(y1 - y0);
+    rxT.style.setProperty('--p', pc(b.x)); ryT.style.setProperty('--p', pc(b.y));
+    rxT.textContent = 'x ' + f(b.x * s.W) + ' · 宽 ' + f(b.w * s.W);
+    ryT.textContent = 'y ' + f(b.y * s.H) + ' · 高 ' + f(b.h * s.H);
+  }
+  truth.hidden = isFree || !quiz.done;
+  const L = isFree ? b : quiz.t, open = isFree || quiz.done;
+  if (!isFree && quiz.done) put(truth, quiz.t);
+  setVal(col.c.i, String(L.c));
+  col.c.mul.textContent = '\u00a0';
+  col.c.px.textContent = OBJ[L.c] ? OBJ[L.c].n : '—';
+  [['x', 'W'], ['y', 'H'], ['w', 'W'], ['h', 'H']].forEach(([k, S]) => {
+    setVal(col[k].i, f(L[k], 3));
+    col[k].mul.textContent = open ? '× ' + s[S] : '× ?';
+    col[k].px.textContent = open ? f(L[k] * s[S]) : '?';
+  });
+  bReset.hidden = !isFree;
+  bCheck.hidden = isFree || quiz.done;
+  bNext.hidden = isFree || !quiz.done;
+  if (isFree) {
+    const e = 1e-6;
+    const out = b.x - b.w / 2 < -e || b.x + b.w / 2 > 1 + e || b.y - b.h / 2 < -e || b.y + b.h / 2 > 1 + e;
+    tell(out ? '这个框有一部分在图像外面：x、y 是中心点，左右要各留半个宽，上下要各留半个高。' : '拖动框或四个角，点一下别的字，框会跳过去。改图像尺寸，标注行不变，像素值会变。');
+  }
+}
+function tell(text, strong) {
+  if (say.dataset.t === (strong || '') + text) return;
+  say.dataset.t = (strong || '') + text;
+  say.replaceChildren(...(strong ? [el('strong', null, strong)] : []), text);
+}
+let flyT = 0;
+function fly() {
+  root.classList.add('fly');
+  clearTimeout(flyT);
+  flyT = setTimeout(() => root.classList.remove('fly'), 320);
+  render();
+}
+
+/* ---------- read a label, draw its box ---------- */
+function deal() {
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const [W, H] = pick(SIZES);
+  const t = { c: pick([0, 1, 2]) };
+  do {
+    t.w = pick([2, 3, 4, 5]) / 10; t.h = pick([2, 3, 4, 5]) / 10;
+    t.x = pick([2, 3, 4, 5, 6, 7, 8]) / 10; t.y = pick([2, 3, 4, 5, 6, 7, 8]) / 10;
+  } while (t.w === t.h || t.x === t.y || t.x - t.w / 2 < 0 || t.x + t.w / 2 > 1 || t.y - t.h / 2 < 0 || t.y + t.h / 2 > 1);
+  Object.assign(quiz, { W, H, t, b: null, done: false });
+  tell('先算中心点和宽高的像素值，再拖框，对着标尺上的读数调准。');
+  render();
+}
+function check() {
+  if (!quiz.b) { tell('先在画面上拖出一个框。'); return; }
+  const { W, H, t, b } = quiz, r = overlap(t, b), area = W * H;
+  quiz.done = true;
+  const slips = [
+    [{ ...t, x: t.x + t.w / 2, y: t.y + t.h / 2 }, 'x、y 是中心点，你把它当成左上角了。'],
+    [{ ...t, x: t.y, y: t.x }, 'x 和 y 用反了：x 是横向，y 是竖向。'],
+    [{ ...t, w: t.h, h: t.w }, '宽和高用反了：第四个数是宽，第五个数是高。'],
+    [{ x: t.x * H / W, w: t.w * H / W, y: t.y * W / H, h: t.h * W / H }, '乘反了：x 和宽乘图像宽度，y 和高乘图像高度。'],
+  ].map(([c, text]) => ({ v: overlap(c, b).iou, text })).sort((p, q) => q.v - p.v);
+  let text;
+  if (r.iou < 0.8 && slips[0].v > 0.8 && slips[0].v > r.iou) text = slips[0].text;
+  else if (r.iou >= 0.9) text = '几乎重合，算对了。';
+  else if (r.iou >= 0.5) text = '过了 0.5，算检测正确。对照标尺看看差在哪个数。';
+  else text = '没到 0.5，不算检测正确。看看下面每个数乘的是谁。';
+  tell('　交集 ' + f(r.inter * area, 0) + ' ÷ 并集 ' + f(r.union * area, 0) + '。' + text, 'IoU ' + r.iou.toFixed(2));
+  render();
+}
+
+/* ---------- pointer and keyboard ---------- */
+let drag = null;
+const at = (e) => { const r = stage.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; };
+function span(anchor, p, dir, min) {
+  const room = Math.floor((dir > 0 ? 1 - anchor : anchor) / 0.02 + 1e-6) * 0.02;
+  const len = Math.min(room, Math.max(min, snap((p - anchor) * dir, 0.02)));
+  return [anchor + dir * len / 2, len];
+}
+stage.addEventListener('pointerdown', (e) => {
+  if (e.button || (mode === 'draw' && quiz.done)) return;
+  const h = e.target.dataset && e.target.dataset.h, b = cur().b, p = at(e);
+  if (h) {
+    const dx = h[1] === 'e' ? 1 : -1, dy = h[0] === 's' ? 1 : -1;
+    drag = { k: 'size', dx, dy, ax: b.x - dx * b.w / 2, ay: b.y - dy * b.h / 2, ox: b.x + dx * b.w / 2 - p.x, oy: b.y + dy * b.h / 2 - p.y };
+  } else if (e.target === box) drag = { k: 'move', ox: b.x - p.x, oy: b.y - p.y };
+  else if (mode === 'draw') drag = { k: 'draw', ax: snap(clamp(p.x, 0, 1), 0.01), ay: snap(clamp(p.y, 0, 1), 0.01), old: b };
+  else return;
+  e.preventDefault();
+  root.classList.remove('fly');
+  if (document.activeElement && document.activeElement !== box) document.activeElement.blur();
+  stage.setPointerCapture(e.pointerId);
+});
+function moveTo(b, x, y) {
+  b.x = b.w > 1 ? 0.5 : clamp(snap(x, 0.01), b.w / 2, 1 - b.w / 2);
+  b.y = b.h > 1 ? 0.5 : clamp(snap(y, 0.01), b.h / 2, 1 - b.h / 2);
+}
+function moved() {
+  if (mode === 'free') { const i = caught(free.b); if (i >= 0) free.b.c = i; }
+  render();
+}
+stage.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const s = cur(), p = at(e);
+  if (drag.k === 'move') moveTo(s.b, p.x + drag.ox, p.y + drag.oy);
+  else if (drag.k === 'size') {
+    [s.b.x, s.b.w] = span(drag.ax, p.x + drag.ox, drag.dx, MIN);
+    [s.b.y, s.b.h] = span(drag.ay, p.y + drag.oy, drag.dy, MIN);
+  } else {
+    const b = {};
+    [b.x, b.w] = span(drag.ax, clamp(p.x, 0, 1), p.x < drag.ax ? -1 : 1, 0);
+    [b.y, b.h] = span(drag.ay, clamp(p.y, 0, 1), p.y < drag.ay ? -1 : 1, 0);
+    s.b = b;
+  }
+  moved();
+});
+function drop() {
+  if (!drag) return;
+  if (drag.k === 'draw' && (!quiz.b || quiz.b.w < MIN || quiz.b.h < MIN)) quiz.b = drag.old;
+  drag = null;
+  render();
+}
+stage.addEventListener('pointerup', drop);
+stage.addEventListener('pointercancel', drop);
+box.addEventListener('keydown', (e) => {
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  const b = cur().b;
+  if (!d || !b || (mode === 'draw' && quiz.done)) return;
+  e.preventDefault();
+  if (e.shiftKey) {
+    b.w = clamp(snap(b.w + d[0] * 0.02, 0.01), MIN, 2 * Math.min(b.x, 1 - b.x));
+    b.h = clamp(snap(b.h + d[1] * 0.02, 0.01), MIN, 2 * Math.min(b.y, 1 - b.y));
+  } else moveTo(b, b.x + d[0] * 0.01, b.y + d[1] * 0.01);
+  moved();
+});
+
+/* ---------- typing ---------- */
+const num = (i) => (i.value.trim() === '' ? NaN : Number(i.value));
+['x', 'y', 'w', 'h'].forEach((k) => col[k].i.addEventListener('input', () => {
+  const v = num(col[k].i);
+  if (v >= 0 && v <= 1 && (v > 0 || k === 'x' || k === 'y')) { free.b[k] = v; fly(); } else tell('后四个数都是 0–1 之间的归一化值，宽和高要大于 0。');
+}));
+col.c.i.addEventListener('input', () => {
+  const v = num(col.c.i);
+  if (Number.isInteger(v) && v >= 0) { free.b.c = v; render(); } else tell('类别 ID 是从 0 开始的整数。');
+});
+[[iW, 'W'], [iH, 'H']].forEach(([i, k]) => i.addEventListener('input', () => {
+  const v = num(i);
+  if (Number.isInteger(v) && v > 0) { free[k] = v; render(); } else tell('图像宽高是大于 0 的整数。');
+}));
+root.addEventListener('focusout', () => setTimeout(render));
+seg.addEventListener('ryugi-change', (e) => {
+  mode = (e.detail && e.detail.value) === 'draw' ? 'draw' : 'free';
+  if (mode === 'draw' && !quiz.t) deal();
+  else { say.dataset.t = ''; if (mode === 'draw') deal(); else render(); }
+});
+render();
 })();
 </script>
 <script>
