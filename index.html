@@ -91,6 +91,23 @@
   .qfb p { margin: 4px 0 10px; }
   .qact { display: flex; gap: 8px; flex-wrap: wrap; }
 
+  .ov { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .ovt { font-size: 12px; color: var(--ink2); white-space: nowrap; }
+  .ovm, .qbar2 { height: 4px; border-radius: 2px; background: var(--grid); overflow: hidden; margin-top: 3px; }
+  .ovm i, .qbar2 i { display: block; height: 100%; background: var(--meter); border-radius: 2px; transition: width 0.2s; }
+  .qbar2 { margin: 0 0 10px; }
+  #quiz-next button { background: var(--meter); color: #fff; border-color: transparent; padding: 8px 22px; font-weight: 600; }
+  .body pre code { display: inline-block; min-width: 100%; }
+  details.row > summary { -webkit-tap-highlight-color: transparent; }
+  details.row[open] { border-color: var(--axis); }
+  #reset-progress { margin-left: 8px; }
+  @media (max-width: 760px) {
+    ryugi-button button { min-height: 38px; }
+    .qopt button { min-height: 46px; }
+    ryugi-checkbox button { width: 22px; height: 22px; }
+    details.row > summary { padding: 13px 14px; }
+  }
+
   ryugi-card { display: block; border: 1px solid var(--hair); border-radius: 10px; background: var(--surface); }
   ryugi-segmented { display: inline-flex; max-width: 100%; overflow-x: auto; gap: 2px; padding: 3px; border-radius: 9px; background: var(--code-bg); }
   ryugi-segmented button { flex: none; border: 0; background: none; color: var(--ink2); font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
@@ -1481,6 +1498,94 @@ if (fine && $('v-quiz')) {
     setTimeout(() => { const i = document.querySelector('#quiz-fill input'); if (i) i.focus(); }, 60);
   }).observe(box, { childList: true });
 }
+})();
+</script>
+<script>
+(function () {
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('cv:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('cv:' + k, JSON.stringify(v)); } catch (e) { /* not available */ } },
+};
+
+/* ---------- overall progress under the title ---------- */
+const ov = el('div', 'ov');
+ov.id = 'overall';
+document.querySelector('.sub').after(ov);
+function chip() {
+  const c = el('div'), t = el('div', 'ovt'), m = el('div', 'ovm'), i = el('i');
+  m.appendChild(i);
+  c.append(t, m);
+  ov.appendChild(c);
+  return (text, ratio) => { t.textContent = text; i.style.width = Math.round(ratio * 100) + '%'; };
+}
+const cE = chip(), cP = chip(), cW = chip();
+function refresh() {
+  const essays = document.querySelectorAll('#essay-list details.row').length;
+  const e = document.querySelectorAll('#essay-list .r-done:not([hidden])').length;
+  const rows = [...document.querySelectorAll('#points-list details.row')].filter((d) => !d.querySelector('.r-top').textContent.includes('补充'));
+  const p = rows.filter((d) => !d.querySelector('.r-done').hidden).length;
+  const w = Number((($('quiz-score').textContent.match(/错题本 (\d+)/)) || [0, 0])[1]);
+  cE('大题 ' + e + ' / ' + essays, essays ? e / essays : 0);
+  cP('考点 ' + p + ' / ' + rows.length, rows.length ? p / rows.length : 0);
+  cW('错题本 ' + w + ' 题', 0);
+  const tab = document.querySelector('#view [data-value="quiz"]');
+  if (tab && !tab.firstElementChild) tab.textContent = w ? '刷题 · 错 ' + w : '刷题';
+}
+['essay-progress', 'points-count', 'quiz-score'].forEach((id) => {
+  new MutationObserver(refresh).observe($(id), { childList: true, characterData: true, subtree: true });
+});
+refresh();
+
+/* ---------- quiz: progress bar, keep the feedback in view ---------- */
+const box = $('quiz-box');
+function deco() {
+  if (box.querySelector('.qbar2')) return;
+  const meta = box.querySelector('.qmeta');
+  if (!meta) return;
+  const m = meta.textContent.match(/第 (\d+) \/ (\d+)/);
+  if (!m) return;
+  const fb = box.querySelector('.qfb');
+  const bar = el('div', 'qbar2'), i = el('i');
+  i.style.width = ((Number(m[1]) - (fb ? 0 : 1)) / Number(m[2]) * 100) + '%';
+  bar.appendChild(i);
+  box.prepend(bar);
+  if (fb && !$('v-quiz').hidden && fb.getBoundingClientRect().bottom > window.innerHeight) fb.scrollIntoView({ block: 'end' });
+}
+new MutationObserver(deco).observe(box, { childList: true });
+deco();
+
+/* ---------- remember the last tab ---------- */
+const last = store.get('view', 'essay');
+['essay', 'quiz', 'points'].forEach((v) => {
+  new MutationObserver(() => { if (!$('v-' + v).hidden) store.set('view', v); }).observe($('v-' + v), { attributes: true, attributeFilter: ['hidden'] });
+});
+if (last === 'quiz' || last === 'points') {
+  const c = $('view');
+  try { c.value = last; } catch (e) { /* not upgraded yet */ }
+  c.dispatchEvent(new CustomEvent('ryugi-change', { bubbles: true, detail: { value: last } }));
+}
+
+/* ---------- reset ---------- */
+const foot = el('p', 'note');
+const reset = document.createElement('ryugi-button');
+reset.id = 'reset-progress';
+reset.setAttribute('variant', 'outlined');
+reset.setAttribute('size', 'small');
+reset.textContent = '清空进度';
+reset.addEventListener('click', () => {
+  if (!window.confirm('清空“已掌握”和错题本？')) return;
+  try { ['done', 'wrong', 'view'].forEach((k) => localStorage.removeItem('cv:' + k)); } catch (e) { /* not available */ }
+  location.reload();
+});
+foot.append('进度保存在这个浏览器里。', reset);
+document.querySelector('.wrap').appendChild(foot);
 })();
 </script>
 </div>
