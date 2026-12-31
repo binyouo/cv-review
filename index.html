@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>《计算机视觉》复习提纲</title><meta name="robots" content="noindex"></head><body style="margin:0"><link rel="stylesheet" href="katex/katex.min.css" />
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>《计算机视觉》复习提纲</title><meta name="robots" content="noindex"></head><body style="margin:0"><style>html{background:#f9f9f9}@media (prefers-color-scheme:dark){html{background:#0b0b0b}}.viz-root{min-height:100vh}</style><link rel="stylesheet" href="katex/katex.min.css" />
 <style>
   .viz-root {
     --plane: var(--background, #f9f9f9); --surface: var(--card, #ffffff);
@@ -1310,6 +1310,177 @@ yolo();
 renderEssay();
 renderPoints();
 rebuild();
+})();
+</script>
+<script>
+(function () {
+const MEMO = window.MEMO || {};
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+const shuffle = (a) => {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+const style = document.createElement('style');
+style.textContent = `
+  .ibar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .istat { color: var(--ink2); font-size: 13px; }
+  .bl.typing, .testing .bl.typing:not(.shown) { background: none; padding: 0; color: inherit; }
+  .blin { font: 14px ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink); background: var(--surface); border: 1.5px solid var(--s-essay); border-radius: 4px; padding: 0 4px; height: 22px; max-width: 100%; }
+  .bl.right .blin { border-color: #0aac23; }
+  .bl.wrongv .blin { border-color: #dc3c3d; }
+  @media (max-width: 760px) { .blin { font-size: 16px; height: 26px; } }
+  .memo.drill .mk:not(.shown) { color: transparent; background: var(--axis); border-radius: 3px; user-select: none; cursor: pointer; }
+  .order { margin-top: 10px; border-top: 1px solid var(--grid); padding-top: 8px; }
+  .order .seq { min-height: 24px; font-weight: 600; overflow-wrap: anywhere; }
+  .order .pool { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .order .bad { outline: 2px solid #dc3c3d; border-radius: 8px; }
+`;
+document.head.appendChild(style);
+function btn(id, label, fn) {
+  const b = document.createElement('ryugi-button');
+  b.id = id;
+  b.setAttribute('variant', 'outlined');
+  b.setAttribute('size', 'small');
+  b.textContent = label;
+  b.addEventListener('click', fn);
+  return b;
+}
+
+/* ---------- type into the code blanks ---------- */
+const norm = (s) => String(s).replace(/\s+/g, '').replace(/"/g, "'");
+['cls-code', 'yolo-code'].forEach((k) => {
+  const item = $('item-' + k);
+  const pre = item && item.querySelector('pre');
+  if (!pre) return;
+  const bls = [...pre.querySelectorAll('.bl')];
+  bls.forEach((b) => { b.dataset.a = b.textContent; });
+  const status = el('span', 'istat');
+  let active = [];
+  const update = () => {
+    const ok = active.filter((b) => b.classList.contains('right')).length;
+    status.textContent = active.length ? '填对 ' + ok + ' / ' + active.length + (ok === active.length ? '  ✓ 全对' : '') : '';
+  };
+  const reset = () => {
+    bls.forEach((b) => { b.classList.remove('typing', 'right', 'wrongv'); b.textContent = b.dataset.a; });
+    active = [];
+    update();
+  };
+  const start = (n) => {
+    reset();
+    const pick = n ? shuffle(bls.slice()).slice(0, n) : bls;
+    active = bls.filter((b) => pick.includes(b));
+    active.forEach((b, idx) => {
+      b.classList.add('typing');
+      b.textContent = '';
+      const i = document.createElement('input');
+      i.className = 'blin';
+      i.style.width = (b.dataset.a.length + 2) + 'ch';
+      i.setAttribute('aria-label', '代码填空');
+      i.autocapitalize = 'off'; i.autocomplete = 'off'; i.spellcheck = false;
+      i.addEventListener('input', () => {
+        const v = norm(i.value), a = norm(b.dataset.a);
+        b.classList.toggle('right', v === a);
+        b.classList.toggle('wrongv', v !== '' && !a.startsWith(v));
+        update();
+      });
+      i.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        const nx = active[idx + 1];
+        if (nx) nx.querySelector('input').focus();
+      });
+      b.appendChild(i);
+    });
+    update();
+  };
+  const bar = el('div', 'ibar');
+  bar.append(btn('code-rand-' + k, '随机 5 空练习', () => start(5)), btn('code-all-' + k, '全部挖空', () => start(0)), btn('code-exit-' + k, '看答案', reset), status);
+  pre.before(bar);
+});
+
+/* ---------- memory aids: reveal one by one, and tap in order ---------- */
+const ORDERED = { 'cls-flow': '按项目流程的先后顺序点', 'cls-code': '按代码从上到下的顺序点', 'yolo-code': '按代码的先后顺序点' };
+Object.keys(MEMO).forEach((k) => {
+  const box = document.querySelector('#item-' + k + ' .memo');
+  if (!box) return;
+  const bar = el('div', 'ibar');
+  bar.append(
+    btn('drill-next-' + k, '逐条回忆：揭开下一条', () => {
+      if (!box.classList.contains('drill')) { box.classList.add('drill'); box.querySelectorAll('.mk').forEach((m) => m.classList.remove('shown')); return; }
+      const m = box.querySelector('.mk:not(.shown)');
+      if (m) m.classList.add('shown'); else box.classList.remove('drill');
+    }),
+    btn('drill-reset-' + k, '全部显示', () => box.classList.remove('drill')),
+  );
+  box.appendChild(bar);
+  box.addEventListener('click', (e) => {
+    const m = e.target.closest('.mk');
+    if (m && box.classList.contains('drill')) m.classList.toggle('shown');
+  });
+  if (!ORDERED[k]) return;
+  const names = MEMO[k].parts.map((p) => p[0]);
+  const wrap = el('div', 'order');
+  const seq = el('div', 'seq'), pool = el('div', 'pool'), stat = el('span', 'istat');
+  let pos = 0, miss = 0;
+  const draw = () => {
+    seq.textContent = names.slice(0, pos).join(' → ') || '…';
+    stat.textContent = pos === names.length ? '✓ 顺序全对' + (miss ? '，中途点错 ' + miss + ' 次' : '，一次没错') : (miss ? '点错 ' + miss + ' 次' : '');
+  };
+  const deal = () => {
+    pos = 0; miss = 0;
+    pool.replaceChildren();
+    shuffle(names.map((n, i) => i)).forEach((i) => {
+      const b = btn('ord-' + k + '-' + i, names[i], () => {
+        if (i === pos) { pos += 1; b.hidden = true; } else { miss += 1; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 500); }
+        draw();
+      });
+      pool.appendChild(b);
+    });
+    draw();
+  };
+  const foot = el('div', 'ibar');
+  foot.append(btn('ord-reset-' + k, '重新打乱', deal), stat);
+  wrap.append(el('div', 'istat', '排序练习：' + ORDERED[k]), seq, pool, foot);
+  box.appendChild(wrap);
+  deal();
+});
+
+/* ---------- quiz: keyboard ---------- */
+const fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+document.addEventListener('keydown', (e) => {
+  const view = $('v-quiz');
+  if (!view || view.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest && e.target.closest('input, textarea')) return;
+  const press = (sel) => {
+    const n = document.querySelector(sel);
+    if (!n) return false;
+    (n.querySelector('button') || n).click();
+    e.preventDefault();
+    return true;
+  };
+  const answered = !!document.querySelector('.qfb');
+  if (e.key === 'Enter' || e.key === ' ') { if (answered) press('#quiz-next'); else press('#quiz-again'); return; }
+  if (answered) return;
+  let i = '1234'.indexOf(e.key);
+  if (i < 0) i = 'abcd'.indexOf(e.key.toLowerCase());
+  if (i >= 0) press('#quiz-opt-' + i);
+});
+if (fine && $('v-quiz')) {
+  $('v-quiz').appendChild(el('p', 'note', '键盘：1–4 或 A–D 选答案（判断题 1 正确、2 错误），回车或空格下一题；填空题直接打字，回车提交。'));
+  const box = $('quiz-box');
+  new MutationObserver(() => {
+    if ($('v-quiz').hidden || document.querySelector('.qfb')) return;
+    setTimeout(() => { const i = document.querySelector('#quiz-fill input'); if (i) i.focus(); }, 60);
+  }).observe(box, { childList: true });
+}
 })();
 </script>
 </div>
