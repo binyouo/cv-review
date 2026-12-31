@@ -1,0 +1,1125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>《计算机视觉》复习提纲</title><meta name="robots" content="noindex"></head><body style="margin:0"><link rel="stylesheet" href="katex/katex.min.css" />
+<style>
+  .viz-root {
+    --plane: var(--background, #f9f9f9); --surface: var(--card, #ffffff);
+    --ink: var(--foreground, #191919); --ink2: var(--muted-foreground, #666666);
+    --hair: var(--border, rgba(127,127,127,0.28)); --grid: var(--border, #e7e7e7);
+    --axis: color-mix(in srgb, var(--ink) 28%, var(--surface));
+    --s-essay: #f47230; --s-choice: #257de0; --s-extra: #00b894;
+    --meter: #257de0; --meter-track: color-mix(in srgb, #257de0 22%, transparent);
+    --code-bg: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+  @media (prefers-color-scheme: dark) {
+    .viz-root {
+      --plane: var(--background, #0b0b0b); --surface: var(--card, #191919);
+      --ink: var(--foreground, #efefef); --ink2: var(--muted-foreground, #9c9c9c);
+      --grid: var(--border, #303030);
+      --s-essay: #e76624; --s-choice: #338ced; --s-extra: #00a888; --meter: #338ced;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  .viz-root { background: var(--plane); color: var(--ink); font: 14px/1.65 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 80px; }
+  h1 { font-size: 24px; line-height: 1.3; margin: 0 0 6px; }
+  .lede { color: var(--ink2); margin: 0 0 4px; max-width: 76ch; }
+  .filters { position: sticky; top: 0; z-index: 5; background: var(--plane); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 0; border-bottom: 1px solid var(--grid); margin: 12px 0 16px; }
+  .filters .grow { flex: 1 1 200px; min-width: 180px; }
+  .tog { display: inline-flex; align-items: center; gap: 8px; color: var(--ink2); white-space: nowrap; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  .tile-l { color: var(--ink2); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .tile-v { font-size: 30px; font-weight: 600; line-height: 1.25; }
+  .tile-s { color: var(--ink2); font-size: 12px; }
+  .meter { height: 4px; border-radius: 2px; background: var(--meter-track); margin-top: 8px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--meter); border-radius: 2px; width: 0; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+  .sw.essay { background: var(--s-essay); } .sw.choice { background: var(--s-choice); } .sw.extra { background: var(--s-extra); }
+  .chart-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 10px; }
+  .chart-h h2 { font-size: 15px; margin: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ink2); font-size: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .row { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 12px; padding: 7px 6px; border-radius: 6px; cursor: pointer; outline: none; }
+  .row:hover, .row:focus-visible { background: var(--plane); }
+  .row:focus-visible { box-shadow: 0 0 0 2px var(--s-choice); }
+  .row.on .rl { font-weight: 600; color: var(--ink); }
+  .row.dim .seg { opacity: 0.3; }
+  .rl { color: var(--ink2); font-size: 13px; }
+  .track { display: flex; align-items: center; gap: 2px; border-left: 1px solid var(--axis); height: 22px; }
+  .seg { display: block; height: 16px; flex: none; }
+  .seg.essay { background: var(--s-essay); } .seg.choice { background: var(--s-choice); } .seg.extra { background: var(--s-extra); }
+  .seg.end { border-radius: 0 4px 4px 0; }
+  .rv { margin-left: 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .tip { position: fixed; z-index: 20; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--hair); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.14); padding: 8px 10px; font-size: 12px; min-width: 150px; }
+  .tip b { display: block; margin-bottom: 4px; font-size: 13px; }
+  .tip div { display: flex; align-items: center; gap: 8px; }
+  .tip .key { width: 12px; height: 2px; border-radius: 1px; flex: none; }
+  .tip .v { font-weight: 600; margin-left: auto; padding-left: 14px; font-variant-numeric: tabular-nums; }
+  .tip .n { color: var(--ink2); }
+  details.tv { margin-top: 10px; color: var(--ink2); font-size: 12px; }
+  details.tv summary { cursor: pointer; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13px; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--grid); }
+  th { color: var(--ink2); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .chap > h2 { font-size: 17px; margin: 28px 0 10px; }
+  .item { display: block; margin-bottom: 10px; }
+  .item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .item-head h3 { font-size: 15px; margin: 0; flex: 1 1 260px; line-height: 1.45; }
+  .kind { display: inline-flex; align-items: center; gap: 6px; color: var(--ink2); font-size: 12px; white-space: nowrap; }
+  .pg { color: var(--ink2); font-size: 12px; white-space: nowrap; }
+  details.ans { margin-top: 8px; }
+  details.ans > summary { cursor: pointer; color: var(--ink2); font-size: 12px; }
+  .body { margin-top: 6px; max-width: 86ch; }
+  .body p { margin: 6px 0; }
+  .body ul, .body ol { margin: 6px 0; padding-left: 22px; }
+  .body li { margin: 3px 0; }
+  .body u { text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 600; }
+  .body mark { background: #ffe94d; color: #191919; padding: 0 3px; border-radius: 2px; }
+  .body h4 { font-size: 13px; margin: 12px 0 4px; color: var(--ink2); }
+  .body code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  .body pre { background: var(--code-bg); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 8px 0; line-height: 1.5; }
+  .body pre code { background: none; padding: 0; }
+  .body .scroll { overflow-x: auto; }
+  .tex.blk { display: block; margin: 8px 0; overflow-x: auto; }
+  .calc { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+  .calc label { display: grid; gap: 4px; color: var(--ink2); font-size: 12px; }
+  #yolo-out { display: block; background: var(--code-bg); border-radius: 8px; padding: 10px 14px; white-space: pre-line; font-variant-numeric: tabular-nums; }
+  .pad { padding: 12px 14px; }
+  th:first-child, td:first-child { min-width: 4.5em; }
+  .item { scroll-margin-top: 120px; }
+  .exam h2 { font-size: 15px; margin: 0 0 10px; }
+  .ebar { display: flex; gap: 2px; height: 28px; margin: 4px 0 10px; }
+  .ebar i { display: flex; align-items: center; padding-left: 8px; border-radius: 4px; color: #fff; font-style: normal; font-size: 12px; font-weight: 600; min-width: 0; white-space: nowrap; }
+  .ebar i.obj { background: var(--s-choice); } .ebar i.des { background: var(--s-essay); }
+  .elegend { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 16px; color: var(--ink2); font-size: 12px; margin-bottom: 6px; }
+  .elegend span { display: inline-flex; align-items: center; gap: 6px; }
+  .note { color: var(--ink2); font-size: 12px; margin: 6px 0 0; max-width: 90ch; }
+  .qno { color: var(--ink2); font-size: 12px; white-space: nowrap; border: 1px solid var(--hair); border-radius: 999px; padding: 0 8px; }
+  .bl { background: color-mix(in srgb, var(--s-essay) 24%, transparent); border-radius: 3px; padding: 0 2px; font-weight: inherit; }
+  .testing .bl { cursor: pointer; }
+  .testing .bl:not(.shown) { color: transparent; background: var(--axis); user-select: none; }
+  .empty { color: var(--ink2); padding: 32px 0; text-align: center; }
+
+  ryugi-card { display: block; border: 1px solid var(--hair); border-radius: 10px; background: var(--surface); }
+  ryugi-segmented { display: inline-flex; max-width: 100%; overflow-x: auto; gap: 2px; padding: 3px; border-radius: 9px; background: var(--code-bg); }
+  ryugi-segmented button { flex: none; border: 0; background: none; color: var(--ink2); font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
+  ryugi-segmented button[aria-checked="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--hair); }
+  ryugi-switch { display: inline-flex; }
+  ryugi-switch button { width: 34px; height: 20px; border-radius: 10px; border: 0; padding: 2px; background: var(--axis); cursor: pointer; display: flex; }
+  ryugi-switch button::after { content: ''; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+  ryugi-switch button[aria-checked="true"] { background: var(--meter); }
+  ryugi-switch button[aria-checked="true"]::after { transform: translateX(14px); }
+  ryugi-checkbox label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink2); font-size: 13px; white-space: nowrap; }
+  ryugi-checkbox button { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--axis); background: none; padding: 0; cursor: pointer; color: #fff; font-size: 12px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  ryugi-checkbox button[aria-checked="true"] { background: var(--meter); border-color: var(--meter); }
+  ryugi-checkbox button[aria-checked="true"]::after { content: '\2713'; }
+  ryugi-input, ryugi-input-number { display: block; }
+  ryugi-input input, ryugi-input-number input { width: 100%; min-width: 0; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 6px 10px; }
+  ryugi-button button { font: inherit; font-size: 13px; color: var(--ink); background: none; border: 1px solid var(--hair); border-radius: 7px; padding: 3px 10px; cursor: pointer; text-align: left; }
+  @media (max-width: 760px) {
+    .wrap { padding: 12px 12px 60px; }
+    .filters { position: static; }
+    h1 { font-size: 20px; }
+    .item-head h3 { flex-basis: 100%; }
+    .body table { display: block; overflow-x: auto; }
+    .body ul, .body ol { padding-left: 18px; }
+    ryugi-input input, ryugi-input-number input { font-size: 16px; }
+  }
+</style>
+<div class="viz-root">
+<div class="wrap">
+  <h1>《计算机视觉》复习提纲</h1>
+  <p class="lede">依据《计算机视觉》复习讲义 V1（37 页）和期末考试题型表整理。讲义黄色底色的 6 处归为大题（综合设计题，60 分），带横线的内容归并为客观题考点（单选、填空、判断，共 40 分），其余作为补充。点图表里的章节可以筛选；打开自测模式会收起要点、遮住代码里的挖空位置，回忆之后再点开核对。</p>
+  <ryugi-card variant="outlined" class="exam" style="display:block;margin-top:12px"><div class="pad" id="exam"></div></ryugi-card>
+
+  <div class="filters">
+    <ryugi-segmented id="type" value="all">
+      <ryugi-segment value="all">全部题型</ryugi-segment>
+      <ryugi-segment value="essay">大题</ryugi-segment>
+      <ryugi-segment value="choice">客观题</ryugi-segment>
+      <ryugi-segment value="extra">补充</ryugi-segment>
+    </ryugi-segmented>
+    <ryugi-segmented id="ch" value="all">
+      <ryugi-segment value="all">全部章节</ryugi-segment>
+      <ryugi-segment value="c0">概述</ryugi-segment>
+      <ryugi-segment value="c1">CNN</ryugi-segment>
+      <ryugi-segment value="c2">图像分类</ryugi-segment>
+      <ryugi-segment value="c3">目标检测</ryugi-segment>
+      <ryugi-segment value="c4">图像分割</ryugi-segment>
+    </ryugi-segmented>
+    <ryugi-input id="q" class="grow" placeholder="搜索关键词，如 mAP、锚框、迁移学习" allowClear aria-label="搜索考点"></ryugi-input>
+    <span class="tog"><ryugi-switch id="todo" size="small"></ryugi-switch>只看未掌握</span>
+    <span class="tog"><ryugi-switch id="test" size="small"></ryugi-switch>自测模式</span>
+  </div>
+
+  <div class="tiles">
+    <ryugi-card variant="outlined"><div class="pad"><div class="tile-l"><i class="sw essay"></i>大题</div><div class="tile-v" id="n-essay">0</div><div class="tile-s">讲义黄底 · 综合设计题</div></div></ryugi-card>
+    <ryugi-card variant="outlined"><div class="pad"><div class="tile-l"><i class="sw choice"></i>客观题考点</div><div class="tile-v" id="n-choice">0</div><div class="tile-s">讲义横线 · 单选/填空/判断</div></div></ryugi-card>
+    <ryugi-card variant="outlined"><div class="pad"><div class="tile-l"><i class="sw extra"></i>补充考点</div><div class="tile-v" id="n-extra">0</div><div class="tile-s">讲义未标记</div></div></ryugi-card>
+    <ryugi-card variant="outlined"><div class="pad"><div class="tile-l">已掌握</div><div class="tile-v" id="n-done">0 / 0</div><div class="meter"><i id="m-done"></i></div></div></ryugi-card>
+  </div>
+
+  <ryugi-card variant="outlined" style="display:block"><div class="pad">
+    <div class="chart-h">
+      <h2>各章考点分布（当前筛选）</h2>
+      <div class="legend">
+        <span><i class="sw essay"></i>大题（黄底）</span>
+        <span><i class="sw choice"></i>客观题（横线）</span>
+        <span><i class="sw extra"></i>补充（未标记）</span>
+      </div>
+    </div>
+    <div id="rows"></div>
+    <details class="tv" id="tv"><summary>表格视图</summary><div id="tbl"></div></details>
+  </div></ryugi-card>
+
+  <div id="list"></div>
+  <div class="empty" id="empty" hidden>没有符合当前筛选的考点，换个关键词或放宽筛选试试。</div>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script src="katex/katex.min.js"></script>
+<script>window.ITEMS = [];</script>
+<script>
+(function () {
+  const fire = (el, detail) => el.dispatchEvent(new CustomEvent('ryugi-change', { bubbles: true, detail }));
+  const btn = (role) => { const b = document.createElement('button'); b.type = 'button'; if (role) b.setAttribute('role', role); return b; };
+  class Segmented extends HTMLElement {
+    connectedCallback() {
+      if (this._built) return; this._built = true;
+      this._v = this.getAttribute('value');
+      const opts = [...this.querySelectorAll('ryugi-segment')].map((o) => [o.getAttribute('value'), o.textContent]);
+      this.replaceChildren();
+      this.setAttribute('role', 'radiogroup');
+      opts.forEach(([v, t]) => {
+        const b = btn('radio'); b.dataset.value = v; b.textContent = t;
+        b.addEventListener('click', () => { if (this._v === v) return; this.value = v; fire(this, { value: v }); });
+        this.appendChild(b);
+      });
+      this._sync();
+    }
+    _sync() { this.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.value === this._v))); }
+    get value() { return this._v; }
+    set value(v) { this._v = v; this._sync(); }
+  }
+  class Toggle extends HTMLElement {
+    connectedCallback() {
+      if (this._built) return; this._built = true;
+      this._c = this.hasAttribute('checked');
+      this._b = btn(this.localName === 'ryugi-switch' ? 'switch' : 'checkbox');
+      this._b.addEventListener('click', () => { this.checked = !this._c; fire(this, { checked: this._c, value: this._c }); });
+      if (this.localName === 'ryugi-checkbox') {
+        const label = document.createElement('label');
+        const text = document.createElement('span'); text.textContent = this.textContent;
+        label.append(this._b, text);
+        this.replaceChildren(label);
+      } else {
+        this._b.setAttribute('aria-label', (this.parentNode && this.parentNode.textContent.trim()) || '');
+        this.replaceChildren(this._b);
+      }
+      this._sync();
+    }
+    _sync() { if (this._b) this._b.setAttribute('aria-checked', String(this._c)); }
+    get checked() { return this._c; }
+    set checked(v) { this._c = !!v; this._sync(); }
+  }
+  class Field extends HTMLElement {
+    connectedCallback() {
+      if (this._built) return; this._built = true;
+      const num = this.localName === 'ryugi-input-number';
+      const i = this._i = document.createElement('input');
+      i.type = num ? 'number' : (this.hasAttribute('allowclear') ? 'search' : 'text');
+      ['placeholder', 'aria-label', 'min', 'max', 'step'].forEach((a) => { if (this.hasAttribute(a)) i.setAttribute(a, this.getAttribute(a)); });
+      if (num) i.inputMode = 'decimal';
+      i.value = this.getAttribute('value') || '';
+      i.addEventListener('input', () => fire(this, { value: num ? Number(i.value) : i.value }));
+      this.replaceChildren(i);
+    }
+    get value() { return this._i ? this._i.value : this.getAttribute('value'); }
+    set value(v) { if (this._i) this._i.value = v; }
+  }
+  class Button extends HTMLElement {
+    connectedCallback() {
+      if (this._built) return; this._built = true;
+      const b = btn(); b.textContent = this.textContent;
+      this.replaceChildren(b);
+    }
+  }
+  customElements.define('ryugi-segmented', Segmented);
+  customElements.define('ryugi-switch', Toggle);
+  customElements.define('ryugi-checkbox', class extends Toggle {});
+  customElements.define('ryugi-input', Field);
+  customElements.define('ryugi-input-number', class extends Field {});
+  customElements.define('ryugi-button', Button);
+})();
+</script>
+<script>
+(function () {
+const R = String.raw;
+window.ITEMS.push(
+/* ---------- 概述 ---------- */
+{ k: 'three', c: 'c0', t: 'choice', p: '2–3', title: '计算机视觉发展的核心三要素', html: R`
+<p>三个词在讲义中都带横线：<u>数据</u>、<u>算法</u>、<u>算力</u>。</p>
+<div class='scroll'><table><tr><th>要素</th><th>角色</th><th>作用</th><th>里程碑</th></tr>
+<tr><td><u>数据</u></td><td>燃料与基石</td><td>模型的学习素材与评估基准；规模、质量、多样性决定模型能力的上限</td><td>MNIST → ImageNet（1400 万图像，引爆深度学习革命）→ COCO（目标检测）、KITTI（自动驾驶）</td></tr>
+<tr><td><u>算法</u></td><td>引擎与蓝图</td><td>从数据中提取智能的核心方法</td><td>手工特征（SIFT、HOG）→ CNN（AlexNet、ResNet）→ Transformer（ViT、DETR）、多模态大模型（CLIP、SAM）</td></tr>
+<tr><td><u>算力</u></td><td>加速器与基础设施</td><td>支撑算法处理数据的硬件基础；决定训练规模、速度和部署可行性</td><td>GPU 并行计算（CUDA）→ 专用 AI 芯片（TPU、ASIC）→ 云计算</td></tr></table></div>` },
+{ k: 'synergy', c: 'c0', t: 'extra', p: '2–3', title: '三要素的协同关系、挑战与趋势', html: R`
+<ul><li>正向循环：算法创新推动对更大数据和更强算力的需求；算力提升让海量数据和复杂算法可行；数据积累反过来催生新算法。</li>
+<li>应用落地：要在可用数据、部署环境的算力约束、算法精度/效率之间找平衡点。</li>
+<li>数据：挑战是标注成本高、长尾分布、隐私数据难获取、领域差距；趋势是自监督学习、合成数据、少样本/零样本。</li>
+<li>算法：挑战是可解释性差、对抗样本脆弱、能耗高；趋势是视觉基础模型、多模态融合、高效架构（MobileNet）。</li>
+<li>算力：挑战是成本高、“算力墙”、边缘设备算力有限；趋势是芯片专用化、云边协同、绿色 AI。</li></ul>` },
+
+/* ---------- CNN ---------- */
+{ k: 'cnn-idea', c: 'c1', t: 'extra', p: '3', title: 'CNN 的核心思想与输入层', html: R`
+<ul><li>核心思想：局部连接、权重共享、层次化特征提取，自动学习空间或时序特征。</li>
+<li>输入层：三维张量 <code>Height × Width × Channels</code>，如 224×224×3（RGB）、28×28×1（MNIST 灰度图）。</li>
+<li>预处理：归一化（像素缩放到 [0,1]）、标准化（均值 0，方差 1）。</li></ul>` },
+{ k: 'conv', c: 'c1', t: 'extra', p: '4', title: '卷积层：关键参数与输出尺寸公式', html: R`
+<ul><li>作用：卷积核在输入上滑动、计算局部点积，提取边缘、纹理等局部特征并保留空间关系。</li>
+<li>卷积核大小（3×3、5×5）决定感受野；步长影响输出尺寸；输出通道数等于卷积核数量。</li>
+<li>填充：<code>valid</code> 不填充，输出尺寸缩小；<code>same</code> 填充后输出尺寸与输入相同。</li>
+<li>特点：局部连接（每个神经元只连局部区域）；权重共享（同一卷积核在不同位置参数相同，减少参数量）。</li></ul>
+<span class='tex blk'>\text{Output Size}=\left\lfloor\frac{W-K+2P}{S}\right\rfloor+1</span>
+<p>W 输入尺寸，K 核大小，P 填充，S 步长。</p>` },
+{ k: 'act', c: 'c1', t: 'extra', p: '4–5', title: '激活函数对比', html: R`
+<p>作用：引入非线性，使网络能拟合复杂函数。</p>
+<div class='scroll'><table><tr><th>函数</th><th>特点</th><th>问题</th><th>适用</th></tr>
+<tr><td>ReLU <span class='tex'>f(x)=\max(0,x)</span></td><td>计算高效；正区间梯度为 1，缓解梯度消失；收敛快</td><td>神经元死亡（负区间梯度为 0）；输出非零中心化</td><td>卷积网络隐藏层标配</td></tr>
+<tr><td>LeakyReLU（α 通常 0.01）</td><td>负区间有小梯度，解决神经元死亡</td><td>效果依赖 α</td><td>替代 ReLU</td></tr>
+<tr><td>PReLU（α 可学习）</td><td>自适应学习负斜率</td><td>增加少量参数，可能过拟合</td><td>深层 CNN（ResNet）</td></tr>
+<tr><td>Sigmoid</td><td>输出平滑，范围 (0,1)</td><td>两端饱和，梯度消失严重；非零中心</td><td>二分类输出层、门控（LSTM）</td></tr>
+<tr><td>Tanh</td><td>输出零中心化，范围 (-1,1)</td><td>仍有梯度消失</td><td>RNN 隐藏层、浅层网络</td></tr>
+<tr><td>Softmax</td><td>输出概率分布，和为 1</td><td>数值不稳定；类别间竞争</td><td>多分类输出层、注意力机制</td></tr>
+<tr><td>GELU</td><td>平滑非线性</td><td>计算相对复杂</td><td>Transformer、BERT/GPT</td></tr>
+<tr><td>Swish / SiLU（β=1 的 Swish）</td><td>平滑非单调，实证优于 ReLU</td><td>计算稍慢</td><td>SiLU 用于 YOLOv5/v7、轻量级网络</td></tr>
+<tr><td>Mish</td><td>平滑连续，避免梯度截断</td><td>计算成本最高</td><td>目标检测（YOLOv4）</td></tr></table></div>` },
+{ k: 'pool-fc', c: 'c1', t: 'extra', p: '5–6', title: '池化层与全连接层', html: R`
+<ul><li>池化层：用于降维和特征不变性提取。最大池化取局部最大值、保留显著特征；平均池化取平均值、平滑特征。常用 2×2 窗口，步长与窗口相同。</li>
+<li>全连接层：把高层特征映射到最终输出（如分类概率），矩阵乘法加偏置；参数量大，通常在 CNN 末尾用 1~2 层。</li>
+<li>改进：现代 CNN 常用全局平均池化（Global Average Pooling）替代全连接层，减少参数量。</li></ul>` },
+{ k: 'bn', c: 'c1', t: 'choice', p: '6', title: '批量归一化层（BN）的作用', html: R`
+<p><u>作用：标准化每一层的输入，加速训练、缓解梯度消失/爆炸。</u></p>
+<span class='tex blk'>\hat{x}=\frac{x-\mu}{\sqrt{\sigma^2+\epsilon}}\cdot\gamma+\beta</span>
+<ul><li>μ、σ：批数据的均值和方差；γ、β：可学习的缩放和偏移参数。</li>
+<li>位置：通常放在卷积层后、激活层前。</li></ul>` },
+{ k: 'dropout', c: 'c1', t: 'choice', p: '6', title: '丢弃层（Dropout）的作用', html: R`
+<p><u>作用：随机丢弃部分神经元（如比例 0.5），防止过拟合。</u></p>
+<ul><li>原理：破坏神经元的协同适应性，强制网络学习鲁棒特征。</li>
+<li>相关：AlexNet 用 Dropout（0.5）防止全连接层过拟合，那一处在讲义中同样带横线。</li></ul>` },
+{ k: 'out', c: 'c1', t: 'extra', p: '6', title: '输出层与各层协同', html: R`
+<ul><li>分类任务：Softmax 激活 + 交叉熵损失，输出维度 = 类别数（CIFAR-10 为 10）。</li>
+<li>回归任务：线性激活 + 均方误差损失，输出维度 = 目标值数量（如坐标）。</li>
+<li>层次化特征：低层提取边缘、颜色；中层组合为纹理、部件；高层整合为语义特征。</li></ul>` },
+{ k: 'adam', c: 'c1', t: 'choice', p: '8', title: 'Adam 优化器', html: R`
+<p><u>Adam</u>（最流行）：<u>结合了动量加速和自适应学习率</u>，收敛快且稳定。</p>
+<ul><li>结合 Momentum 与 RMSProp：同时计算梯度的一阶矩（动量）估计和二阶矩（自适应学习率）估计，并做偏差校正。</li>
+<li>优点：默认超参数通常效果很好，鲁棒性强；适合大数据、高维空间、非凸优化。</li>
+<li>缺点：可能不收敛到最优解，泛化有时略逊于精调的 SGD；超参数稍多（β1、β2、ε）。</li>
+<li>地位：计算机视觉领域的绝对主流，适合 CNN、GAN 以及视觉 Transformer 的初始训练阶段。</li></ul>
+<pre><code>m = β1*m + (1-β1)*∇J
+v = β2*v + (1-β2)*(∇J)^2      # 偏差校正后更新参数</code></pre>` },
+{ k: 'optim', c: 'c1', t: 'extra', p: '7–9', title: '其他优化器对比与选择建议', html: R`
+<div class='scroll'><table><tr><th>优化器</th><th>核心思想</th><th>要点</th></tr>
+<tr><td>SGD</td><td>沿当前批次负梯度方向更新：<code>θ = θ - η*∇J(θ)</code></td><td>简单；学习率难选，所有参数同一学习率，振荡、收敛慢；常用于经典 CNN 的精细调优</td></tr>
+<tr><td>SGD + Momentum</td><td>累积历史梯度的指数加权平均（惯性）：<code>v = β*v + (1-β)*∇J(θ)</code>，<code>θ = θ - η*v</code></td><td>加速收敛、减少振荡、有助穿越鞍点；多一个超参数 β</td></tr>
+<tr><td>Adagrad</td><td>为每个参数自适应分配学习率</td><td>适合稀疏数据；分母持续累积，学习率单调递减，可能过早停止学习；视觉中较少用</td></tr>
+<tr><td>RMSProp</td><td>用指数移动平均累积历史梯度平方，改进 Adagrad 的学习率衰减</td><td>训练 RNN 的经典选择；通常被 Adam 超越</td></tr>
+<tr><td>AdamW</td><td>把权重衰减与梯度更新解耦，直接加到参数上</td><td>泛化通常优于 Adam；训练 ViT、Swin、MAE、CLIP、SAM 的标准选择</td></tr></table></div>
+<h4>选择建议</h4>
+<ul><li>泛化性能至上：经典 CNN 彻底调优，选 SGD+Momentum。</li><li>效率与通用性：快速启动项目或训练常规 CNN/GAN，首选 Adam。</li><li>现代架构：视觉 Transformer 或大模型，使用 AdamW。</li></ul>` },
+{ k: 'loss', c: 'c1', t: 'extra', p: '9', title: '常用损失函数', html: R`
+<p>损失函数衡量模型预测值与真实值之间的差距。</p>
+<ul><li>二分类交叉熵（y 是 0/1 标签，ŷ 是预测概率）：<span class='tex blk'>L_{CE}=-\frac{1}{N}\sum_{i=1}^{N}\left[y_i\log(\hat{y}_i)+(1-y_i)\log(1-\hat{y}_i)\right]</span></li>
+<li>多分类（Softmax）交叉熵（y 为 one-hot 标签）：<span class='tex blk'>L_{CE}=-\frac{1}{N}\sum_{i=1}^{N}\sum_{k=1}^{K}y_{ik}\log(\hat{y}_{ik})</span></li>
+<li>平方损失：<span class='tex'>\text{MSE}=\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2</span></li>
+<li>绝对损失：<span class='tex'>\text{MAE}=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|</span></li></ul>` }
+);
+})();
+</script>
+<script>
+(function () {
+const R = String.raw;
+window.ITEMS.push(
+/* ---------- 图像分类：算法 ---------- */
+{ k: 'lenet', c: 'c2', t: 'extra', p: '10', title: 'LeNet-5（1998）', html: R`
+<ul><li>作者 Yann LeCun，用于手写数字识别（MNIST）。</li>
+<li>结构：2 层卷积（5×5 核）+ 2 层池化（平均池化）+ 2 层全连接，Tanh/Sigmoid 激活。</li>
+<li>贡献：首个成功应用的 CNN，奠定卷积、池化、全连接的基础架构；证明反向传播在 CNN 中有效。</li>
+<li>局限：只适用于小尺寸灰度图像。</li></ul>` },
+{ k: 'alexnet', c: 'c2', t: 'choice', p: '10', title: 'AlexNet（2012）', html: R`
+<p>横线处：<u>Dropout</u>（比例 0.5）防止全连接层过拟合。</p>
+<ul><li>ImageNet 竞赛（ILSVRC）冠军，Top-5 错误率 15.3%，引爆深度学习在 CV 的应用热潮。</li>
+<li>其他改进：ReLU 激活（解决梯度消失、加速训练）；首次用 GPU 并行训练；重叠最大池化（3×3 核，步长 2）；数据增强（裁剪、翻转）。</li>
+<li>结构：5 层卷积 + 3 层全连接，约 6000 万参数。</li></ul>` },
+{ k: 'vgg', c: 'c2', t: 'choice', p: '10–11', title: 'VGGNet（2014）', html: R`
+<p>核心思想是深度与小卷积核：<u>全部使用 3×3 卷积核（堆叠代替大核）</u>。</p>
+<ul><li>在感受野相同的前提下减少参数并增强非线性：两个堆叠的 3×3 卷积核可代替一个 5×5 卷积核（感受野均为 5×5），参数量减少 28%。</li>
+<li>版本：VGG-16、VGG-19；全连接 2 层，比 AlexNet 少 1 层。</li>
+<li>贡献：证明网络深度对性能的关键作用；结构简洁，易于迁移学习。</li>
+<li>局限：参数量大，全连接层占 90% 以上。</li></ul>` },
+{ k: 'inception', c: 'c2', t: 'choice', p: '11', title: 'GoogLeNet：Inception 模块', html: R`
+<p><u>Inception 模块：并行多尺度卷积（1×1、3×3、5×5）+ 最大池化，融合不同感受野特征，提升特征提取能力。</u></p>
+<ul><li>全局平均池化替代全连接层，减少参数。</li>
+<li>辅助分类器：在中间层添加损失函数，缓解梯度消失。</li>
+<li>结果：Top-5 错误率 6.7%，参数量仅 500 万，是 AlexNet 的 1/12。</li>
+<li>后续：Inception v2/v3（BN、分解卷积）、v4（结合 ResNet）。</li></ul>` },
+{ k: 'c1x1', c: 'c2', t: 'choice', p: '11', title: 'GoogLeNet：1×1 卷积的作用', html: R`
+<p><u>1×1 卷积降维</u>：在 3×3、5×5 卷积之前先用 1×1 卷积压缩通道数，减少后续大卷积核的计算量，构成“瓶颈结构”。</p>
+<ul><li>同时实现跨通道信息交互与整合。</li><li>增加非线性。</li></ul>` },
+{ k: 'resnet', c: 'c2', t: 'choice', p: '12', title: 'ResNet（2015）：残差连接', html: R`
+<p><u>残差连接/跳跃连接（Skip Connection）：解决了深层网络中的梯度消失和梯度爆炸问题。</u></p>
+<ul><li>要解决的核心问题：深度网络梯度消失/爆炸导致的训练退化。</li>
+<li>恒等映射：允许梯度直接回传，可训练极深网络（ResNet-152）。</li>
+<li>BasicBlock 用于 ResNet-18/34；Bottleneck 用于 ResNet-50/101/152。</li>
+<li>何恺明等提出；ImageNet 错误率 3.57%，首次超越人类水平；成为检测、分割等任务的基础架构。</li></ul>` },
+{ k: 'vit', c: 'c2', t: 'choice', p: '12', title: 'Vision Transformer（ViT，2020）', html: R`
+<p><u>完全用 Transformer 架构替代卷积</u>：把图像视为序列处理，打破卷积的局部性限制。</p>
+<ul><li>图像分块嵌入（Patch Embedding）：把图像划分为固定大小、不重叠的图像块（如 16×16），展平后线性投影为嵌入向量。</li>
+<li>位置编码：Transformer 本身不感知顺序，加入可学习的位置编码保留空间结构。</li>
+<li>[CLS] 分类令牌：借鉴 BERT，在序列头部加一个可学习令牌，其最终输出用于分类。</li>
+<li>结构：Patch Embedding → Transformer Encoder 堆叠（多头自注意力 + MLP + 层归一化）→ MLP Head。</li>
+<li>训练特点：需大规模预训练（ImageNet-21K、JFT-300M）；缺少平移不变性和局部性等归纳偏置，完全依赖数据；参数量越大提升越明显。</li>
+<li>结果：ViT-H/14 在 ImageNet 上 Top-1 准确率 88.55%。</li></ul>` },
+{ k: 'vit-var', c: 'c2', t: 'extra', p: '13', title: 'ViT 的后续变体', html: R`
+<ul><li>DeiT（2021）：知识蒸馏 + 数据高效训练，只用 ImageNet-1K 即可达到优异性能。</li>
+<li>Swin Transformer（2021）：层级化（金字塔）结构 + 移位窗口自注意力，高效建模多尺度特征，是检测、分割等密集预测任务的新基准。</li>
+<li>MAE（2021）：掩码自编码预训练范式，证明自监督学习在视觉 Transformer 上的潜力。</li>
+<li>意义：CV 研究从“卷积时代”迈向“注意力时代”，推动 CLIP 等多模态模型和通用视觉基础模型。</li></ul>` },
+
+/* ---------- 图像分类：评价指标 ---------- */
+{ k: 'acc', c: 'c2', t: 'extra', p: '13–14', title: '准确率与 Top-k 准确率', html: R`
+<ul><li>准确率（Accuracy）：分类正确的样本数占总样本数的比例。适用于类别均衡的数据集（MNIST、CIFAR-10）。</li>
+<li>局限：对类别不平衡不敏感，99% 是负样本时全部预测负类也有 99% 准确率。</li>
+<li>Top-k 准确率：预测概率最高的前 k 个类别中包含真实标签的比例。Top-1 即传统准确率；Top-5 指前 5 个类别包含真实标签即算正确。</li></ul>
+<span class='tex blk'>\text{Top-k Acc}=\frac{\sum_{i=1}^{N}\mathbb{I}\left(y_i\in\{\text{top-k predictions for }x_i\}\right)}{N}</span>
+<ul><li>应用：大规模分类（ImageNet 1000 类，Top-5 更能反映实用性）；细粒度分类（鸟类、车型）；推荐系统场景。</li></ul>` },
+{ k: 'cm', c: 'c2', t: 'extra', p: '14–15', title: '混淆矩阵、精确率、召回率、F1', html: R`
+<ul><li>混淆矩阵：N×N 矩阵，行表示真实类别，列表示预测类别。</li>
+<li>TP 正类预测为正类；FP 负类预测为正类（误报）；FN 正类预测为负类（漏报）；TN 负类预测为负类。</li></ul>
+<span class='tex blk'>\text{Precision}=\frac{TP}{TP+FP}\qquad\text{Recall}=\frac{TP}{TP+FN}\qquad F1=2\times\frac{\text{Precision}\times\text{Recall}}{\text{Precision}+\text{Recall}}</span>
+<ul><li>精确率：预测为正类的样本中真实为正类的比例，重视减少误报（垃圾邮件检测）。</li>
+<li>召回率（灵敏度）：真实为正类的样本中被正确预测的比例，重视减少漏报（疾病诊断）。</li>
+<li>F1：精确率和召回率的调和平均数，适合类别不平衡、需同时关注两者的场景（缺陷检测）。</li></ul>
+<h4>指标选择指南</h4>
+<table><tr><th>场景</th><th>推荐指标</th></tr>
+<tr><td>类别均衡</td><td>Accuracy、F1 Score</td></tr>
+<tr><td>类别不平衡</td><td>F1、AUC、Cohen’s Kappa</td></tr>
+<tr><td>高误报成本</td><td>Precision</td></tr>
+<tr><td>高漏报成本</td><td>Recall</td></tr>
+<tr><td>多类别/细粒度分类</td><td>Top-k Accuracy、宏平均 F1</td></tr>
+<tr><td>模型全面对比</td><td>混淆矩阵 + ROC + 分类报告</td></tr></table>` }
+);
+})();
+</script>
+<script>
+(function () {
+const R = String.raw;
+window.ITEMS.push(
+/* ---------- 图像分类：用例（黄底） ---------- */
+{ k: 'cls-flow', c: 'c2', t: 'essay', p: '15–17', title: '图像分类用例：项目流程五阶段', html: R`
+<p><mark>图像分类用例</mark>。五个阶段的标题在讲义中都带横线，答题时先写出五个阶段名，再各展开两三条。</p>
+<ol>
+<li><u>数据准备阶段</u>：获取、清洗、标注高质量数据。
+<ul><li>数据收集：公开数据集/业务采集/网络爬取，覆盖所有目标类别和实际场景。</li>
+<li>数据清洗：剔除模糊、重复、无关、低质量图像。</li>
+<li>数据标注：制定标注规则；用标注工具（LabelImg）；多人交叉验证。</li>
+<li>数据集划分：训练集（模型学习）、验证集（调参和模型选择）、测试集（最终评估），如 80%/10%/10% 随机分割。</li>
+<li>预处理与增强：统一尺寸、归一化、格式标准化；随机裁剪、翻转、旋转、颜色抖动，防止过拟合。</li></ul></li>
+<li><u>模型开发阶段</u>：选择、训练、验证和优化模型。
+<ul><li>模型选择：按任务复杂度与硬件限制选架构（轻量 MobileNet，高性能 ResNet、ViT）；用迁移学习加载 ImageNet 预训练权重。</li>
+<li>模型训练：配置损失函数（交叉熵）、优化器（AdamW）、学习率调度；用验证集监控，早停防过拟合。</li>
+<li>评估与调优：在独立测试集上看准确率、精确率、召回率、F1、混淆矩阵；按误差分析调整结构、超参数或数据。</li></ul></li>
+<li><u>模型优化与转换阶段</u>：把模型轻量化以适应部署设备。
+<ul><li>剪枝：移除不重要的连接或通道。</li>
+<li>量化：权重和激活从浮点（FP32）转为低精度整数（INT8）。</li>
+<li>知识蒸馏：大模型（教师）指导小模型（学生）训练。</li>
+<li>模型转换：从 PyTorch/TensorFlow 转为 TensorFlow Lite、ONNX、Core ML。</li></ul></li>
+<li><u>部署与集成阶段</u>：集成到目标设备或应用并稳定运行。
+<ul><li>移动端：TensorFlow Lite、PyTorch Mobile；边缘设备：TensorRT、OpenVINO；云端：封装为 RESTful API（TensorFlow Serving、TorchServe）。</li>
+<li>性能测试：真实设备上的推理速度、内存、功耗、准确率。</li>
+<li>编写前后端逻辑：预处理、模型调用、结果后处理与展示。</li></ul></li>
+<li><u>监控与维护阶段</u>：保证线上持续稳定、有效。
+<ul><li>系统监控：延迟、吞吐量、成功率、硬件资源。</li>
+<li>性能监控：收集线上预测数据，评估准确率是否下降（数据漂移）。</li>
+<li>模型更新：性能衰退或需求变化时重新训练、优化、部署（持续学习/MLOps）。</li></ul></li>
+</ol>` },
+{ k: 'cls-code', c: 'c2', t: 'essay', p: '17–18', title: '图像分类示例代码（基于迁移学习，ResNet18）', html: R`
+<p><mark>图像分类的示例</mark>。讲义代码里用 <code>****</code> 标出的四处是重点：数据准备、加载训练集并打乱、冻结特征提取层、替换分类头。</p>
+<p>这类代码填空题是 5 空、每空 2 分。带底色的是我猜的挖空位置；打开自测模式后它们会被遮住，点一下显示答案。</p>
+<pre><code>from torchvision import transforms, datasets, models
+from torch.utils.data import DataLoader
+import torch, torch.nn as nn, torch.optim as optim
+
+train_dir = './data/train'        # 训练集路径
+batch_size = 16
+num_epochs = 10
+lr = 0.001
+save_path = 'best_model.pth'
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+# ---- 1. 数据准备 ----
+train_transform = transforms.Compose([
+    transforms.<b class='bl'>Resize(224)</b>,                  # 缩放到224
+    transforms.<b class='bl'>ToTensor()</b>,                   # PIL图像转为Tensor
+    transforms.RandomHorizontalFlip(p=0.3),  # 随机水平翻转
+    transforms.RandomVerticalFlip(p=0.3),    # 随机垂直翻转
+    transforms.RandomRotation(8),            # 随机旋转8度
+    transforms.Normalize(mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5])  # 归一化
+])
+train_dataset = datasets.<b class='bl'>ImageFolder</b>(root=train_dir, transform=train_transform)
+# 加载训练集并打乱数据
+train_loader = DataLoader(train_dataset, batch_size=batch_size, <b class='bl'>shuffle=True</b>)
+num_classes = len(train_dataset.classes)
+
+# ---- 2. 模型准备（ResNet18） ----
+model = models.<b class='bl'>resnet18</b>(weights=models.ResNet18_Weights.DEFAULT).to(device)
+# 冻结特征提取层（全部冻结）
+for name, param in model.named_parameters():
+    param.<b class='bl'>requires_grad = False</b>
+# 替换分类头（新fc默认可训练），输出维度为num_classes
+model.fc = nn.<b class='bl'>Linear(model.fc.in_features, num_classes)</b>.to(device)
+
+# ---- 3. 训练配置 ----
+criterion = nn.<b class='bl'>CrossEntropyLoss()</b>
+# 只优化分类头参数
+optimizer = optim.Adam(filter(lambda p: p.requires_grad, model.parameters()),
+                       lr=lr, weight_decay=0.01)
+scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=num_epochs, eta_min=1e-6)
+
+# ---- 4. 训练：每个 epoch 先训练阶段、再验证阶段，保存最佳模型 ----
+# ---- 5. 模型评估  6. 加载和测试模型  7. 推理 ----</code></pre>
+<h4>能说清楚的几件事</h4>
+<ul><li><code>ImageFolder</code> 按子文件夹名作为类别；<code>shuffle=True</code> 打乱训练数据。</li>
+<li><code>requires_grad = False</code> 冻结预训练的特征提取层；新建的 <code>fc</code> 默认可训练，输出维度等于类别数。</li>
+<li>损失用交叉熵；优化器只接收 <code>requires_grad</code> 为真的参数；学习率用余弦退火。</li>
+<li>讲义里第 4–7 步只有注释、没有代码。</li></ul>` },
+
+/* ---------- 迁移学习 ---------- */
+{ k: 'tl-why', c: 'c2', t: 'essay', p: '18–19', title: '计算机视觉为何适合迁移学习？', html: R`
+<p><mark>计算机视觉为何适合迁移学习？</mark> 这一题在讲义中同时有黄底和横线。共 8 条：</p>
+<ol>
+<li>底层特征通用性：边缘、纹理、颜色等低级特征在不同任务中高度通用，预训练模型已掌握。</li>
+<li>大规模数据集支持：ImageNet 等提供数千万标注图像，充分训练了通用视觉表征能力。</li>
+<li>网络架构分层性：浅层提取通用特征，深层提取语义特征，便于针对性微调。</li>
+<li>数据稀缺普遍性：许多视觉任务（如医疗影像）标注成本高、数据量小，迁移学习能解决样本不足。</li>
+<li>计算资源高效性：微调比从头训练快得多，节省 90% 以上训练时间和计算成本。</li>
+<li>任务间相似性高：分类、检测、分割共享相似的视觉理解基础。</li>
+<li>预训练模型丰富性：开源社区有大量高质量预训练模型（ResNet、ViT 等）。</li>
+<li>收敛稳定性：提供更好的初始化，避免陷入局部最优，训练更稳定。</li>
+</ol>
+<h4>代码改错可能考的点（从讲义的迁移学习代码里整理的，讲义没有单列）</h4>
+<ul><li>冻结是 <code>param.requires_grad = False</code>，写成 True 就没有冻结。</li>
+<li>先冻结、再替换 <code>model.fc</code>：新建的层默认可训练；顺序反了，新分类头也会被冻结。</li>
+<li>新分类头是 <code>nn.Linear(model.fc.in_features, num_classes)</code>：输入维度取原 fc 的 in_features（ResNet18 是 512），输出维度等于类别数。</li>
+<li>优化器只传可训练的参数：<code>filter(lambda p: p.requires_grad, model.parameters())</code>。</li>
+<li>多分类损失用 <code>nn.CrossEntropyLoss()</code>；训练集的 DataLoader 用 <code>shuffle=True</code>。</li></ul>` },
+{ k: 'tl-how', c: 'c2', t: 'extra', p: '19–20', title: '迁移学习的核心方法与关键问题', html: R`
+<div class='scroll'><table><tr><th>方法</th><th>操作</th><th>适用场景</th></tr>
+<tr><td>特征提取</td><td>冻结预训练模型的卷积层，只训练新增的分类层</td><td>目标数据少（几百张）；新任务与预训练任务相似（ImageNet→花卉分类）</td></tr>
+<tr><td>微调</td><td>解冻部分或全部层，用新数据调整参数。技巧：分层学习率（底层小、顶层大）、部分解冻（逐步解冻后几层）</td><td>目标数据较多（1 万+ 张）；新任务与预训练任务差异较大（自然图像→卫星图像）</td></tr>
+<tr><td>领域自适应（了解即可）</td><td>对抗训练对齐特征分布（DANN）；CORAL、MMD 减少域间差异</td><td>源域与目标域分布不同（真实照片→素描）</td></tr></table></div>
+<pre><code>model = torchvision.models.resnet18(pretrained=True)
+for param in model.parameters():  # 冻结所有层
+    param.requires_grad = False
+model.fc = nn.Linear(512, 10)    # 替换最后一层</code></pre>
+<h4>关键问题</h4>
+<ul><li>负迁移：源任务与目标任务无关（人脸识别模型初始化植物分类器）。对策：选领域相近的预训练模型；用领域自适应。</li>
+<li>过拟合：目标数据过少，微调时模型记忆噪声。对策：冻结更多底层（只微调最后 1–2 层）；强数据增强（MixUp、CutMix）。</li>
+<li>计算资源限制：用轻量级模型（MobileNet）；混合精度训练（FP16）。</li></ul>` },
+
+/* ---------- 训练优化策略 ---------- */
+{ k: 'warmup', c: 'c2', t: 'choice', p: '21', title: '学习率调度：Warmup 与五种策略', html: R`
+<p>横线处：Warmup 是指<u>训练初期学习率从极小值线性增长到目标值</u>，避免初期震荡。</p>
+<div class='scroll'><table><tr><th>策略</th><th>做法</th><th>适用</th></tr>
+<tr><td>StepLR</td><td>每隔固定 epoch 数把学习率乘以衰减系数 γ（如 0.1），阶梯式下降</td><td>训练周期明确、希望简单可控</td></tr>
+<tr><td>MultiStepLR</td><td>在预设的多个 epoch 节点（如 [30, 60, 90]）衰减</td><td>性能提升有明显阶段</td></tr>
+<tr><td>CosineAnnealingLR</td><td>按余弦曲线从初始值平滑下降到最小值，先快后慢</td><td>后期精细调优，收敛效果更好</td></tr>
+<tr><td>OneCycleLR</td><td>先线性上升到最大值，再下降到最小值，一个完整周期</td><td>快速训练、较小数据集</td></tr>
+<tr><td>Warmup + Cosine</td><td>先预热，再余弦退火</td><td>深层网络、大批次训练；Transformer 等现代架构的标准配置</td></tr></table></div>` },
+{ k: 'earlystop', c: 'c2', t: 'choice', p: '21', title: '训练技巧：早停看的是验证集', html: R`
+<p>早停（Early Stopping）：<u>验证集</u>性能不再提升时停止，防止过拟合。</p>
+<ul><li>梯度裁剪：限制梯度范数，防止梯度爆炸。</li>
+<li>混合精度训练（AMP）：FP16 计算加速，FP32 保存关键数值；节省显存、提升速度。</li>
+<li>迁移学习：冻结预训练模型底层，微调顶层；小数据集场景特别有效。</li></ul>` },
+{ k: 'train-opt', c: 'c2', t: 'extra', p: '20', title: '训练优化策略：数据层、模型层、优化器', html: R`
+<ul><li>数据增强：几何变换（随机裁剪、翻转、旋转）；颜色变换（亮度、对比度、色调）；高级策略（Cutout、Mixup、CutMix）。</li>
+<li>数据加载优化：<code>num_workers</code> 多线程读取；<code>pin_memory=True</code> 加速 GPU 数据传输；<code>prefetch_factor</code> 预取 batch。</li>
+<li>参数初始化：ReLU 系列用 Kaiming 初始化；Sigmoid/Tanh 用 Xavier 初始化。</li>
+<li>正则化与归一化：BatchNorm 稳定层输入、加速收敛；Dropout 防止过拟合；权重衰减（L2 正则化）约束参数大小。</li>
+<li>优化器选择：快速原型→Adam；大规模数据→SGD+Momentum；稳定泛化→AdamW；RMSProp 适合非平稳任务（RNN）。</li></ul>` }
+);
+})();
+</script>
+<script>
+(function () {
+const R = String.raw;
+window.ITEMS.push(
+/* ---------- 目标检测：分类与指标 ---------- */
+{ k: 'det-class', c: 'c3', t: 'essay', p: '22', title: '目标检测算法分类：双阶段与单阶段', html: R`
+<p><mark>目标检测算法分类</mark>。两个类别名在讲义中都带横线。</p>
+<div class='scroll'><table><tr><th></th><th><u>双阶段目标检测器（Two-Stage Object Detector）</u></th><th><u>单阶段目标检测器（One-Stage Object Detector）</u></th></tr>
+<tr><td>概述</td><td>先生成一组候选区域（Region Proposal），再对每个候选区域分类和精确定位</td><td>直接从整幅图像预测边界框和类别，无需生成候选区域，流程更简单</td></tr>
+<tr><td>代表算法</td><td>R-CNN 系列：R-CNN、Fast R-CNN、Faster R-CNN</td><td>YOLO（You Only Look Once）系列、SSD（Single Shot MultiBox Detector）、RetinaNet</td></tr>
+<tr><td>特点</td><td>精度较高，但速度相对较慢，因为要处理大量候选区域</td><td>速度较快；早期精度不如双阶段，随着 Focal Loss、特征融合等技术发展，现代单阶段检测器精度已不逊于双阶段</td></tr></table></div>` },
+{ k: 'iou-map', c: 'c3', t: 'choice', p: '22', title: '核心检测指标：IoU、AP、mAP', html: R`
+<ul><li><u>交并比（IoU）</u> = 交集面积 / 并集面积，衡量预测框与真实框的重叠程度。IoU ≥ 0.5 通常视为正确检测。</li>
+<li>平均精度（AP）：单个类别的综合指标。步骤：按置信度排序预测框 → 计算各阈值下的 P-R 值 → 绘制 P-R 曲线 → 计算曲线下面积。</li>
+<li><u>均值平均精度（mAP）</u> = 各类别 AP 的平均值，是目标检测最重要的指标。</li></ul>
+<table><tr><th>变体</th><th>含义</th></tr>
+<tr><td>mAP@0.5</td><td>IoU 阈值为 0.5（PASCAL VOC 标准）</td></tr>
+<tr><td>mAP@[0.5:0.95]</td><td>IoU 从 0.5 到 0.95 的平均（COCO 标准，最严格）</td></tr>
+<tr><td>mAP@0.75</td><td>IoU 阈值为 0.75</td></tr></table>` },
+{ k: 'fps', c: 'c3', t: 'choice', p: '23', title: 'FPS（每秒帧数）', html: R`
+<p><u>FPS（每秒帧数）</u> = 1 / 单图处理时间，衡量推理速度。实时应用通常要求 FPS ≥ 30。</p>` },
+{ k: 'det-basic', c: 'c3', t: 'extra', p: '22', title: '检测基础指标：准确率、召回率、精确率、F1', html: R`
+<ul><li>准确率 = (TP+TN)/(TP+TN+FP+FN)：目标检测中基本不用，因为背景区域远多于目标，会导致严重偏差。</li>
+<li>召回率 = TP/(TP+FN)：找到所有真实目标的能力，关注漏检；召回率高说明漏检少。</li>
+<li>精确率 = TP/(TP+FP)：预测结果的可靠性，关注误检；精确率高说明误报少。</li>
+<li>F1 = 2×(P×R)/(P+R)：精确率和召回率的调和平均。</li></ul>` },
+{ k: 'coco', c: 'c3', t: 'extra', p: '23', title: 'COCO 扩展指标与应用指导', html: R`
+<ul><li>按尺度划分的 AP：APₛ 小目标（面积 &lt; 32² 像素）；APₘ 中目标（32² ≤ 面积 &lt; 96²）；APₗ 大目标（面积 ≥ 96²）。</li>
+<li>平均召回率（AR）：不同检测框数量限制下的召回率，如 AR@100（每图最多 100 个框）。</li>
+<li>学术研究：主要看 mAP@[0.5:0.95] 及 APₛ/APₘ/APₗ。</li>
+<li>工业应用：安防/医疗重视召回率（减少漏检）；工业质检重视精确率（减少误检）；实时系统看 mAP@0.5 + FPS。</li>
+<li>注意：不同数据集的 mAP 不可直接比较，要确认评估标准和 IoU 阈值一致。</li></ul>` },
+
+/* ---------- R-CNN 系列 ---------- */
+{ k: 'rcnn', c: 'c3', t: 'extra', p: '23–24', title: 'R-CNN 系列：R-CNN → Fast R-CNN → Faster R-CNN', html: R`
+<div class='scroll'><table><tr><th>算法</th><th>做法 / 改进点</th><th>优点</th><th>缺点</th></tr>
+<tr><td>R-CNN</td><td>Selective Search 生成候选区域 → 预训练 CNN 提取特征 → SVM 分类 → 边界框回归修正位置 → NMS 去重</td><td>利用 CNN 的特征提取能力，检测精度较高</td><td>计算量大、训练繁琐、速度慢（每个候选区域单独提取特征和分类）</td></tr>
+<tr><td>Fast R-CNN</td><td>多任务损失（分类损失 + 边界框回归损失合并），实现端到端训练；RoI Pooling 把不同大小的候选区域统一为固定大小的特征图</td><td>保持精度的同时显著提高速度和训练效率</td><td>仍依赖 Selective Search 等外部算法生成候选区域</td></tr>
+<tr><td>Faster R-CNN</td><td>引入 RPN（Region Proposal Network）生成候选区域，摆脱外部算法；RPN 是全卷积结构，同时预测候选区域位置和类别概率；与 Fast R-CNN 共享卷积层</td><td>高精度且速度显著提高，是目标检测的标杆算法</td><td>小目标、遮挡目标等复杂场景仍有挑战</td></tr></table></div>
+<ul><li>NMS（非极大值抑制）：按置信度排序，保留最高分框，剔除与其 IoU 超过阈值的冗余框，避免同一目标被重复检测。</li>
+<li>RPN 结构：先用一个卷积核做 sliding window，再引出两条支路，一条预测 proposal 的标签，一条预测 proposal 的坐标偏置。</li>
+<li>Faster R-CNN 的损失：分类用 cross entropy，回归用 smooth L1。</li>
+<li>ROI Pooling：把 ROI 在原图中的框映射到 feature map 上，按指定的 pool_w、pool_h 等分，每个网格做 pooling，得到统一大小。</li></ul>` },
+
+/* ---------- YOLO 系列 ---------- */
+{ k: 'yolov1', c: 'c3', t: 'choice', p: '25–26', title: 'YOLOv1（2016）：YOLO 系列的核心思想', html: R`
+<p>核心思想：<u>将目标检测视为单次回归问题，直接预测边界框和类别概率（这也是 YOLO 系列算法的核心）</u>。</p>
+<ul><li>单阶段检测：摒弃两阶段（R-CNN）方法，把检测转化为端到端的回归问题。</li>
+<li>网格划分：输入图像划分为 S×S（默认 7×7）的网格，每个网格预测 B 个边界框（每个框含坐标 (x, y, w, h) 和置信度）和 C 个类别概率。</li>
+<li>损失函数：结合坐标误差、置信度误差和分类误差，用均方误差（MSE）优化。</li>
+<li>缺点：对小目标和密集物体效果差（每个网格只预测固定数量的框）；定位精度较低，边界框尺寸预测不稳定。</li></ul>` },
+{ k: 'yolov2', c: 'c3', t: 'choice', p: '26', title: 'YOLOv2（YOLO9000，2017）：锚框机制', html: R`
+<p>引入锚框（Anchor Boxes）机制：<u>采用一组预定义尺寸的参考框作为检测基准</u>，通过聚类从数据中自动学习最佳宽高比例，模型只需预测微调偏移量，简化定位学习并提升多尺度目标的召回率。</p>
+<ul><li>Batch Normalization：每个卷积层后加 BN，提升收敛速度和稳定性。</li>
+<li>High Resolution Classifier：先在 448×448 分辨率上微调分类网络（YOLOv1 为 224×224）。</li>
+<li>多尺度训练：每 10 个 batch 随机调整输入尺寸（320×320 到 608×608）。</li>
+<li>Darknet-19：主干从 GoogLeNet 改为 19 层 Darknet。</li>
+<li>联合训练：检测数据集（COCO）与分类数据集（ImageNet）联合训练，YOLO9000 可检测 9000 类。</li>
+<li>缺点：锚框机制增加计算量，对小目标改进有限。</li></ul>` },
+{ k: 'yolov3', c: 'c3', t: 'choice', p: '26', title: 'YOLOv3（2018）：三模块架构', html: R`
+<p>横线处：YOLOv3 <u>首次引入三模块架构</u>。</p>
+<table><tr><th>模块</th><th>作用</th><th>YOLOv3 实现</th></tr>
+<tr><td>Backbone</td><td>特征提取（输入图像→多层次特征图）</td><td>Darknet-53（含残差连接）</td></tr>
+<tr><td>Neck</td><td>多尺度特征融合（增强小目标检测能力）</td><td>FPN（Feature Pyramid Network）</td></tr>
+<tr><td>Head</td><td>预测边界框、类别和置信度（输出最终检测结果）</td><td>3 个检测头（13×13、26×26、52×52）</td></tr></table>
+<ul><li>多尺度预测：3 种尺度的特征图检测不同大小的目标。</li>
+<li>改进的锚框：9 个聚类得到的先验框，每个尺度 3 个。</li>
+<li>分类损失：用二元交叉熵（BCE）替代 Softmax，支持多标签分类。</li>
+<li>缺点：计算量较大，实时性略逊于轻量级模型。</li></ul>` },
+{ k: 'yolov8', c: 'c3', t: 'choice', p: '27–28', title: 'YOLOv8（2023）：无锚框', html: R`
+<p><u>无锚框（Anchor-Free）</u>：直接预测目标中心点和尺寸，简化设计。</p>
+<ul><li>任务解耦头：分离分类和回归分支，提升精度。</li>
+<li>C2f 模块：替换 C3 模块，引入更多跨层连接。</li>
+<li>动态标签分配：根据预测质量动态分配正样本（如 TOOD 策略）。</li>
+<li>支持多任务：检测、实例分割、姿态估计。</li>
+<li>Ultralytics 团队推出，延续 YOLOv5 风格；比 YOLOv5 提升约 10% mAP；支持 ONNX、TensorRT 部署。</li></ul>` },
+{ k: 'yolov45', c: 'c3', t: 'extra', p: '27', title: 'YOLOv4 与 YOLOv5（2020）', html: R`
+<ul><li>YOLOv4：主干 CSPDarknet53（CSPNet，减少计算量并增强梯度流）；PANet 替换 FPN；Mosaic（4 张图拼接，提升小目标检测）与 CutMix 数据增强；Mish 激活；CIoU Loss（考虑重叠区域、中心点距离和长宽比）；SAM 空间注意力模块。</li>
+<li>YOLOv4 提出 Bag of Freebies（不增加推理成本的训练技巧）和 Bag of Specials（轻微增加计算量的模块）。</li>
+<li>YOLOv5：Ultralytics 开源，无正式论文，工程优化为主；主干是 CSPDarknet53 变体，Neck 为 PANet + 改进的 SPP；自适应锚框（训练时自动计算最佳锚框尺寸）；PyTorch 实现；s/m/l/x 多个版本。</li></ul>` },
+{ k: 'yolo-sum', c: 'c3', t: 'extra', p: '28–29', title: 'YOLO 系列演进总结', html: R`
+<div class='scroll'><table><tr><th>版本</th><th>核心贡献</th><th>主干网络</th><th>关键创新点</th></tr>
+<tr><td>v1</td><td>单阶段检测，端到端回归</td><td>自定义 CNN</td><td>网格预测，全局推理</td></tr>
+<tr><td>v2</td><td>多尺度训练，锚框机制</td><td>Darknet-19</td><td>BN，聚类锚框，高分辨率</td></tr>
+<tr><td>v3</td><td>多尺度预测，残差网络</td><td>Darknet-53</td><td>FPN，多标签分类</td></tr>
+<tr><td>v4</td><td>整合训练技巧，优化精度-速度</td><td>CSPDarknet53</td><td>PANet，Mosaic，CIoU Loss</td></tr>
+<tr><td>v5</td><td>工程优化，易用性</td><td>CSP 变体</td><td>自适应锚框，PyTorch 生态</td></tr>
+<tr><td>v8</td><td>无锚框设计，多任务支持</td><td>CSPDarknet 变体</td><td>解耦头，动态标签分配</td></tr></table></div>
+<ul><li>YOLOv6（2022，美团）：重参数化设计，面向工业场景；YOLOv7（2022）：模型缩放和级联训练策略。</li>
+<li>YOLO 系列的核心思想始终是平衡速度和精度，同时适应工业部署需求。</li></ul>` },
+{ k: 'yolo-code', c: 'c3', t: 'essay', p: '29', title: 'YOLOv8 训练、推理示例', html: R`
+<p><mark>YOLOv8 训练、推理示例</mark>。三步：<code>train</code> 训练、<code>val</code> 评估、<code>predict</code> 推理；重点是能说出每个参数的含义。</p>
+<p>这类代码填空题是 5 空、每空 2 分。带底色的是我猜的挖空位置；打开自测模式后它们会被遮住，点一下显示答案。</p>
+<pre><code>from ultralytics import YOLO
+
+device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+
+# 加载YOLOv8模型（这里用YOLOv8n，也可以选YOLOv8s、YOLOv8m等）
+model = <b class='bl'>YOLO('yolov8n.pt')</b>  # 预训练模型路径
+
+# 训练模型
+results = model.<b class='bl'>train</b>(
+    data='dataset.yaml',   # 数据集配置文件路径
+    <b class='bl'>epochs=100</b>,            # 训练轮数
+    imgsz=640,             # 输入图像大小
+    batch=16,              # 批次大小
+    <b class='bl'>optimizer='Adam'</b>,      # 优化器选择
+    <b class='bl'>lr0=0.001</b>,             # 初始学习率
+    <b class='bl'>patience=10</b>,           # 早停耐心值：验证指标连续10轮不提升则停止
+)
+# 在测试集上评估
+metrics = model.<b class='bl'>val</b>(
+    data='dataset.yaml',
+    <b class='bl'>split='test'</b>,          # 指定在 test 集上评估
+    imgsz=640,
+    batch=16,
+    device=0 if torch.cuda.is_available() else 'cpu'
+)
+print("test mAP50-95:", metrics.box.map)
+print("test mAP50:", metrics.box.map50)
+
+# 视频流推理
+model.<b class='bl'>predict</b>(source="video.mp4", save=True)  # 保存结果视频</code></pre>
+<ul><li><code>metrics.box.map</code> 对应 mAP@[0.5:0.95]，<code>metrics.box.map50</code> 对应 mAP@0.5。</li>
+<li>讲义的代码用到了 <code>torch</code> 但没有写 <code>import torch</code>，实际运行要补上。</li></ul>` },
+{ k: 'yolo-label', c: 'c3', t: 'essay', p: '29–30', title: '读懂 YOLO 标注格式（计算题）', html: R`
+<p><mark>读懂 YOLO 标注格式</mark>。这一题在讲义中同时有黄底和横线。</p>
+<pre><code>&lt;class_id&gt; &lt;x_center_norm&gt; &lt;y_center_norm&gt; &lt;width_norm&gt; &lt;height_norm&gt;</code></pre>
+<p>后四个值均为归一化值（0–1）：x 和宽度乘以图像宽度，y 和高度乘以图像高度，得到像素值。</p>
+<h4>讲义例题</h4>
+<p>图像尺寸 800×600 像素，标注行 <code>2 0.4 0.5 0.3 0.4</code>。</p>
+<ol><li>类别 ID = 2</li>
+<li>中心点：x_center = 0.4 × 800 = 320 像素，y_center = 0.5 × 600 = 300 像素</li>
+<li>宽高：width = 0.3 × 800 = 240 像素，height = 0.4 × 600 = 240 像素</li></ol>
+<p>答案：类别 ID 2，中心点 (320, 300) 像素，宽高 240×240 像素。</p>
+<h4>换算器：改数字自己练</h4>
+<div class='calc'>
+<label>标注行<ryugi-input id='yline' value='2 0.4 0.5 0.3 0.4' aria-label='YOLO 标注行'></ryugi-input></label>
+<label>图像宽度（像素）<ryugi-input-number id='yw' value='800' min='1' step='1'></ryugi-input-number></label>
+<label>图像高度（像素）<ryugi-input-number id='yh' value='600' min='1' step='1'></ryugi-input-number></label>
+</div>
+<output id='yolo-out'></output>` },
+{ k: 'detr', c: 'c3', t: 'extra', p: '30–31', title: 'DETR（2020）', html: R`
+<ul><li>Facebook AI Research 提出，ECCV 2020 最佳论文奖；首个完全端到端的基于 Transformer 的目标检测框架。</li>
+<li>编码器-解码器架构：把目标检测视为集合预测问题，直接输出固定数量的预测框。</li>
+<li>二分图匹配损失：用匈牙利算法做一对一标签分配，避免 NMS 后处理。</li>
+<li>位置编码与对象查询（Object Queries）；并行解码，一次性预测所有结果。</li>
+<li>优势：去除锚框生成、NMS 等手工设计模块；大目标表现优异；易扩展到全景分割、姿态估计。</li>
+<li>局限：训练收敛慢（约 500 epoch）；小目标性能较弱；计算开销大。</li>
+<li>后续：Deformable DETR（可变形注意力，加速收敛并提升小目标）；DAB-DETR（动态锚框作为查询）；DN-DETR（去噪训练，解决二分图匹配不稳定）。</li></ul>` }
+);
+})();
+</script>
+<script>
+(function () {
+const R = String.raw;
+window.ITEMS.push(
+/* ---------- 图像分割：分类与指标 ---------- */
+{ k: 'seg-class', c: 'c4', t: 'choice', p: '31', title: '语义分割与实例分割的定义', html: R`
+<p>两处“定义”在讲义中带横线。</p>
+<div class='scroll'><table><tr><th></th><th>语义分割</th><th>实例分割</th></tr>
+<tr><td><u>定义</u></td><td>根据图像的语义内容，将每个像素分类为不同的类别</td><td>结合了目标检测和语义分割的特点，识别并分割出图像中的每个对象实例</td></tr>
+<tr><td>特点</td><td>不仅关注物体的位置，还关注物体的类别；给每个像素一个类别标签</td><td>不仅关注物体的类别，还关注物体的个体；同一类别的物体也被分割为不同实例，各有唯一标识符</td></tr>
+<tr><td>代表算法</td><td>FCN、DeepLab V1–V3+、UNet</td><td>Mask R-CNN、YOLOv8-seg</td></tr>
+<tr><td>应用</td><td>自动驾驶、医学影像分析（识别道路、车辆、人体器官）</td><td>图像编辑、增强现实（对象级别的处理和交互）</td></tr></table></div>` },
+{ k: 'miou', c: 'c4', t: 'choice', p: '32', title: 'mIoU（Mean IoU，平均交并比）', html: R`
+<p><u>mIoU（Mean IoU，平均交并比）</u>：所有类别的 IoU 的平均值。</p>
+<span class='tex blk'>\text{mIoU}=\frac{1}{k}\sum_{i=1}^{k}\text{IoU}_i</span>
+<ul><li>计算步骤：先算每一类别的 IoU，再对所有类别取平均；k 为类别数（包括背景类）。</li>
+<li>特点：语义分割任务的核心指标，综合反映模型对各类别的分割能力。</li></ul>` },
+{ k: 'mpa', c: 'c4', t: 'choice', p: '32', title: 'mPA（Mean Pixel Accuracy，平均像素精度）', html: R`
+<p><u>mPA（Mean Pixel Accuracy，平均像素精度）</u>：所有类别的 PA 的平均值。</p>
+<span class='tex blk'>\text{mPA}=\frac{1}{k}\sum_{i=1}^{k}\frac{TP_i}{TP_i+FN_i}</span>
+<ul><li>计算步骤：先算每一类别的 PA（该类别的正确预测像素数除以该类别的总像素数），再对所有类别取平均。</li>
+<li>特点：相比 PA，mPA 更关注各类别的均衡性能。</li></ul>` },
+{ k: 'iou-pa', c: 'c4', t: 'extra', p: '31–32', title: 'IoU 与 PA', html: R`
+<span class='tex blk'>\text{IoU}=\frac{TP}{TP+FP+FN}\qquad\text{PA}=\frac{TP+TN}{TP+TN+FP+FN}</span>
+<ul><li>IoU：预测区域和真实区域的交集与并集的比值；范围 [0, 1]，越大分割越准确；对类别不平衡敏感。</li>
+<li>PA：正确预测的像素占总像素的比例；简单直观，但背景类占比高时可能虚高。</li>
+<li>TP 预测为正类且正确的像素数；FP 预测为正类但错误；FN 预测为负类但实际为正类；TN 预测为负类且正确（通常指背景类）。</li></ul>` },
+{ k: 'seg-cmp', c: 'c4', t: 'extra', p: '33', title: '分割指标对比与使用建议', html: R`
+<table><tr><th>指标</th><th>计算方式</th><th>优点</th><th>缺点</th></tr>
+<tr><td>IoU</td><td>单类别的交并比</td><td>直观，对分割边界敏感</td><td>对类别不平衡敏感</td></tr>
+<tr><td>mIoU</td><td>所有类别 IoU 的平均</td><td>综合性能评估，最常用</td><td>计算稍复杂</td></tr>
+<tr><td>PA</td><td>总正确像素占比</td><td>简单快速</td><td>易受背景类主导</td></tr>
+<tr><td>mPA</td><td>各类别 PA 的平均</td><td>均衡反映各类别精度</td><td>对小类别仍可能不够敏感</td></tr></table>
+<ul><li>语义分割：优先使用 mIoU（主流比赛的基准指标）。</li>
+<li>二分类任务：可额外关注 IoU 和 PA。</li>
+<li>类别均衡数据：PA 和 mPA 也有参考价值。</li></ul>` },
+
+/* ---------- 语义分割算法 ---------- */
+{ k: 'fcn', c: 'c4', t: 'choice', p: '33', title: 'FCN：全卷积与上采样', html: R`
+<p>为解决卷积和池化导致的图像尺寸缩小，FCN 使用<u>上采样（转置卷积/反卷积）操作将特征图恢复到原始图像尺寸</u>。</p>
+<ul><li>核心思想：把传统卷积网络的全连接层替换为卷积层，可接受任意尺寸输入，输出与输入尺寸相同的分割图。</li>
+<li>结构：多个卷积层（提取特征）+ 池化层（降低分辨率）+ 上采样层（恢复尺寸并做像素级分类）。</li>
+<li>特点：端到端训练；像素级分类；跳跃连接融合不同分辨率的特征。</li>
+<li>语义分割的基础算法，Berkeley 团队提出，CVPR 2015 最佳论文奖。</li></ul>` },
+{ k: 'deeplab', c: 'c4', t: 'choice', p: '33–34', title: 'DeepLab V1–V3+：空洞卷积', html: R`
+<p>DeepLab V1 以 VGG 为基础，去除最后两个最大池化层，<u>并使用空洞卷积（Dilated Convolution）在不增加计算量的同时保持感受野一致。</u></p>
+<table><tr><th>版本</th><th>要点</th></tr>
+<tr><td>V1</td><td>空洞卷积；最后三个全连接层替换为 3×3 卷积层；条件随机场（CRF）后处理优化分割边界</td></tr>
+<tr><td>V2</td><td>引入 ASPP（Atrous Spatial Pyramid Pooling），用不同采样率的空洞卷积捕捉多尺度上下文；多尺度训练</td></tr>
+<tr><td>V3</td><td>进一步优化 ASPP；引入批量归一化和 ReLU</td></tr>
+<tr><td>V3+</td><td>增加编码器-解码器结构，提高对小目标的分割能力；更先进的上采样（双线性插值等）</td></tr></table>` },
+{ k: 'unet', c: 'c4', t: 'choice', p: '34–35', title: 'Unet：对称的编码器-解码器', html: R`
+<p><u>Unet 采用对称的编码器-解码器结构</u>：编码器负责捕捉图像特征，解码器负责把特征转换为分割图像。</p>
+<ul><li>跳跃连接：把编码器和解码器的对应层连接起来，融合浅层细节特征与深层语义特征。</li>
+<li>结构形似字母“U”：编码器用卷积和池化提取特征；解码器用上采样和卷积恢复空间分辨率。</li>
+<li>特点：特别适用于医学图像分割等小数据集任务；跳跃连接有助于保留细节；结构简洁、可扩展。</li>
+<li>Olaf Ronneberger 等人提出，专门用于生物医学图像分割。</li></ul>` },
+
+/* ---------- 实例分割算法 ---------- */
+{ k: 'maskrcnn', c: 'c4', t: 'choice', p: '35–36', title: 'Mask R-CNN：第三个并行分支', html: R`
+<p>在 Faster R-CNN 的检测框架（区域建议 + 分类/回归）基础上，<u>增加第三个并行分支进行像素级掩码预测</u>，实现检测与分割的统一。</p>
+<ul><li>ROIAlign 取代 ROIPooling：用双线性插值做精确特征对齐，解决 ROIPooling 的两次量化误差，大幅提升小目标的分割精度。</li>
+<li>解耦掩码预测与类别预测：为每个类别独立预测一个二值掩码，避免类间竞争。</li>
+<li>结构：Backbone（ResNet-FPN，提取多尺度特征）→ RPN（生成候选区域）→ RoIHead（分类分支、边界框回归分支、掩码预测分支并行）。</li></ul>
+<span class='tex blk'>L=L_{cls}+L_{box}+L_{mask}</span>
+<ul><li>L<sub>cls</sub> 分类损失（交叉熵）；L<sub>box</sub> 边界框回归损失（Smooth L1）；L<sub>mask</sub> 掩码损失（逐像素二值交叉熵），每个 ROI 输出 K×m×m 的掩码，K 为类别数。</li>
+<li>何恺明团队 2017 年提出；变体有 PANet、Mask Scoring R-CNN、Cascade Mask R-CNN、HTC。</li></ul>` },
+{ k: 'yolov8seg', c: 'c4', t: 'extra', p: '37', title: 'YOLOv8-seg', html: R`
+<ul><li>Ultralytics 团队在 YOLOv8 检测框架上扩展的单阶段实例分割模型。</li>
+<li>延续 YOLO 系列“端到端、高速度”的思路，无需候选区域即可同时输出类别、边界框与像素级掩码。</li></ul>` }
+);
+})();
+</script>
+<script>
+(function () {
+const CH = [
+  { id: 'c0', name: '概述', full: '概述 · 计算机视觉三要素' },
+  { id: 'c1', name: 'CNN', full: '一、卷积神经网络' },
+  { id: 'c2', name: '图像分类', full: '二、图像分类' },
+  { id: 'c3', name: '目标检测', full: '三、目标检测' },
+  { id: 'c4', name: '图像分割', full: '四、图像分割' },
+];
+const TYPES = { essay: '大题', choice: '客观题', extra: '补充' };
+const EXAM = [
+  { name: '一、单项选择题', amount: '10 题 × 2 分', pts: 20, cls: 'obj' },
+  { name: '二、填空题', amount: '10 空 × 1 分', pts: 10, cls: 'obj' },
+  { name: '三、判断题', amount: '10 题 × 1 分', pts: 10, cls: 'obj' },
+  { name: '四、综合设计题', amount: '2 大题共 6 小题 × 10 分', pts: 60, cls: 'des' },
+];
+const QLIST = [
+  { no: '四-1(1)', kind: '简答/流程设计题', k: 'cls-flow' },
+  { no: '四-1(2)', kind: '代码填空题（5 空，每空 2 分）', k: 'cls-code' },
+  { no: '四-1(3)', kind: '简答 + 代码改错题', k: 'tl-why' },
+  { no: '四-2(1)', kind: '计算题', k: 'yolo-label' },
+  { no: '四-2(2)', kind: '对比分析/简答题', k: 'det-class' },
+  { no: '四-2(3)', kind: '代码填空题（5 空，每空 2 分）', k: 'yolo-code' },
+];
+const QNO = {};
+QLIST.forEach((x) => { QNO[x.k] = x; });
+const ORDER = ['essay', 'choice', 'extra'];
+const ITEMS = window.ITEMS;
+const state = { type: 'all', ch: 'all', q: '', todo: false, test: false };
+const done = new Set();
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+
+/* ---------- build the list once ---------- */
+const list = $('list');
+const sections = {};
+CH.forEach((c) => {
+  const s = el('section', 'chap');
+  s.id = 'sec-' + c.id;
+  const h = el('h2');
+  h.id = 'h-' + c.id;
+  s.appendChild(h);
+  list.appendChild(s);
+  sections[c.id] = s;
+});
+ITEMS.forEach((it) => {
+  const card = document.createElement('ryugi-card');
+  card.setAttribute('variant', 'outlined');
+  card.className = 'item';
+  card.id = 'item-' + it.k;
+  const head = el('div', 'item-head');
+  const kind = el('span', 'kind');
+  kind.appendChild(el('i', 'sw ' + it.t));
+  kind.appendChild(document.createTextNode(TYPES[it.t]));
+  const cb = document.createElement('ryugi-checkbox');
+  cb.id = 'done-' + it.k;
+  cb.textContent = '已掌握';
+  head.append(kind);
+  if (QNO[it.k]) head.append(el('span', 'qno', '推测 ' + QNO[it.k].no));
+  head.append(el('h3', null, it.title), el('span', 'pg', '讲义 p.' + it.p), cb);
+  const det = el('details', 'ans');
+  det.id = 'ans-' + it.k;
+  det.open = true;
+  const body = el('div', 'body');
+  body.innerHTML = it.html; // the outline's own content, written in the data files
+  it.text = (it.title + ' ' + body.textContent).toLowerCase();
+  det.append(el('summary', null, '要点'), body);
+  const pad = el('div', 'pad');
+  pad.append(head, det);
+  card.appendChild(pad);
+  sections[it.c].appendChild(card);
+});
+if (window.katex) {
+  document.querySelectorAll('.tex').forEach((n) => {
+    try {
+      window.katex.render(n.textContent, n, { displayMode: n.classList.contains('blk'), throwOnError: false });
+    } catch (e) { /* leave the TeX source visible */ }
+  });
+}
+
+/* ---------- exam structure ---------- */
+(function buildExam() {
+  const box = $('exam');
+  if (!box) return;
+  box.appendChild(el('h2', null, '期末考试题型与分值（共 100 分）'));
+  const bar = el('div', 'ebar');
+  bar.setAttribute('role', 'img');
+  bar.setAttribute('aria-label', EXAM.map((p) => p.name + ' ' + p.pts + ' 分').join('，'));
+  const legend = el('div', 'elegend');
+  EXAM.forEach((p) => {
+    const tone = p.cls === 'des' ? 'essay' : 'choice';
+    const b = el('i', p.cls, p.pts + ' 分');
+    b.style.flex = p.pts + ' 1 0';
+    const lines = [['var(--s-' + tone + ')', p.amount, p.pts + ' 分']];
+    b.addEventListener('pointermove', (e) => tipAt(p.name, lines, e.clientX + 14, e.clientY + 14));
+    b.addEventListener('pointerleave', hideTip);
+    bar.appendChild(b);
+    const s = el('span');
+    s.append(el('i', 'sw ' + tone), document.createTextNode(p.name + '：' + p.amount));
+    legend.appendChild(s);
+  });
+  box.append(bar, legend);
+  const tbl = el('table');
+  const hr = el('tr');
+  ['题号', '题型', '分值', '推测对应的讲义黄底内容'].forEach((t) => hr.appendChild(el('th', null, t)));
+  tbl.appendChild(hr);
+  QLIST.forEach((x) => {
+    const it = ITEMS.find((i) => i.k === x.k);
+    const tr = el('tr');
+    tr.append(el('td', null, x.no), el('td', null, x.kind), el('td', null, '10 分'));
+    const td = el('td');
+    const btn = document.createElement('ryugi-button');
+    btn.id = 'jump-' + x.k;
+    btn.setAttribute('variant', 'outlined');
+    btn.setAttribute('size', 'small');
+    btn.textContent = it ? it.title : x.k;
+    btn.addEventListener('click', () => jumpTo(x.k));
+    td.appendChild(btn);
+    tr.appendChild(td);
+    tbl.appendChild(tr);
+  });
+  const wrap = el('div', 'scroll');
+  wrap.style.overflowX = 'auto';
+  wrap.appendChild(tbl);
+  box.appendChild(wrap);
+  box.appendChild(el('p', 'note', '题号和题型来自考试题型表。右边一列的对应关系是按题型和章节推测的，讲义本身没有标题号：黄底正好 6 处，3 处在图像分类一章、3 处在目标检测一章，与 2 道大题各 3 小题吻合。横线内容对应前三类客观题，具体出成单选、填空还是判断，讲义没有区分。'));
+})();
+
+/* ---------- chart rows, built once ---------- */
+const rowsBox = $('rows');
+const totalOf = (cid) => ITEMS.filter((it) => it.c === cid).length;
+const MAX = Math.max.apply(null, CH.map((c) => totalOf(c.id)));
+const rows = {};
+CH.forEach((c) => {
+  const row = el('div', 'row');
+  row.tabIndex = 0;
+  row.setAttribute('role', 'button');
+  const track = el('div', 'track');
+  const segs = {};
+  ORDER.forEach((t) => { segs[t] = el('i', 'seg ' + t); track.appendChild(segs[t]); });
+  const rv = el('span', 'rv');
+  track.appendChild(rv);
+  row.append(el('span', 'rl', c.name), track);
+  rowsBox.appendChild(row);
+  rows[c.id] = { row, segs, rv, counts: {} };
+  const pick = () => setChapter(state.ch === c.id ? 'all' : c.id);
+  row.addEventListener('click', pick);
+  row.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+  });
+  row.addEventListener('pointermove', (e) => showTip(c, e.clientX + 14, e.clientY + 14));
+  row.addEventListener('pointerleave', hideTip);
+  row.addEventListener('focus', () => {
+    const r = row.getBoundingClientRect();
+    showTip(c, r.left + 96, r.bottom + 4);
+  });
+  row.addEventListener('blur', hideTip);
+});
+
+function showTip(c, x, y) {
+  const tip = $('tip');
+  const counts = rows[c.id].counts;
+  tip.replaceChildren(el('b', null, c.full));
+  ORDER.forEach((t) => {
+    const line = el('div');
+    const key = el('i', 'key');
+    key.style.background = 'var(--s-' + t + ')';
+    line.append(key, el('span', 'n', TYPES[t]), el('span', 'v', String(counts[t] || 0)));
+    tip.appendChild(line);
+  });
+  tip.hidden = false;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(x, window.innerWidth - w - 8)) + 'px';
+  tip.style.top = Math.max(8, Math.min(y, window.innerHeight - h - 8)) + 'px';
+}
+function tipAt(title, lines, x, y) {
+  const tip = $('tip');
+  tip.replaceChildren(el('b', null, title));
+  lines.forEach(([color, name, value]) => {
+    const line = el('div');
+    const key = el('i', 'key');
+    key.style.background = color;
+    line.append(key, el('span', 'n', name), el('span', 'v', value));
+    tip.appendChild(line);
+  });
+  tip.hidden = false;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(x, window.innerWidth - w - 8)) + 'px';
+  tip.style.top = Math.max(8, Math.min(y, window.innerHeight - h - 8)) + 'px';
+}
+function jumpTo(k) {
+  state.type = 'all'; state.ch = 'all'; state.q = ''; state.todo = false;
+  [['type', 'value', 'all'], ['ch', 'value', 'all'], ['q', 'value', ''], ['todo', 'checked', false]].forEach(([id, prop, v]) => {
+    try { $(id)[prop] = v; } catch (e) { /* not upgraded yet */ }
+  });
+  render();
+  const d = $('ans-' + k);
+  if (d) d.open = true;
+  $('item-' + k).scrollIntoView({ block: 'start' });
+}
+function hideTip() { $('tip').hidden = true; }
+
+function setChapter(v) {
+  state.ch = v;
+  const seg = $('ch');
+  try { seg.value = v; } catch (e) { /* not upgraded yet */ }
+  render();
+}
+
+/* ---------- render ---------- */
+function match(it, skipCh, skipTodo) {
+  return (state.type === 'all' || it.t === state.type)
+    && (skipCh || state.ch === 'all' || it.c === state.ch)
+    && (!state.q || it.text.includes(state.q))
+    && (skipTodo || !state.todo || !done.has(it.k));
+}
+
+function render() {
+  let shown = 0;
+  const perCh = {};
+  const n = { essay: 0, choice: 0, extra: 0 };
+  ITEMS.forEach((it) => {
+    const ok = match(it, false, false);
+    $('item-' + it.k).hidden = !ok;
+    if (ok) { shown += 1; n[it.t] += 1; perCh[it.c] = (perCh[it.c] || 0) + 1; }
+  });
+  CH.forEach((c) => {
+    sections[c.id].hidden = !perCh[c.id];
+    $('h-' + c.id).textContent = c.full + ' · ' + (perCh[c.id] || 0) + ' 个考点';
+  });
+  $('empty').hidden = shown > 0;
+  ORDER.forEach((t) => { $('n-' + t).textContent = String(n[t]); });
+
+  const scope = ITEMS.filter((it) => match(it, false, true));
+  const nd = scope.filter((it) => done.has(it.k)).length;
+  $('n-done').textContent = nd + ' / ' + scope.length;
+  $('m-done').style.width = (scope.length ? (nd / scope.length) * 100 : 0) + '%';
+
+  /* chart: every filter except the chapter one, so the chart can pick a chapter */
+  const tbl = el('table');
+  const hr = el('tr');
+  hr.appendChild(el('th', null, '章节'));
+  ORDER.forEach((t) => hr.appendChild(el('th', 'num', TYPES[t])));
+  hr.appendChild(el('th', 'num', '合计'));
+  tbl.appendChild(hr);
+  CH.forEach((c) => {
+    const r = rows[c.id];
+    const counts = { essay: 0, choice: 0, extra: 0 };
+    ITEMS.forEach((it) => { if (it.c === c.id && match(it, true, false)) counts[it.t] += 1; });
+    r.counts = counts;
+    const total = counts.essay + counts.choice + counts.extra;
+    let last = null;
+    ORDER.forEach((t) => {
+      const s = r.segs[t];
+      s.hidden = !counts[t];
+      s.classList.remove('end');
+      s.style.width = 'calc((100% - 44px) * ' + (counts[t] / MAX).toFixed(4) + ')';
+      if (counts[t]) last = s;
+    });
+    if (last) last.classList.add('end');
+    r.rv.textContent = String(total);
+    r.row.classList.toggle('on', state.ch === c.id);
+    r.row.classList.toggle('dim', state.ch !== 'all' && state.ch !== c.id);
+    r.row.setAttribute('aria-pressed', String(state.ch === c.id));
+    r.row.setAttribute('aria-label', c.full + '：大题 ' + counts.essay + '，客观题 ' + counts.choice + '，补充 ' + counts.extra + '。点击只看这一章');
+    const tr = el('tr');
+    tr.appendChild(el('td', null, c.full));
+    ORDER.forEach((t) => tr.appendChild(el('td', 'num', String(counts[t]))));
+    tr.appendChild(el('td', 'num', String(total)));
+    tbl.appendChild(tr);
+  });
+  $('tbl').replaceChildren(tbl);
+}
+
+function applyTest() {
+  document.body.classList.toggle('testing', state.test);
+  document.querySelectorAll('.bl.shown').forEach((b) => b.classList.remove('shown'));
+  document.querySelectorAll('details.ans').forEach((d) => {
+    d.open = !state.test;
+    const s = d.querySelector('summary');
+    if (s) s.textContent = state.test ? '先回忆，再点开核对要点' : '要点';
+  });
+}
+
+/* ---------- YOLO label converter ---------- */
+function yolo() {
+  const out = $('yolo-out');
+  if (!out) return;
+  const val = (id) => {
+    const e = $(id);
+    return e.value == null ? e.getAttribute('value') : e.value;
+  };
+  const parts = String(val('yline')).trim().split(/\s+/);
+  const W = Number(val('yw')), H = Number(val('yh'));
+  if (parts.length !== 5 || parts.some((p) => p === '' || Number.isNaN(Number(p))) || !(W > 0) || !(H > 0)) {
+    out.textContent = '标注行需要 5 个数：class_id x_center y_center width height；图像宽高要大于 0。';
+    return;
+  }
+  const [cls, x, y, w, h] = parts.map(Number);
+  if ([x, y, w, h].some((v) => v < 0 || v > 1)) {
+    out.textContent = '后四个值应是 0–1 之间的归一化值。';
+    return;
+  }
+  const f = (v) => String(Number(v.toFixed(2)));
+  const cx = x * W, cy = y * H, bw = w * W, bh = h * H;
+  out.textContent = [
+    '类别 ID：' + cls,
+    '中心点：x = ' + x + ' × ' + W + ' = ' + f(cx) + '，y = ' + y + ' × ' + H + ' = ' + f(cy) + '（像素）',
+    '宽高：w = ' + w + ' × ' + W + ' = ' + f(bw) + '，h = ' + h + ' × ' + H + ' = ' + f(bh) + '（像素）',
+    '由此推出左上角 (' + f(cx - bw / 2) + ', ' + f(cy - bh / 2) + ')，右下角 (' + f(cx + bw / 2) + ', ' + f(cy + bh / 2) + ')',
+  ].join('\n');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest ? e.target.closest('.bl') : null;
+  if (b && state.test) b.classList.toggle('shown');
+});
+document.addEventListener('ryugi-change', (e) => {
+  const id = e.target && e.target.id;
+  if (!id) return;
+  const d = e.detail || {};
+  const on = d.checked != null ? !!d.checked : !!d.value;
+  if (id === 'type') state.type = d.value || 'all';
+  else if (id === 'ch') state.ch = d.value || 'all';
+  else if (id === 'q') state.q = String(d.value || '').trim().toLowerCase();
+  else if (id === 'todo') state.todo = on;
+  else if (id === 'test') { state.test = on; applyTest(); }
+  else if (id.indexOf('done-') === 0) { if (on) done.add(id.slice(5)); else done.delete(id.slice(5)); }
+  else if (id === 'yline' || id === 'yw' || id === 'yh') { yolo(); return; }
+  else return;
+  render();
+});
+document.addEventListener('ryugi-ui:ready', () => { yolo(); render(); }, { once: true });
+yolo();
+render();
+})();
+</script>
+</div>
+</body></html>
